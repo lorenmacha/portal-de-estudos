@@ -92,7 +92,8 @@
     "site-health-diagnostics",
     "interactive-literature-atlas",
     "literature-reading-curator",
-    "literature-study-plan"
+    "literature-study-plan",
+    "literature-typography-comparison"
   ],
   "limitations": [
     "youtube-auto-caption-capture-requires-backend",
