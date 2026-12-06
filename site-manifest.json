@@ -93,7 +93,9 @@
     "interactive-literature-atlas",
     "literature-reading-curator",
     "literature-study-plan",
-    "literature-typography-comparison"
+    "literature-typography-comparison",
+    "economics-typography-themes",
+    "shared-portal-typography-preference"
   ],
   "limitations": [
     "youtube-auto-caption-capture-requires-backend",
