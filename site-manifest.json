@@ -90,7 +90,8 @@
     "public-url-material-ingest-when-cors-allows",
     "browser-backup-with-materials",
     "site-health-diagnostics",
-    "interactive-literature-atlas"
+    "interactive-literature-atlas",
+    "literature-reading-curator"
   ],
   "limitations": [
     "youtube-auto-caption-capture-requires-backend",
