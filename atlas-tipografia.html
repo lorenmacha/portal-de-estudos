@@ -109,10 +109,11 @@ main{width:min(1440px,calc(100% - 32px));margin:0 auto;padding:34px 0 80px}
 </section>
 </main>
 <script>
-const key="atlas:literatura:typeface:v1";
+const key="atlas:portal:typeface:v1";
+const legacyKey="atlas:literatura:typeface:v1";
 const labels={newsreader:"Editorial contemporânea",academic:"Acadêmica",cultural:"Revista cultural"};
-function updateApplied(){let current="";try{current=localStorage.getItem(key)||"newsreader"}catch(e){}document.querySelectorAll("[data-apply]").forEach(b=>{const active=b.dataset.apply===current;b.classList.toggle("applied",active);b.textContent=active?"✓ Aplicada atualmente":"Aplicar ao Atlas"})}
-document.querySelectorAll("[data-apply]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.setItem(key,b.dataset.apply)}catch(e){}updateApplied();const target=new URL("atlas-literatura.html#mapa",location.href);window.location.href=target.href}));
+function updateApplied(){let current="";try{current=localStorage.getItem(key)||localStorage.getItem(legacyKey)||"newsreader"}catch(e){}document.querySelectorAll("[data-apply]").forEach(b=>{const active=b.dataset.apply===current;b.classList.toggle("applied",active);b.textContent=active?"✓ Aplicada atualmente":"Aplicar ao Atlas"})}
+document.querySelectorAll("[data-apply]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.setItem(key,b.dataset.apply);localStorage.setItem(legacyKey,b.dataset.apply);localStorage.setItem("atlas:economia:typeface:v1",b.dataset.apply)}catch(e){}updateApplied();const target=new URL("atlas-literatura.html#mapa",location.href);window.location.href=target.href}));
 updateApplied();
 </script>
 </body></html>
