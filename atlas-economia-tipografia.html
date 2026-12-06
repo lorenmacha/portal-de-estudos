@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d11">
+<title>Comparação tipográfica — Atlas de Economia Política</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0d11;color:#f4f5f7;font-family:Inter,system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px max(18px,calc((100vw - 1440px)/2));background:rgba(10,12,16,.97);border-bottom:1px solid #2b323d}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#e7e0cf;color:#111;font-weight:900;font-family:Georgia,serif}.brand strong{display:block;font:700 18px "Newsreader",Georgia,serif}.brand small{display:block;color:#8f9aaa;font-size:10px}
+.top a.back{padding:8px 10px;border:1px solid #39424f;border-radius:8px;color:#dfe3e9;text-decoration:none;font-size:11px}
+main{width:min(1440px,calc(100% - 32px));margin:0 auto;padding:34px 0 80px}
+.intro{max-width:860px;margin:0 auto 25px;text-align:center}.eyebrow{color:#b99b69;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.intro h1{margin:8px 0;color:#f4f5f7;font:600 clamp(38px,5vw,58px)/1.03 "Newsreader",Georgia,serif;letter-spacing:-.035em}.intro p{margin:0 auto;color:#aeb6c2;font-size:13px;line-height:1.7}
+.legend{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:17px 0 24px}.legend span{padding:6px 9px;border:1px solid #343c48;border-radius:999px;background:#151a22;color:#aeb6c2;font-size:10px}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.proposal{--line:#303844;min-width:0;overflow:hidden;border:1px solid #2b323d;border-radius:17px;background:#11151b;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.proposal-head{padding:17px 17px 14px;border-bottom:1px solid var(--line);background:#151a22}
+.proposal-kicker{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#b99b69;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.proposal-head h2{margin:8px 0 4px;color:#f4f5f7;font:600 24px/1.05 "Newsreader",Georgia,serif}
+.proposal-head p{margin:0;color:#9da7b6;font-size:10px;line-height:1.5}
+.proposal-body{padding:13px}
+.mini-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0 10px;border-bottom:1px solid var(--line);color:#8994a4;font-size:9px}
+.mini-brand{color:#e0af68;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.mini-links{display:flex;gap:9px}
+.hero-sample{padding:18px 3px 17px;border-bottom:1px solid var(--line)}
+.hero-sample .eyebrow{font-size:8px}
+.hero-sample h3{margin:7px 0 8px;color:#f4f5f7;font-weight:600;line-height:1.01;letter-spacing:-.035em}
+.hero-sample p{margin:0;color:#aeb6c2;font-size:10px;line-height:1.65}
+.sample-section{padding:14px 0;border-bottom:1px solid var(--line)}
+.sample-label{margin-bottom:8px;color:#8f9aaa;font:800 8px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.author-row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:start}
+.portrait{display:grid;place-items:center;width:58px;height:72px;border:1px solid #495365;border-radius:6px;background:linear-gradient(145deg,#333c4a,#1a202a);color:#e0af68;font:26px Georgia,serif}
+.author-name{margin:0 0 2px;color:#f4f5f7;font-weight:600;line-height:1.05}
+.author-meta{color:#b99b69;font:8px/1.5 Inter,system-ui,sans-serif}
+.author-bio{margin:7px 0 0;color:#aeb6c2;font-size:9px;line-height:1.55}
+.book{display:grid;grid-template-columns:35px minmax(0,1fr);gap:9px;align-items:center;padding:7px 0;border-top:1px solid #242b34}.book:first-of-type{border-top:0}
+.cover{display:grid;place-items:center;width:35px;height:48px;border:1px solid #8b7049;border-radius:3px;background:linear-gradient(150deg,#6b573c,#30281e);color:#f2d9a8;font:8px Georgia,serif;text-align:center}
+.book strong{display:block;color:#e6e9ee;font-weight:600;line-height:1.2}.book small{display:block;margin-top:3px;color:#8994a4;font:8px Inter,system-ui,sans-serif}
+.debate{padding:11px;border:1px solid #303844;border-radius:10px;background:#151a22}
+.debate strong{display:block;color:#f0d5a1;font-size:11px}.debate p{margin:5px 0 0;color:#aeb6c2;font-size:9px;line-height:1.55}
+.proposal-foot{padding:13px;border-top:1px solid #303844;background:#151a22}
+.proposal-foot p{min-height:32px;margin:0 0 10px;color:#929cab;font:9px/1.55 Inter,system-ui,sans-serif}
+.apply{width:100%;padding:10px 12px;border:1px solid #a88c60;border-radius:9px;background:#8b7049;color:#fff7e8;font:750 10px Inter,system-ui,sans-serif;cursor:pointer}
+.apply:hover{background:#a08355}.apply.applied{background:#52664b;border-color:#78906b}
+.proposal[data-font="newsreader"]{font-family:"Inter",sans-serif}.proposal[data-font="newsreader"] .hero-sample h3{font-family:"Newsreader",Georgia,serif;font-size:39px}.proposal[data-font="newsreader"] .author-name,.proposal[data-font="newsreader"] .book strong,.proposal[data-font="newsreader"] .debate strong{font-family:"Newsreader",Georgia,serif}.proposal[data-font="newsreader"] .author-name{font-size:21px}.proposal[data-font="newsreader"] .book strong,.proposal[data-font="newsreader"] .debate strong{font-size:14px}
+.proposal[data-font="academic"]{font-family:"IBM Plex Sans",sans-serif}.proposal[data-font="academic"] .hero-sample h3{font-family:"Source Serif 4",Georgia,serif;font-size:36px;letter-spacing:-.02em}.proposal[data-font="academic"] .author-name,.proposal[data-font="academic"] .book strong,.proposal[data-font="academic"] .debate strong{font-family:"Source Serif 4",Georgia,serif}.proposal[data-font="academic"] .author-name{font-size:21px}.proposal[data-font="academic"] .book strong,.proposal[data-font="academic"] .debate strong{font-size:14px}
+.proposal[data-font="cultural"]{font-family:"Manrope",sans-serif}.proposal[data-font="cultural"] .hero-sample h3{font-family:"Instrument Serif",Georgia,serif;font-size:43px;font-weight:400;letter-spacing:-.01em}.proposal[data-font="cultural"] .author-name,.proposal[data-font="cultural"] .book strong,.proposal[data-font="cultural"] .debate strong{font-family:"Source Serif 4",Georgia,serif}.proposal[data-font="cultural"] .author-name{font-size:21px}.proposal[data-font="cultural"] .book strong,.proposal[data-font="cultural"] .debate strong{font-size:14px}.proposal[data-font="cultural"] .author-bio,.proposal[data-font="cultural"] .hero-sample p{font-family:"Source Serif 4",Georgia,serif;font-size:10px}
+@media(max-width:1050px){.compare{grid-template-columns:1fr 1fr}.proposal:last-child{grid-column:1/-1}.proposal:last-child .proposal-body{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.proposal:last-child .mini-top,.proposal:last-child .proposal-foot{grid-column:1/-1}}
+@media(max-width:680px){main{width:min(100% - 22px,520px);padding-top:24px}.compare{grid-template-columns:1fr}.proposal:last-child{grid-column:auto}.proposal:last-child .proposal-body{display:block}.intro h1{font-size:42px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="atlas-economia-politica.html"><span class="logo">EP</span><span><strong>Atlas de Economia Política</strong><small>Estudo tipográfico</small></span></a><a class="back" href="atlas-economia-politica.html">← Voltar ao Atlas</a></header>
+<main>
+<section class="intro"><span class="eyebrow">Estudo de identidade tipográfica</span><h1>Três vozes para a economia</h1><p>O conteúdo é idêntico nas três propostas. Compare a leitura dos autores, a apresentação das obras e a clareza dos debates econômicos. A escolha será compartilhada com o Atlas de Literatura para manter uma identidade tipográfica coerente no Portal de Estudos.</p><div class="legend"><span>Mesmo conteúdo</span><span>Mesma estrutura</span><span>Três sistemas tipográficos</span></div></section>
+<section class="compare">
+<article class="proposal" data-font="newsreader">
+<div class="proposal-head"><div class="proposal-kicker"><span>Proposta A</span><span>Editorial contemporânea</span></div><h2>Newsreader + Inter</h2><p>Elegância editorial sem perder clareza na leitura de conceitos e bibliografias.</p></div>
+<div class="proposal-body"><div class="mini-top"><span class="mini-brand">Economia Política</span><span class="mini-links"><span>Autores</span><span>Correntes</span><span>Debates</span></span></div>
+<section class="hero-sample"><span class="eyebrow">Pensamento econômico · História e escolas</span><h3>Economia Política em mapa</h3><p>Da formação do capitalismo às teorias contemporâneas. Compare autores, escolas, instituições e interpretações do desenvolvimento econômico.</p></section>
+<section class="sample-section"><div class="sample-label">Ficha de autor</div><div class="author-row"><div class="portrait">AS</div><div><h4 class="author-name">Adam Smith</h4><div class="author-meta">1723–1790 · Economia clássica</div><p class="author-bio">Divisão do trabalho, valor, preços, crescimento, comércio e instituições da sociedade comercial.</p></div></div></section>
+<section class="sample-section"><div class="sample-label">Obras em destaque</div><div class="book"><div class="cover">Riqueza<br>das Nações</div><div><strong>A Riqueza das Nações</strong><small>Obra principal · Economia clássica</small></div></div><div class="book"><div class="cover">Sentimentos<br>Morais</div><div><strong>Teoria dos Sentimentos Morais</strong><small>Obra complementar · Filosofia moral</small></div></div></section>
+<section class="sample-section"><div class="sample-label">Debate central</div><div class="debate"><strong>Smith × Marx</strong><p>Divisão do trabalho, valor e dinâmica do capitalismo vistos pela economia clássica e pela crítica da economia política.</p></div></section></div>
+<div class="proposal-foot"><p>Boa para um atlas de consulta frequente, com personalidade editorial e leitura fluida.</p><button class="apply" type="button" data-apply="newsreader">Aplicar ao Portal</button></div>
+</article>
+<article class="proposal" data-font="academic">
+<div class="proposal-head"><div class="proposal-kicker"><span>Proposta B</span><span>Acadêmica</span></div><h2>Source Serif 4 + IBM Plex Sans</h2><p>Uma voz de publicação universitária, precisa e confortável em textos densos.</p></div>
+<div class="proposal-body"><div class="mini-top"><span class="mini-brand">Economia Política</span><span class="mini-links"><span>Autores</span><span>Correntes</span><span>Debates</span></span></div>
+<section class="hero-sample"><span class="eyebrow">Pensamento econômico · História e escolas</span><h3>Economia Política em mapa</h3><p>Da formação do capitalismo às teorias contemporâneas. Compare autores, escolas, instituições e interpretações do desenvolvimento econômico.</p></section>
+<section class="sample-section"><div class="sample-label">Ficha de autor</div><div class="author-row"><div class="portrait">AS</div><div><h4 class="author-name">Adam Smith</h4><div class="author-meta">1723–1790 · Economia clássica</div><p class="author-bio">Divisão do trabalho, valor, preços, crescimento, comércio e instituições da sociedade comercial.</p></div></div></section>
+<section class="sample-section"><div class="sample-label">Obras em destaque</div><div class="book"><div class="cover">Riqueza<br>das Nações</div><div><strong>A Riqueza das Nações</strong><small>Obra principal · Economia clássica</small></div></div><div class="book"><div class="cover">Sentimentos<br>Morais</div><div><strong>Teoria dos Sentimentos Morais</strong><small>Obra complementar · Filosofia moral</small></div></div></section>
+<section class="sample-section"><div class="sample-label">Debate central</div><div class="debate"><strong>Smith × Marx</strong><p>Divisão do trabalho, valor e dinâmica do capitalismo vistos pela economia clássica e pela crítica da economia política.</p></div></section></div>
+<div class="proposal-foot"><p>Boa para fichas extensas, conceitos, relações teóricas e bibliografias acadêmicas.</p><button class="apply" type="button" data-apply="academic">Aplicar ao Portal</button></div>
+</article>
+<article class="proposal" data-font="cultural">
+<div class="proposal-head"><div class="proposal-kicker"><span>Proposta C</span><span>Revista cultural</span></div><h2>Instrument Serif + Source Serif 4</h2><p>Uma voz mais expressiva, com títulos marcantes e leitura de caráter ensaístico.</p></div>
+<div class="proposal-body"><div class="mini-top"><span class="mini-brand">Economia Política</span><span class="mini-links"><span>Autores</span><span>Correntes</span><span>Debates</span></span></div>
+<section class="hero-sample"><span class="eyebrow">Pensamento econômico · História e escolas</span><h3>Economia Política em mapa</h3><p>Da formação do capitalismo às teorias contemporâneas. Compare autores, escolas, instituições e interpretações do desenvolvimento econômico.</p></section>
+<section class="sample-section"><div class="sample-label">Ficha de autor</div><div class="author-row"><div class="portrait">AS</div><div><h4 class="author-name">Adam Smith</h4><div class="author-meta">1723–1790 · Economia clássica</div><p class="author-bio">Divisão do trabalho, valor, preços, crescimento, comércio e instituições da sociedade comercial.</p></div></div></section>
+<section class="sample-section"><div class="sample-label">Obras em destaque</div><div class="book"><div class="cover">Riqueza<br>das Nações</div><div><strong>A Riqueza das Nações</strong><small>Obra principal · Economia clássica</small></div></div><div class="book"><div class="cover">Sentimentos<br>Morais</div><div><strong>Teoria dos Sentimentos Morais</strong><small>Obra complementar · Filosofia moral</small></div></div></section>
+<section class="sample-section"><div class="sample-label">Debate central</div><div class="debate"><strong>Smith × Marx</strong><p>Divisão do trabalho, valor e dinâmica do capitalismo vistos pela economia clássica e pela crítica da economia política.</p></div></section></div>
+<div class="proposal-foot"><p>Boa para uma identidade cultural distinta, sem transformar a página em um painel corporativo.</p><button class="apply" type="button" data-apply="cultural">Aplicar ao Portal</button></div>
+</article>
+</section>
+</main>
+<script>
+const key="atlas:portal:typeface:v1",legacyKey="atlas:economia:typeface:v1";
+function updateApplied(){let current="";try{current=localStorage.getItem(key)||localStorage.getItem(legacyKey)||"newsreader"}catch(e){}document.querySelectorAll("[data-apply]").forEach(b=>{const active=b.dataset.apply===current;b.classList.toggle("applied",active);b.textContent=active?"✓ Aplicada atualmente":"Aplicar ao Portal"})}
+document.querySelectorAll("[data-apply]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.setItem(key,b.dataset.apply);localStorage.setItem(legacyKey,b.dataset.apply);localStorage.setItem("atlas:literatura:typeface:v1",b.dataset.apply)}catch(e){}updateApplied();window.location.href=new URL("atlas-economia-politica.html",location.href).href}));
+updateApplied();
+</script>
+</body></html>
