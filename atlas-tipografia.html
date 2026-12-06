@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26372d">
+<title>Comparação tipográfica — Atlas de Literatura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae3d6;color:#302a23;font-family:Inter,system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px max(18px,calc((100vw - 1440px)/2));background:#293b30;color:#f4ecdd;border-bottom:1px solid #53604f}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#e8ddc9;color:#783d43;font-weight:900;font-family:Georgia,serif}.brand strong{display:block;font:700 18px "Newsreader",Georgia,serif}.brand small{display:block;color:#c5b99f;font-size:10px}
+.top a.back{padding:8px 10px;border:1px solid #65715f;border-radius:8px;color:#f4ecdd;text-decoration:none;font-size:11px}
+main{width:min(1440px,calc(100% - 32px));margin:0 auto;padding:34px 0 80px}
+.intro{max-width:860px;margin:0 auto 25px;text-align:center}.eyebrow{color:#8c6946;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.intro h1{margin:8px 0;color:#29382f;font:600 clamp(38px,5vw,58px)/1.03 "Newsreader",Georgia,serif;letter-spacing:-.035em}.intro p{margin:0 auto;color:#756b5e;font-size:13px;line-height:1.7}
+.legend{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:17px 0 24px}.legend span{padding:6px 9px;border:1px solid #d6c9b6;border-radius:999px;background:#f7f1e7;color:#716451;font-size:10px}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.proposal{--ink:#302a23;--muted:#766c60;--line:#ded2c0;min-width:0;overflow:hidden;border:1px solid #d5c6b0;border-radius:17px;background:#f8f3e9;box-shadow:0 12px 30px rgba(63,49,31,.08)}
+.proposal-head{padding:17px 17px 14px;border-bottom:1px solid var(--line);background:#f3ecdf}
+.proposal-kicker{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#8a6946;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.proposal-head h2{margin:8px 0 4px;color:#302a23;font:600 24px/1.05 "Newsreader",Georgia,serif}
+.proposal-head p{margin:0;color:#766c60;font-size:10px;line-height:1.5}
+.proposal-body{padding:13px}
+.mini-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0 10px;border-bottom:1px solid var(--line);color:#726657;font-size:9px}
+.mini-brand{color:#344538;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.mini-links{display:flex;gap:9px}.mini-links span{color:#887c69}
+.hero-sample{padding:18px 3px 17px;border-bottom:1px solid var(--line)}
+.hero-sample .eyebrow{font-size:8px}
+.hero-sample h3{margin:7px 0 8px;color:#29382f;font-weight:600;line-height:1.01;letter-spacing:-.035em}
+.hero-sample p{margin:0;color:#655c51;font-size:10px;line-height:1.65}
+.sample-section{padding:14px 0;border-bottom:1px solid var(--line)}
+.sample-label{margin-bottom:8px;color:#92724f;font:800 8px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.author-row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:start}
+.portrait{display:grid;place-items:center;width:58px;height:72px;border:1px solid #c7b99f;border-radius:6px;background:linear-gradient(145deg,#ded1bc,#cbb99e);color:#79664c;font:26px Georgia,serif}
+.author-name{margin:0 0 2px;color:#302a23;font-weight:600;line-height:1.05}
+.author-meta{color:#8a755b;font:8px/1.5 Inter,system-ui,sans-serif}
+.author-bio{margin:7px 0 0;color:#655c51;font-size:9px;line-height:1.55}
+.book{display:grid;grid-template-columns:35px minmax(0,1fr);gap:9px;align-items:center;padding:7px 0;border-top:1px solid #e6dccd}
+.book:first-of-type{border-top:0}
+.cover{display:grid;place-items:center;width:35px;height:48px;border:1px solid #bba98e;background:linear-gradient(150deg,#e7d9c1,#cbb99b);color:#776144;font:8px Georgia,serif;text-align:center}
+.book strong{display:block;color:#342d25;font-weight:600;line-height:1.2}
+.book small{display:block;margin-top:3px;color:#8a7d6b;font:8px Inter,system-ui,sans-serif}
+.plan-tabs{display:flex;gap:5px;margin:0 0 9px;padding-bottom:7px;border-bottom:1px solid #ded2c0}
+.plan-tabs span{padding:5px 7px;border-radius:6px;color:#80735f;font:700 8px Inter,system-ui,sans-serif}
+.plan-tabs span.active{background:#e9dfcf;color:#4b4032}
+.plan-row{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:8px 0;border-top:1px solid #e6dccd}
+.plan-row:first-of-type{border-top:0}
+.plan-row strong{display:block;color:#332d25;font-weight:600;line-height:1.2}
+.plan-row small{display:block;margin-top:3px;color:#887b69;font:8px Inter,system-ui,sans-serif}
+.status{flex:0 0 auto;padding:4px 6px;border:1px solid #cbd2be;border-radius:999px;background:#e9eddf;color:#566449;font:800 7px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.status.done{border-color:#d7cbb8;background:#eee7dc;color:#76664f}
+.proposal-foot{padding:13px;border-top:1px solid #dfd3c2;background:#f4eddf}
+.proposal-foot p{min-height:32px;margin:0 0 10px;color:#746958;font:9px/1.55 Inter,system-ui,sans-serif}
+.apply{width:100%;padding:10px 12px;border:1px solid #35483b;border-radius:9px;background:#35483b;color:#f7efe1;font:750 10px Inter,system-ui,sans-serif;cursor:pointer}
+.apply:hover{background:#26372c}.apply.applied{background:#7c6243;border-color:#7c6243}
+.proposal[data-font="newsreader"]{font-family:"Inter",sans-serif}
+.proposal[data-font="newsreader"] .hero-sample h3{font-family:"Newsreader",Georgia,serif;font-size:39px}
+.proposal[data-font="newsreader"] .author-name,.proposal[data-font="newsreader"] .book strong,.proposal[data-font="newsreader"] .plan-row strong{font-family:"Newsreader",Georgia,serif}
+.proposal[data-font="newsreader"] .author-name{font-size:21px}.proposal[data-font="newsreader"] .book strong,.proposal[data-font="newsreader"] .plan-row strong{font-size:14px}
+.proposal[data-font="academic"]{font-family:"IBM Plex Sans",sans-serif}
+.proposal[data-font="academic"] .hero-sample h3{font-family:"Source Serif 4",Georgia,serif;font-size:36px;letter-spacing:-.02em}
+.proposal[data-font="academic"] .author-name,.proposal[data-font="academic"] .book strong,.proposal[data-font="academic"] .plan-row strong{font-family:"Source Serif 4",Georgia,serif}
+.proposal[data-font="academic"] .author-name{font-size:21px}.proposal[data-font="academic"] .book strong,.proposal[data-font="academic"] .plan-row strong{font-size:14px}
+.proposal[data-font="cultural"]{font-family:"Manrope",sans-serif}
+.proposal[data-font="cultural"] .hero-sample h3{font-family:"Instrument Serif",Georgia,serif;font-size:43px;font-weight:400;letter-spacing:-.01em}
+.proposal[data-font="cultural"] .author-name,.proposal[data-font="cultural"] .book strong,.proposal[data-font="cultural"] .plan-row strong{font-family:"Source Serif 4",Georgia,serif}
+.proposal[data-font="cultural"] .author-name{font-size:21px}.proposal[data-font="cultural"] .book strong,.proposal[data-font="cultural"] .plan-row strong{font-size:14px}
+.proposal[data-font="cultural"] .author-bio{font-family:"Source Serif 4",Georgia,serif;font-size:10px}
+.proposal[data-font="cultural"] .hero-sample p{font-family:"Source Serif 4",Georgia,serif;font-size:11px}
+@media(max-width:1050px){.compare{grid-template-columns:1fr 1fr}.proposal:last-child{grid-column:1/-1}.proposal:last-child .proposal-body{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.proposal:last-child .mini-top,.proposal:last-child .proposal-foot{grid-column:1/-1}}
+@media(max-width:680px){main{width:min(100% - 22px,520px);padding-top:24px}.compare{grid-template-columns:1fr}.proposal:last-child{grid-column:auto}.proposal:last-child .proposal-body{display:block}.intro h1{font-size:42px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="atlas-literatura.html"><span class="logo">LT</span><span><strong>Atlas de Literatura</strong><small>Estudo tipográfico</small></span></a><a class="back" href="atlas-literatura.html">← Voltar ao Atlas</a></header>
+<main>
+<section class="intro"><span class="eyebrow">Estudo de identidade tipográfica</span><h1>Três vozes para a mesma biblioteca</h1><p>O conteúdo é idêntico nas três propostas. Compare a personalidade dos títulos, a leitura das fichas de autores, a apresentação das obras e a organização do plano de estudos. Escolha a família que funciona melhor no conjunto.</p><div class="legend"><span>Mesmo conteúdo</span><span>Mesmas cores</span><span>Mesma estrutura</span><span>Três sistemas tipográficos</span></div></section>
+<section class="compare">
+<article class="proposal" data-font="newsreader">
+<div class="proposal-head"><div class="proposal-kicker"><span>Proposta A</span><span>Editorial contemporânea</span></div><h2>Newsreader + Inter</h2><p>Uma voz editorial elegante, atual e confortável para leitura contínua.</p></div>
+<div class="proposal-body">
+<div class="mini-top"><span class="mini-brand">Atlas de Literatura</span><span class="mini-links"><span>Autores</span><span>Obras</span><span>Plano</span></span></div>
+<section class="hero-sample"><span class="eyebrow">Biblioteca literária · História mundial</span><h3>A literatura em mapa</h3><p>Um percurso por escolas, autores e obras fundamentais. Explore tradições, compare ideias e construa uma formação literária ampla.</p></section>
+<section class="sample-section"><div class="sample-label">Ficha de autor</div><div class="author-row"><div class="portrait">FD</div><div><h4 class="author-name">Fiódor Dostoiévski</h4><div class="author-meta">1821–1881 · Realismo russo</div><p class="author-bio">Investiga crime, culpa, liberdade, fé, niilismo e contradições psicológicas por meio de romances polifônicos.</p></div></div></section>
+<section class="sample-section"><div class="sample-label">Obras em destaque</div><div class="book"><div class="cover">Crime<br>e Castigo</div><div><strong>Crime e Castigo</strong><small>Obra principal · Romance psicológico</small></div></div><div class="book"><div class="cover">Irmãos<br>Karamázov</div><div><strong>Os Irmãos Karamázov</strong><small>Leitura complementar · Romance filosófico</small></div></div></section>
+<section class="sample-section"><div class="sample-label">Plano de estudo</div><div class="plan-tabs"><span class="active">Em andamento</span><span>Finalizados</span></div><div class="plan-row"><div><strong>Os Irmãos Karamázov</strong><small>Fiódor Dostoiévski</small></div><span class="status">Em leitura</span></div><div class="plan-row"><div><strong>Crime e Castigo</strong><small>Fiódor Dostoiévski</small></div><span class="status done">Finalizado</span></div></section>
+</div><div class="proposal-foot"><p>Boa para uma biblioteca digital que precisa parecer atual sem perder o caráter literário.</p><button class="apply" type="button" data-apply="newsreader">Aplicar ao Atlas</button></div>
+</article>
+<article class="proposal" data-font="academic">
+<div class="proposal-head"><div class="proposal-kicker"><span>Proposta B</span><span>Acadêmica</span></div><h2>Source Serif 4 + IBM Plex Sans</h2><p>Uma voz de publicação universitária, sólida, organizada e de leitura prolongada.</p></div>
+<div class="proposal-body">
+<div class="mini-top"><span class="mini-brand">Atlas de Literatura</span><span class="mini-links"><span>Autores</span><span>Obras</span><span>Plano</span></span></div>
+<section class="hero-sample"><span class="eyebrow">Biblioteca literária · História mundial</span><h3>A literatura em mapa</h3><p>Um percurso por escolas, autores e obras fundamentais. Explore tradições, compare ideias e construa uma formação literária ampla.</p></section>
+<section class="sample-section"><div class="sample-label">Ficha de autor</div><div class="author-row"><div class="portrait">FD</div><div><h4 class="author-name">Fiódor Dostoiévski</h4><div class="author-meta">1821–1881 · Realismo russo</div><p class="author-bio">Investiga crime, culpa, liberdade, fé, niilismo e contradições psicológicas por meio de romances polifônicos.</p></div></div></section>
+<section class="sample-section"><div class="sample-label">Obras em destaque</div><div class="book"><div class="cover">Crime<br>e Castigo</div><div><strong>Crime e Castigo</strong><small>Obra principal · Romance psicológico</small></div></div><div class="book"><div class="cover">Irmãos<br>Karamázov</div><div><strong>Os Irmãos Karamázov</strong><small>Leitura complementar · Romance filosófico</small></div></div></section>
+<section class="sample-section"><div class="sample-label">Plano de estudo</div><div class="plan-tabs"><span class="active">Em andamento</span><span>Finalizados</span></div><div class="plan-row"><div><strong>Os Irmãos Karamázov</strong><small>Fiódor Dostoiévski</small></div><span class="status">Em leitura</span></div><div class="plan-row"><div><strong>Crime e Castigo</strong><small>Fiódor Dostoiévski</small></div><span class="status done">Finalizado</span></div></section>
+</div><div class="proposal-foot"><p>Boa para fichas extensas, notas críticas, bibliografias e estudo sistemático.</p><button class="apply" type="button" data-apply="academic">Aplicar ao Atlas</button></div>
+</article>
+<article class="proposal" data-font="cultural">
+<div class="proposal-head"><div class="proposal-kicker"><span>Proposta C</span><span>Revista cultural</span></div><h2>Instrument Serif + Source Serif 4</h2><p>Uma voz mais autoral, expressiva e marcante, com títulos de personalidade.</p></div>
+<div class="proposal-body">
+<div class="mini-top"><span class="mini-brand">Atlas de Literatura</span><span class="mini-links"><span>Autores</span><span>Obras</span><span>Plano</span></span></div>
+<section class="hero-sample"><span class="eyebrow">Biblioteca literária · História mundial</span><h3>A literatura em mapa</h3><p>Um percurso por escolas, autores e obras fundamentais. Explore tradições, compare ideias e construa uma formação literária ampla.</p></section>
+<section class="sample-section"><div class="sample-label">Ficha de autor</div><div class="author-row"><div class="portrait">FD</div><div><h4 class="author-name">Fiódor Dostoiévski</h4><div class="author-meta">1821–1881 · Realismo russo</div><p class="author-bio">Investiga crime, culpa, liberdade, fé, niilismo e contradições psicológicas por meio de romances polifônicos.</p></div></div></section>
+<section class="sample-section"><div class="sample-label">Obras em destaque</div><div class="book"><div class="cover">Crime<br>e Castigo</div><div><strong>Crime e Castigo</strong><small>Obra principal · Romance psicológico</small></div></div><div class="book"><div class="cover">Irmãos<br>Karamázov</div><div><strong>Os Irmãos Karamázov</strong><small>Leitura complementar · Romance filosófico</small></div></div></section>
+<section class="sample-section"><div class="sample-label">Plano de estudo</div><div class="plan-tabs"><span class="active">Em andamento</span><span>Finalizados</span></div><div class="plan-row"><div><strong>Os Irmãos Karamázov</strong><small>Fiódor Dostoiévski</small></div><span class="status">Em leitura</span></div><div class="plan-row"><div><strong>Crime e Castigo</strong><small>Fiódor Dostoiévski</small></div><span class="status done">Finalizado</span></div></section>
+</div><div class="proposal-foot"><p>Boa para destacar autores, obras e uma identidade cultural mais distinta.</p><button class="apply" type="button" data-apply="cultural">Aplicar ao Atlas</button></div>
+</article>
+</section>
+</main>
+<script>
+const key="atlas:literatura:typeface:v1";
+const labels={newsreader:"Editorial contemporânea",academic:"Acadêmica",cultural:"Revista cultural"};
+function updateApplied(){let current="";try{current=localStorage.getItem(key)||"newsreader"}catch(e){}document.querySelectorAll("[data-apply]").forEach(b=>{const active=b.dataset.apply===current;b.classList.toggle("applied",active);b.textContent=active?"✓ Aplicada atualmente":"Aplicar ao Atlas"})}
+document.querySelectorAll("[data-apply]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.setItem(key,b.dataset.apply)}catch(e){}updateApplied();const target=new URL("atlas-literatura.html#mapa",location.href);window.location.href=target.href}));
+updateApplied();
+</script>
+</body></html>
