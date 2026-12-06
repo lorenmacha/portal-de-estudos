@@ -8,7 +8,7 @@
 <title>Atlas de Literatura</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
 
 <style>
 :root{--bg:#0b0d11;--panel:#11151b;--line:#2b323d;--text:#f4f5f7;--muted:#98a2b2;--blue:#7aa2f7;--green:#9ece6a;--gold:#e0af68;--violet:#bb9af7;--cyan:#7dcfff;--rose:#f7768e}
@@ -134,59 +134,76 @@ footer{border-top-color:#d6c9b6;color:#817461;font-family:Inter,system-ui,sans-s
 </style>
 
 <style id="literary-study-plan-and-type">
-body{font-family:"DM Sans",system-ui,sans-serif}
-.hero h1,.section h2,.detail-panel h3,.agent-heading h3,.plan-panel-head h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.035em}
-.brand strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:700}
-.author-name,.book-name,.detail-desc,.school-card h3,.genre-card b,.pair h3,.school-works{font-family:"Literata",Georgia,serif}
+body{font-family:"Manrope",system-ui,sans-serif}
+.hero h1,.section h2,.detail-panel h3,.agent-heading h3,.plan-panel-head h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.035em}
+.brand strong{font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:700}
+.author-name,.book-name,.detail-desc,.school-card h3,.genre-card b,.pair h3,.school-works{font-family:"Source Serif 4",Georgia,serif}
 .author-name{font-size:16px}.book-name{font-size:13px}.detail-desc{font-size:13px;line-height:1.75}
 .plan-shell{padding:20px;border:1px solid #d5c6b0;border-radius:19px;background:linear-gradient(145deg,#fbf7ef,#f0e7d9);box-shadow:0 14px 34px rgba(63,49,31,.07)}
 .plan-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:17px}
 .plan-stat{padding:14px 15px;border:1px solid #e1d5c4;border-radius:12px;background:rgba(255,255,255,.48)}
-.plan-stat strong{display:block;color:#3b3329;font:600 30px "Cormorant Garamond",Georgia,serif;line-height:1}
-.plan-stat span{display:block;margin-top:5px;color:#827664;font:10px "DM Sans",system-ui,sans-serif}
+.plan-stat strong{display:block;color:#3b3329;font:600 30px "Source Serif 4",Georgia,serif;line-height:1}
+.plan-stat span{display:block;margin-top:5px;color:#827664;font:10px "Manrope",system-ui,sans-serif}
 .plan-add-area{position:relative;padding:14px;border:1px solid #dfd2c0;border-radius:13px;background:rgba(255,255,255,.38)}
-.plan-add-area label{display:block;margin-bottom:7px;color:#584a39;font:700 11px "DM Sans",system-ui,sans-serif}
+.plan-add-area label{display:block;margin-bottom:7px;color:#584a39;font:700 11px "Manrope",system-ui,sans-serif}
 .plan-search-wrap{position:relative}
-.plan-search-wrap input{width:100%;height:43px;padding:0 12px;border:1px solid #d3c3aa;border-radius:9px;background:#fffaf2;color:#342d25;outline:none;font:12px "DM Sans",system-ui,sans-serif}
+.plan-search-wrap input{width:100%;height:43px;padding:0 12px;border:1px solid #d3c3aa;border-radius:9px;background:#fffaf2;color:#342d25;outline:none;font:12px "Manrope",system-ui,sans-serif}
 .plan-search-wrap input:focus{border-color:#94724d;box-shadow:0 0 0 3px rgba(148,114,77,.12)}
-.plan-add-area>small{display:block;margin-top:7px;color:#8b7d69;font:9px/1.5 "DM Sans",system-ui,sans-serif}
+.plan-add-area>small{display:block;margin-top:7px;color:#8b7d69;font:9px/1.5 "Manrope",system-ui,sans-serif}
 .plan-search-results{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:80;max-height:300px;overflow:auto;padding:5px;border:1px solid #cbb99f;border-radius:11px;background:#fffaf2;box-shadow:0 15px 35px rgba(48,39,27,.2)}
 .plan-search-results[hidden]{display:none}
 .plan-search-result{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px;border:0;border-radius:8px;background:transparent;text-align:left;cursor:pointer}
 .plan-search-result:hover{background:#eee4d5}
-.plan-search-result strong{display:block;color:#332d25;font:600 12px "Literata",Georgia,serif}
-.plan-search-result small{display:block;margin-top:3px;color:#867966;font:9px "DM Sans",system-ui,sans-serif}
-.plan-search-result em{flex:0 0 auto;color:#7b5b3c;font:800 8px "DM Sans",system-ui,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.07em}
+.plan-search-result strong{display:block;color:#332d25;font:600 12px "Source Serif 4",Georgia,serif}
+.plan-search-result small{display:block;margin-top:3px;color:#867966;font:9px "Manrope",system-ui,sans-serif}
+.plan-search-result em{flex:0 0 auto;color:#7b5b3c;font:800 8px "Manrope",system-ui,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.07em}
 .plan-tabs{display:flex;gap:7px;margin:17px 0 0;padding-bottom:9px;border-bottom:1px solid #dfd2c0}
-.plan-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#817461;font:700 11px "DM Sans",system-ui,sans-serif;cursor:pointer}
+.plan-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#817461;font:700 11px "Manrope",system-ui,sans-serif;cursor:pointer}
 .plan-tab span{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid #e1d5c4;border-radius:999px;background:#f5eee3;color:#776950;font-size:9px}
 .plan-tab.active{border-color:#d8c7ae;background:#eee4d5;color:#453a2c}
 .plan-tab.active span{border-color:#bba789;background:#e3d4bd;color:#594a38}
 .plan-panel{padding-top:15px}.plan-panel[hidden]{display:none}
 .plan-panel-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:11px}
 .plan-panel-head h3{margin:0;color:#352e25;font-size:24px}
-.plan-panel-head p{margin:3px 0 0;color:#827664;font:10px/1.5 "DM Sans",system-ui,sans-serif}
+.plan-panel-head p{margin:3px 0 0;color:#827664;font:10px/1.5 "Manrope",system-ui,sans-serif}
 .plan-list{display:grid;gap:8px}
 .plan-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 14px;border:1px solid #e0d4c3;border-radius:12px;background:rgba(255,255,255,.53)}
 .plan-item-main{min-width:0}
-.plan-item-kicker{display:flex;align-items:center;gap:6px;color:#92724f;font:800 8px "DM Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.plan-item h4{margin:5px 0 3px;color:#302a23;font:600 17px "Cormorant Garamond",Georgia,serif;line-height:1.15}
-.plan-item p{margin:0;color:#746957;font:10px "DM Sans",system-ui,sans-serif}
-.plan-item small{display:block;margin-top:5px;color:#9a8d79;font:9px "DM Sans",system-ui,sans-serif}
+.plan-item-kicker{display:flex;align-items:center;gap:6px;color:#92724f;font:800 8px "Manrope",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.plan-item h4{margin:5px 0 3px;color:#302a23;font:600 17px "Source Serif 4",Georgia,serif;line-height:1.15}
+.plan-item p{margin:0;color:#746957;font:10px "Manrope",system-ui,sans-serif}
+.plan-item small{display:block;margin-top:5px;color:#9a8d79;font:9px "Manrope",system-ui,sans-serif}
 .plan-item-actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
-.plan-action{padding:8px 9px;border:1px solid #d5c5ad;border-radius:8px;background:#f8f1e6;color:#5d4e3c;font:700 9px "DM Sans",system-ui,sans-serif;cursor:pointer}
+.plan-action{padding:8px 9px;border:1px solid #d5c5ad;border-radius:8px;background:#f8f1e6;color:#5d4e3c;font:700 9px "Manrope",system-ui,sans-serif;cursor:pointer}
 .plan-action:hover{background:#eee1ce;border-color:#b79c76}
 .plan-action.primary{border-color:#35483b;background:#35483b;color:#f6eddf}
 .plan-action.primary:hover{background:#26372c}
 .plan-action.danger{color:#8a4a4b}
-.plan-empty{padding:20px;border:1px dashed #cdbb9f;border-radius:12px;color:#796d5d;text-align:center;font:11px/1.65 "DM Sans",system-ui,sans-serif}
-.plan-empty b{display:block;margin-bottom:3px;color:#4d4132;font:600 19px "Cormorant Garamond",Georgia,serif}
-.plan-badge{display:inline-flex;padding:4px 6px;border:1px solid #ddd0bd;border-radius:999px;background:#f2eadd;color:#76664f;font:800 8px "DM Sans",system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.plan-empty{padding:20px;border:1px dashed #cdbb9f;border-radius:12px;color:#796d5d;text-align:center;font:11px/1.65 "Manrope",system-ui,sans-serif}
+.plan-empty b{display:block;margin-bottom:3px;color:#4d4132;font:600 19px "Source Serif 4",Georgia,serif}
+.plan-badge{display:inline-flex;padding:4px 6px;border:1px solid #ddd0bd;border-radius:999px;background:#f2eadd;color:#76664f;font:800 8px "Manrope",system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase}
 .plan-badge.reading{border-color:#c7d0b9;background:#e9eddf;color:#536246}
-.plan-add-button{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:5px 7px;border:1px solid #d5c5ad;border-radius:7px;background:#f8f1e6;color:#66533d;font:700 9px "DM Sans",system-ui,sans-serif;cursor:pointer}
+.plan-add-button{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:5px 7px;border:1px solid #d5c5ad;border-radius:7px;background:#f8f1e6;color:#66533d;font:700 9px "Manrope",system-ui,sans-serif;cursor:pointer}
 .plan-add-button:hover{background:#eee1ce}.plan-add-button:disabled{border-color:#d7d0c3;background:#eee9df;color:#918675;cursor:default}
 .detail-book .book-check{margin-top:6px}
 @media(max-width:720px){.plan-shell{padding:13px}.plan-stats{gap:6px}.plan-stat{padding:11px}.plan-stat strong{font-size:25px}.plan-item{grid-template-columns:1fr}.plan-item-actions{justify-content:flex-start}.plan-panel-head{display:block}}
+</style>
+<style id="literature-type-refinement-v2">
+:root{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{font-family:"Manrope",system-ui,sans-serif;font-size:14px;line-height:1.55}
+.hero h1,.section h2,.detail-panel h3,.agent-heading h3,.plan-panel-head h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.025em}
+.hero h1{font-size:clamp(42px,5.4vw,66px);line-height:1.02}
+.section h2{font-size:clamp(32px,4vw,44px);line-height:1.08}
+.brand strong{font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:700}
+.author-name,.book-name,.detail-desc,.school-card h3,.genre-card b,.pair h3,.school-works,.plan-item h4{font-family:"Source Serif 4",Georgia,serif}
+.author-name{font-size:17px;font-weight:600;line-height:1.12}
+.book-name{font-size:14px;font-weight:500;line-height:1.35}
+.detail-desc{font-size:15px;line-height:1.72}
+.school-card h3,.pair h3,.genre-card b{font-size:17px;font-weight:600}
+.plan-item h4{font-size:20px;font-weight:600}
+.agent-heading h3,.plan-panel-head h3{font-size:28px}
+.agent-heading p,.agent-card p,.agent-method,.agent-sources,.plan-item p,.plan-item small,.plan-add-area small{font-family:"Manrope",system-ui,sans-serif}
+input,select,button,textarea,.nav,.kicker,.label,.tag,.kind,.school-period,.search-status,.search-result-copy small,.search-result-type,.plan-stat span,.plan-tab,.plan-action,.plan-badge,.agent-role,.agent-score,.agent-author{font-family:"Manrope",system-ui,sans-serif}
 </style>
 </head>
 <body>
