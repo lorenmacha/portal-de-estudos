@@ -4,17 +4,44 @@
   "theme": "notion-dark",
   "architecture": "browser-static",
   "guides": [
-    {"title":"Política e Teoria do Estado I","file":"guias/politica-teoria-estado.html","items":377},
-    {"title":"Fundamentos de Criminologia","file":"guias/criminologia.html","items":288},
-    {"title":"Introdução às Ciências Sociais","file":"guias/ciencias-sociais.html","items":247},
-    {"title":"História do Direito","file":"guias/historia-direito.html","items":347},
-    {"title":"Economia Política","file":"guias/economia-politica.html","items":268},
-    {"title":"Introdução à Ciência do Direito","file":"guias/introducao-ciencia-direito.html","items":152}
+    {
+      "title": "Política e Teoria do Estado I",
+      "file": "guias/politica-teoria-estado.html",
+      "items": 377
+    },
+    {
+      "title": "Fundamentos de Criminologia",
+      "file": "guias/criminologia.html",
+      "items": 288
+    },
+    {
+      "title": "Introdução às Ciências Sociais",
+      "file": "guias/ciencias-sociais.html",
+      "items": 247
+    },
+    {
+      "title": "História do Direito",
+      "file": "guias/historia-direito.html",
+      "items": 347
+    },
+    {
+      "title": "Economia Política",
+      "file": "guias/economia-politica.html",
+      "items": 268
+    },
+    {
+      "title": "Introdução à Ciência do Direito",
+      "file": "guias/introducao-ciencia-direito.html",
+      "items": 152
+    }
   ],
   "total_items": 1679,
   "search_sections": 87,
   "guide_search_sections": 81,
-  "storage": ["localStorage", "IndexedDB"],
+  "storage": [
+    "localStorage",
+    "IndexedDB"
+  ],
   "features": [
     "browser-only-static-app",
     "github-pages-ready",
@@ -62,7 +89,8 @@
     "assistant-history-backup",
     "public-url-material-ingest-when-cors-allows",
     "browser-backup-with-materials",
-    "site-health-diagnostics"
+    "site-health-diagnostics",
+    "interactive-literature-atlas"
   ],
   "limitations": [
     "youtube-auto-caption-capture-requires-backend",
@@ -70,7 +98,22 @@
     "public-url-import-is-subject-to-target-cors-policy",
     "pdf-text-extraction-loads-pdfjs-from-cdn-on-first-use"
   ],
-  "material_formats": ["pdf","docx","pptx","xlsx","epub","html","md","txt","csv","tsv","json","rtf","vtt","srt"],
+  "material_formats": [
+    "pdf",
+    "docx",
+    "pptx",
+    "xlsx",
+    "epub",
+    "html",
+    "md",
+    "txt",
+    "csv",
+    "tsv",
+    "json",
+    "rtf",
+    "vtt",
+    "srt"
+  ],
   "architecture_reference": [
     "Research Flywheel",
     "FLAMEHAVEN FileSearch",
