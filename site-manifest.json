@@ -91,7 +91,8 @@
     "browser-backup-with-materials",
     "site-health-diagnostics",
     "interactive-literature-atlas",
-    "literature-reading-curator"
+    "literature-reading-curator",
+    "literature-study-plan"
   ],
   "limitations": [
     "youtube-auto-caption-capture-requires-backend",
