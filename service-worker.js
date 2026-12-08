@@ -1,4 +1,4 @@
-const CACHE='portal-estudos-web-v29';
+const CACHE='portal-estudos-web-v30';
 const FILES=[
   './','./index.html','./atlas-das-ideias.html','./atlas-economia-politica.html','./atlas-literatura.html','./atlas-tipografia.html','./atlas-economia-tipografia.html','./atlas-ptge.html','./atlas-filosofia.html','./atlas-ciencia-politica.html','./site.webmanifest','./site-manifest.json','./MANUAL-DE-USO.html',
   './assets/atlas-leituras.css','./assets/atlas-leituras.js','./assets/leituras-filosofia.js','./assets/leituras-ciencia-politica.js',
