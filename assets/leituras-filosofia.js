@@ -1742,6 +1742,1108 @@ window.atlasDeLeituras = {
       "title": "Averróis · Tratado decisivo",
       "description": "Tradução inglesa do texto de Averróis, disponibilizada pelo programa Iberian Connections de Yale.",
       "url": "https://iberian-connections.yale.edu/wp-content/uploads/2019/08/Averroes-DecisiveTreatise.pdf"
+    },
+    {
+      "title": "Estoicismo",
+      "description": "Verbete sobre virtude, juízo e vida em comunidade na tradição estoica.",
+      "url": "https://plato.stanford.edu/entries/stoicism/"
+    },
+    {
+      "title": "Positivismo e validade jurídica",
+      "description": "Panorama do positivismo jurídico e de seus debates sobre a natureza do direito.",
+      "url": "https://plato.stanford.edu/entries/legal-positivism/"
+    },
+    {
+      "title": "Interpretativismo jurídico",
+      "description": "Apresentação da abordagem interpretativista e de sua relação com princípios e práticas jurídicas.",
+      "url": "https://plato.stanford.edu/entries/law-interpretivist/"
+    }
+  ],
+  "schools": [
+    {
+      "id": "tradicao-socratica-e-platonismo",
+      "family": "Escolas da Antiguidade mediterrânea",
+      "name": "Tradição socrática e platonismo",
+      "focus": "A investigação começa com uma pergunta sobre como viver e avança pelo exame das razões de cada interlocutor.",
+      "topics": [
+        {
+          "name": "Exame de si e método do diálogo",
+          "authors": [
+            "socrates",
+            "platao"
+          ]
+        },
+        {
+          "name": "Justiça e educação na cidade",
+          "authors": [
+            "platao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aristotelismo",
+      "family": "Escolas da Antiguidade mediterrânea",
+      "name": "Aristotelismo",
+      "focus": "A formação do caráter e os fins da ação ligam o estudo das virtudes à vida em comunidade.",
+      "topics": [
+        {
+          "name": "Virtude, hábito e escolha",
+          "authors": [
+            "aristoteles"
+          ]
+        },
+        {
+          "name": "Bem comum e vida política",
+          "authors": [
+            "aristoteles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epicurismo",
+      "family": "Escolas da Antiguidade mediterrânea",
+      "name": "Epicurismo",
+      "focus": "Distinguir desejos ajuda a compreender por que a tranquilidade pode exigir escolhas simples.",
+      "topics": [
+        {
+          "name": "Prazer e classificação dos desejos",
+          "authors": [
+            "epicuro"
+          ]
+        },
+        {
+          "name": "Medo da morte",
+          "authors": [
+            "epicuro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estoicismo",
+      "family": "Escolas da Antiguidade mediterrânea",
+      "name": "Estoicismo",
+      "focus": "O que acontece, o juízo que fazemos e a ação que escolhemos ocupam lugares diferentes na vida moral.",
+      "topics": [
+        {
+          "name": "Juízo e liberdade interior",
+          "authors": [
+            "epicteto",
+            "marco-aurelio"
+          ]
+        },
+        {
+          "name": "Tempo e brevidade da vida",
+          "authors": [
+            "seneca"
+          ]
+        },
+        {
+          "name": "Dever e convivência",
+          "authors": [
+            "marco-aurelio",
+            "seneca"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ceticismo-pirronico-e-sua-recepcao",
+      "family": "Escolas da Antiguidade mediterrânea",
+      "name": "Ceticismo pirrônico e sua recepção",
+      "focus": "Sexto Empírico apresenta a suspensão do juízo. Montaigne retoma problemas céticos ao examinar o poder do costume.",
+      "topics": [
+        {
+          "name": "Suspensão do juízo",
+          "authors": [
+            "sexto-empirico"
+          ]
+        },
+        {
+          "name": "Costume e diversidade de perspectivas",
+          "authors": [
+            "michel-de-montaigne",
+            "sexto-empirico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neoplatonismo-e-sua-recepcao",
+      "family": "Escolas da Antiguidade mediterrânea",
+      "name": "Neoplatonismo e sua recepção",
+      "focus": "Plotino articula o sensível e o inteligível. Agostinho reelabora motivos platônicos no pensamento cristão.",
+      "topics": [
+        {
+          "name": "Beleza e unidade",
+          "authors": [
+            "plotino"
+          ]
+        },
+        {
+          "name": "Interioridade e transcendência",
+          "authors": [
+            "agostinho-de-hipona"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confucionismo",
+      "family": "Tradições da China, da Índia e do Japão",
+      "name": "Confucionismo",
+      "focus": "A formação moral liga o cultivo de disposições individuais às relações entre pessoas.",
+      "topics": [
+        {
+          "name": "Ritos e formação do caráter",
+          "authors": [
+            "confucio"
+          ]
+        },
+        {
+          "name": "Compaixão e cultivo da virtude",
+          "authors": [
+            "mencio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daoismo",
+      "family": "Tradições da China, da Índia e do Japão",
+      "name": "Daoismo",
+      "focus": "Laozi e Zhuangzi permitem comparar a ação que evita a imposição com a crítica a distinções rígidas.",
+      "topics": [
+        {
+          "name": "Ação sem coerção e governo",
+          "authors": [
+            "laozi"
+          ]
+        },
+        {
+          "name": "Perspectiva e linguagem",
+          "authors": [
+            "zhuangzi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moismo",
+      "family": "Tradições da China, da Índia e do Japão",
+      "name": "Moísmo",
+      "focus": "A tradição moísta usa as consequências das práticas para discutir a obrigação de cuidar dos outros.",
+      "topics": [
+        {
+          "name": "Cuidado inclusivo",
+          "authors": [
+            "mozi"
+          ]
+        },
+        {
+          "name": "Parcialidade e conflito",
+          "authors": [
+            "mozi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "madhyamaka",
+      "family": "Tradições da China, da Índia e do Japão",
+      "name": "Madhyamaka",
+      "focus": "A análise budista de Nagarjuna pergunta o que resta da ideia de essência quando os fenômenos dependem de condições.",
+      "topics": [
+        {
+          "name": "Vacuidade e natureza própria",
+          "authors": [
+            "nagarjuna"
+          ]
+        },
+        {
+          "name": "Causalidade e dependência",
+          "authors": [
+            "nagarjuna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advaita-vedanta",
+      "family": "Tradições da China, da Índia e do Japão",
+      "name": "Advaita Vedānta",
+      "focus": "A leitura de Shankara explora a não dualidade e a distinção entre consciência e objetos da experiência.",
+      "topics": [
+        {
+          "name": "Consciência e identidade",
+          "authors": [
+            "shankara"
+          ]
+        },
+        {
+          "name": "Ignorância e conhecimento libertador",
+          "authors": [
+            "shankara"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escola-de-kyoto",
+      "family": "Tradições da China, da Índia e do Japão",
+      "name": "Escola de Kyoto",
+      "focus": "Nishida e Nishitani retomam recursos do pensamento japonês e da filosofia europeia para examinar a experiência.",
+      "topics": [
+        {
+          "name": "Experiência pura",
+          "authors": [
+            "nishida-kitaro"
+          ]
+        },
+        {
+          "name": "Niilismo e vacuidade",
+          "authors": [
+            "keiji-nishitani"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofia-crista-tardo-antiga-e-escolastica",
+      "family": "Filosofias medievais",
+      "name": "Filosofia cristã tardo-antiga e escolástica",
+      "focus": "As leituras percorrem dos diálogos tardo-antigos às disputas medievais sobre razão, felicidade e lei.",
+      "topics": [
+        {
+          "name": "Interioridade, tempo e felicidade",
+          "authors": [
+            "agostinho-de-hipona",
+            "boecio"
+          ]
+        },
+        {
+          "name": "Argumentos sobre a existência de Deus",
+          "authors": [
+            "anselmo-de-cantuaria",
+            "tomas-de-aquino"
+          ]
+        },
+        {
+          "name": "Lei natural e justiça",
+          "authors": [
+            "tomas-de-aquino"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "falsafa-e-seus-criticos",
+      "family": "Filosofias medievais",
+      "name": "Falsafa e seus críticos",
+      "focus": "Al-Farabi, Avicena e Averróis desenvolvem projetos filosóficos distintos. Al-Ghazali entra como crítico de teses dos filósofos.",
+      "topics": [
+        {
+          "name": "Conhecimento e governo da cidade",
+          "authors": [
+            "al-farabi"
+          ]
+        },
+        {
+          "name": "Essência, existência e causalidade",
+          "authors": [
+            "avicena",
+            "al-ghazali"
+          ]
+        },
+        {
+          "name": "Demonstração e interpretação",
+          "authors": [
+            "averrois"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofia-judaica-medieval",
+      "family": "Filosofias medievais",
+      "name": "Filosofia judaica medieval",
+      "focus": "Maimônides examina os limites das palavras ao interpretar afirmações sobre Deus.",
+      "topics": [
+        {
+          "name": "Teologia negativa",
+          "authors": [
+            "maimonides"
+          ]
+        },
+        {
+          "name": "Razão e interpretação das Escrituras",
+          "authors": [
+            "maimonides"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "racionalismo-moderno",
+      "family": "Modernidade e século XIX",
+      "name": "Racionalismo moderno",
+      "focus": "Descartes, Espinosa e Leibniz divergem sobre substância, mas compartilham a ambição de justificar racionalmente primeiros princípios.",
+      "topics": [
+        {
+          "name": "Certeza e método",
+          "authors": [
+            "rene-descartes"
+          ]
+        },
+        {
+          "name": "Substância e causalidade",
+          "authors": [
+            "baruch-de-espinosa",
+            "gottfried-wilhelm-leibniz",
+            "rene-descartes"
+          ]
+        },
+        {
+          "name": "Liberdade e afetos",
+          "authors": [
+            "baruch-de-espinosa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empirismo-britanico",
+      "family": "Modernidade e século XIX",
+      "name": "Empirismo britânico",
+      "focus": "Experiência, percepção e hábito oferecem pontos de partida distintos para explicar o conhecimento.",
+      "topics": [
+        {
+          "name": "Experiência e origem das ideias",
+          "authors": [
+            "john-locke",
+            "david-hume"
+          ]
+        },
+        {
+          "name": "Percepção e realidade",
+          "authors": [
+            "george-berkeley"
+          ]
+        },
+        {
+          "name": "Hábito e causalidade",
+          "authors": [
+            "david-hume"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofia-natural-moderna",
+      "family": "Modernidade e século XIX",
+      "name": "Filosofia natural moderna",
+      "focus": "Bacon e Du Châtelet discutem como observações, hipóteses e procedimentos de investigação sustentam uma explicação.",
+      "topics": [
+        {
+          "name": "Indução e obstáculos à investigação",
+          "authors": [
+            "francis-bacon"
+          ]
+        },
+        {
+          "name": "Hipóteses e explicação física",
+          "authors": [
+            "emilie-du-chatelet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contratualismo",
+      "family": "Modernidade e século XIX",
+      "name": "Contratualismo",
+      "focus": "A imagem do acordo serve para comparar justificações do poder e das regras de convivência, da soberania à justiça distributiva.",
+      "topics": [
+        {
+          "name": "Autorização e soberania",
+          "authors": [
+            "thomas-hobbes",
+            "jean-jacques-rousseau"
+          ]
+        },
+        {
+          "name": "Vontade geral e liberdade civil",
+          "authors": [
+            "jean-jacques-rousseau"
+          ]
+        },
+        {
+          "name": "Acordo hipotético e justiça",
+          "authors": [
+            "john-rawls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "criticismo-kantiano",
+      "family": "Modernidade e século XIX",
+      "name": "Criticismo kantiano",
+      "focus": "Kant pergunta o que torna a experiência possível e em que condições uma pretensão de conhecimento é legítima.",
+      "topics": [
+        {
+          "name": "Condições do conhecimento",
+          "authors": [
+            "immanuel-kant"
+          ]
+        },
+        {
+          "name": "Limites da razão",
+          "authors": [
+            "immanuel-kant"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idealismo-alemao",
+      "family": "Modernidade e século XIX",
+      "name": "Idealismo alemão",
+      "focus": "O percurso parte da filosofia crítica de Kant para acompanhar a transformação hegeliana da relação entre sujeito, mundo e história.",
+      "topics": [
+        {
+          "name": "Experiência e consciência",
+          "authors": [
+            "immanuel-kant",
+            "georg-wilhelm-friedrich-hegel"
+          ]
+        },
+        {
+          "name": "Reconhecimento e vida ética",
+          "authors": [
+            "georg-wilhelm-friedrich-hegel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "utilitarismo",
+      "family": "Modernidade e século XIX",
+      "name": "Utilitarismo",
+      "focus": "Mill discute como avaliar ações pelas consequências para o bem-estar e como defender a liberdade individual.",
+      "topics": [
+        {
+          "name": "Felicidade e justificação moral",
+          "authors": [
+            "john-stuart-mill"
+          ]
+        },
+        {
+          "name": "Liberdade e dano a terceiros",
+          "authors": [
+            "john-stuart-mill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofias-da-vontade-e-da-existencia",
+      "family": "Modernidade e século XIX",
+      "name": "Filosofias da vontade e da existência",
+      "focus": "Percurso comparativo entre autores divergentes que examinam desejo, sofrimento e decisão individual.",
+      "topics": [
+        {
+          "name": "Vontade e sofrimento",
+          "authors": [
+            "arthur-schopenhauer"
+          ]
+        },
+        {
+          "name": "Fé, inquietude e decisão",
+          "authors": [
+            "blaise-pascal",
+            "sren-kierkegaard"
+          ]
+        },
+        {
+          "name": "Genealogia dos valores",
+          "authors": [
+            "friedrich-nietzsche"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "historicismo-e-filosofia-da-historia",
+      "family": "Modernidade e século XIX",
+      "name": "Historicismo e filosofia da história",
+      "focus": "As formas históricas de linguagem, narrativa e vida coletiva entram na explicação de como uma sociedade se compreende.",
+      "topics": [
+        {
+          "name": "Mito e linguagem poética",
+          "authors": [
+            "giambattista-vico"
+          ]
+        },
+        {
+          "name": "História e formação da consciência",
+          "authors": [
+            "georg-wilhelm-friedrich-hegel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marxismo-e-critica-da-ideologia",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Marxismo e crítica da ideologia",
+      "focus": "A crítica das relações sociais aproxima a reflexão sobre trabalho, dominação e formas de consciência.",
+      "topics": [
+        {
+          "name": "Trabalho e relações de classe",
+          "authors": [
+            "karl-marx"
+          ]
+        },
+        {
+          "name": "Ideologia e dominação",
+          "authors": [
+            "karl-marx",
+            "marilena-chaui",
+            "herbert-marcuse"
+          ]
+        },
+        {
+          "name": "Raça, classe e emancipação",
+          "authors": [
+            "angela-davis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escola-de-frankfurt-e-teoria-critica",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Escola de Frankfurt e teoria crítica",
+      "focus": "Horkheimer, Adorno, Marcuse e Habermas pertencem a gerações distintas. Benjamin aparece pelo diálogo com a primeira geração.",
+      "topics": [
+        {
+          "name": "Razão instrumental e dominação",
+          "authors": [
+            "max-horkheimer",
+            "herbert-marcuse"
+          ]
+        },
+        {
+          "name": "Estética, cultura e técnica",
+          "authors": [
+            "theodor-w-adorno",
+            "walter-benjamin"
+          ]
+        },
+        {
+          "name": "Comunicação, direito e legitimidade",
+          "authors": [
+            "jurgen-habermas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pragmatismo",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Pragmatismo",
+      "focus": "Peirce e James investigam como crenças e conceitos fazem diferença no curso da experiência.",
+      "topics": [
+        {
+          "name": "Investigação e fixação da crença",
+          "authors": [
+            "charles-sanders-peirce"
+          ]
+        },
+        {
+          "name": "Consequências práticas de uma ideia",
+          "authors": [
+            "charles-sanders-peirce",
+            "william-james"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofia-analitica",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Filosofia analítica",
+      "focus": "As leituras tratam a análise de conceitos e do uso da linguagem como método para investigar problemas filosóficos.",
+      "topics": [
+        {
+          "name": "Sentido, referência e descrições",
+          "authors": [
+            "gottlob-frege",
+            "bertrand-russell"
+          ]
+        },
+        {
+          "name": "Uso, regras e jogos de linguagem",
+          "authors": [
+            "ludwig-wittgenstein"
+          ]
+        },
+        {
+          "name": "Ação intencional e razões",
+          "authors": [
+            "elizabeth-anscombe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fenomenologia",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Fenomenologia",
+      "focus": "A descrição da experiência abre diferentes caminhos para pensar consciência, corpo e relação com o mundo.",
+      "topics": [
+        {
+          "name": "Consciência e intencionalidade",
+          "authors": [
+            "edmund-husserl",
+            "jean-paul-sartre"
+          ]
+        },
+        {
+          "name": "Corpo e percepção",
+          "authors": [
+            "maurice-merleau-ponty",
+            "simone-de-beauvoir"
+          ]
+        },
+        {
+          "name": "Mundo vivido e uso dos objetos",
+          "authors": [
+            "martin-heidegger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "existencialismo-e-filosofia-do-absurdo",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Existencialismo e filosofia do absurdo",
+      "focus": "Sartre e Beauvoir discutem a liberdade situada. Camus formula o problema do absurdo e Kierkegaard oferece um antecedente para a comparação.",
+      "topics": [
+        {
+          "name": "Liberdade e situação",
+          "authors": [
+            "jean-paul-sartre",
+            "simone-de-beauvoir"
+          ]
+        },
+        {
+          "name": "Absurdo e revolta",
+          "authors": [
+            "albert-camus"
+          ]
+        },
+        {
+          "name": "Angústia e escolha",
+          "authors": [
+            "sren-kierkegaard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hermeneutica-filosofica",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Hermenêutica filosófica",
+      "focus": "A compreensão envolve antecipações, linguagem e história. As leituras comparam como interpretamos textos e a nós mesmos.",
+      "topics": [
+        {
+          "name": "Tradição e horizonte de interpretação",
+          "authors": [
+            "hans-georg-gadamer",
+            "martin-heidegger"
+          ]
+        },
+        {
+          "name": "Narrativa e identidade",
+          "authors": [
+            "paul-ricur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pos-estruturalismo-e-desconstrucao",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Pós-estruturalismo e desconstrução",
+      "focus": "Leituras em diálogo sobre normas, diferença e linguagem, com métodos próprios em cada obra.",
+      "topics": [
+        {
+          "name": "Disciplina e produção de sujeitos",
+          "authors": [
+            "michel-foucault"
+          ]
+        },
+        {
+          "name": "Diferença e repetição",
+          "authors": [
+            "gilles-deleuze"
+          ]
+        },
+        {
+          "name": "Escrita, interpretação e justiça",
+          "authors": [
+            "jacques-derrida"
+          ]
+        },
+        {
+          "name": "Normas de gênero e performatividade",
+          "authors": [
+            "judith-butler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "racionalismo-critico",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Racionalismo crítico",
+      "focus": "Popper investiga que tipo de teste expõe uma teoria à possibilidade de erro.",
+      "topics": [
+        {
+          "name": "Refutabilidade e demarcação",
+          "authors": [
+            "karl-popper"
+          ]
+        },
+        {
+          "name": "Crítica e revisão de hipóteses",
+          "authors": [
+            "karl-popper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epistemologia-historica-da-ciencia",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Epistemologia histórica da ciência",
+      "focus": "Kuhn investiga o papel da prática científica e dos exemplos compartilhados nas transformações de uma disciplina.",
+      "topics": [
+        {
+          "name": "Paradigma e ciência normal",
+          "authors": [
+            "thomas-kuhn"
+          ]
+        },
+        {
+          "name": "Crise e revolução científica",
+          "authors": [
+            "thomas-kuhn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etica-das-virtudes",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Ética das virtudes",
+      "focus": "O estudo do caráter aproxima a matriz aristotélica de discussões contemporâneas sobre ação e bem humano.",
+      "topics": [
+        {
+          "name": "Hábito e formação do caráter",
+          "authors": [
+            "aristoteles",
+            "philippa-foot"
+          ]
+        },
+        {
+          "name": "Ação, razão prática e virtude",
+          "authors": [
+            "elizabeth-anscombe",
+            "philippa-foot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofias-feministas",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Filosofias feministas",
+      "focus": "Reconstrua como diferentes autoras discutem autoridade, independência, experiência e exclusão ao longo do tempo.",
+      "topics": [
+        {
+          "name": "Educação e cidadania",
+          "authors": [
+            "christine-de-pizan",
+            "mary-wollstonecraft",
+            "harriet-taylor-mill"
+          ]
+        },
+        {
+          "name": "Liberdade situada e gênero",
+          "authors": [
+            "simone-de-beauvoir",
+            "judith-butler"
+          ]
+        },
+        {
+          "name": "Credibilidade, raça e exclusão",
+          "authors": [
+            "miranda-fricker",
+            "lelia-gonzalez",
+            "sueli-carneiro",
+            "angela-davis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofia-da-tecnica-e-das-midias",
+      "family": "Correntes modernas e contemporâneas",
+      "name": "Filosofia da técnica e das mídias",
+      "focus": "O exame das imagens técnicas permite confrontar o programa do aparelho em Flusser com a reprodutibilidade em Benjamin.",
+      "topics": [
+        {
+          "name": "Aparelho e gesto fotográfico",
+          "authors": [
+            "vilem-flusser"
+          ]
+        },
+        {
+          "name": "Reprodução e experiência estética",
+          "authors": [
+            "walter-benjamin",
+            "vilem-flusser"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "positivismo-juridico",
+      "family": "Direito, ética e vida pública",
+      "name": "Positivismo jurídico",
+      "focus": "Em Hart, as práticas e regras de um sistema permitem investigar os critérios pelos quais uma norma é reconhecida como jurídica.",
+      "topics": [
+        {
+          "name": "Validade e regra de reconhecimento",
+          "authors": [
+            "h-l-a-hart"
+          ]
+        },
+        {
+          "name": "Textura aberta e decisão judicial",
+          "authors": [
+            "h-l-a-hart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interpretativismo-juridico",
+      "family": "Direito, ética e vida pública",
+      "name": "Interpretativismo jurídico",
+      "focus": "Dworkin analisa a decisão judicial como interpretação de uma prática que inclui princípios.",
+      "topics": [
+        {
+          "name": "Regras e princípios",
+          "authors": [
+            "ronald-dworkin"
+          ]
+        },
+        {
+          "name": "Integridade e casos difíceis",
+          "authors": [
+            "ronald-dworkin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tridimensionalismo-juridico",
+      "family": "Direito, ética e vida pública",
+      "name": "Tridimensionalismo jurídico",
+      "focus": "Miguel Reale estuda como fato, valor e norma se articulam no fenômeno jurídico.",
+      "topics": [
+        {
+          "name": "Fato, valor e norma",
+          "authors": [
+            "miguel-reale"
+          ]
+        },
+        {
+          "name": "Experiência jurídica e formação da norma",
+          "authors": [
+            "miguel-reale"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liberalismo-igualitario-e-seus-criticos",
+      "family": "Direito, ética e vida pública",
+      "name": "Liberalismo igualitário e seus críticos",
+      "focus": "Acompanhe a proposta de Rawls e a objeção libertária de Nozick a princípios distributivos.",
+      "topics": [
+        {
+          "name": "Liberdades e igualdade de oportunidades",
+          "authors": [
+            "john-rawls"
+          ]
+        },
+        {
+          "name": "Titularidade e justiça das transferências",
+          "authors": [
+            "robert-nozick"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abordagem-das-capacidades",
+      "family": "Direito, ética e vida pública",
+      "name": "Abordagem das capacidades",
+      "focus": "Sen e Nussbaum investigam o que as pessoas efetivamente podem fazer e ser.",
+      "topics": [
+        {
+          "name": "Recursos e liberdades efetivas",
+          "authors": [
+            "amartya-sen",
+            "martha-nussbaum"
+          ]
+        },
+        {
+          "name": "Dignidade e justiça comparativa",
+          "authors": [
+            "martha-nussbaum",
+            "amartya-sen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofias-da-acao-e-da-responsabilidade",
+      "family": "Direito, ética e vida pública",
+      "name": "Filosofias da ação e da responsabilidade",
+      "focus": "Percurso comparativo entre a ação em um mundo plural e a atenção a quem sofre o exercício da força.",
+      "topics": [
+        {
+          "name": "Pluralidade e espaço público",
+          "authors": [
+            "hannah-arendt"
+          ]
+        },
+        {
+          "name": "Atenção, obrigação e força",
+          "authors": [
+            "simone-weil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofias-africanas-contemporaneas",
+      "family": "Tradições africanas, americanas e caribenhas",
+      "name": "Filosofias africanas contemporâneas",
+      "focus": "Wiredu, Hountondji e Oruka divergem sobre tradução, autoria e o lugar da tradição oral no trabalho filosófico.",
+      "topics": [
+        {
+          "name": "Tradução e descolonização conceitual",
+          "authors": [
+            "kwasi-wiredu"
+          ]
+        },
+        {
+          "name": "Etnofilosofia, oralidade e crítica",
+          "authors": [
+            "paulin-hountondji",
+            "henry-odera-oruka"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pensamento-anticolonial-e-caribenho",
+      "family": "Tradições africanas, americanas e caribenhas",
+      "name": "Pensamento anticolonial e caribenho",
+      "focus": "Fanon e Glissant oferecem caminhos distintos para pensar a experiência colonial, a relação e a opacidade.",
+      "topics": [
+        {
+          "name": "Corpo e reconhecimento colonial",
+          "authors": [
+            "frantz-fanon"
+          ]
+        },
+        {
+          "name": "Relação e direito à opacidade",
+          "authors": [
+            "edouard-glissant"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filosofia-e-pedagogia-da-libertacao",
+      "family": "Tradições africanas, americanas e caribenhas",
+      "name": "Filosofia e pedagogia da libertação",
+      "focus": "Dussel e Freire partem de situações de opressão e formulam projetos distintos de crítica e transformação.",
+      "topics": [
+        {
+          "name": "Alteridade e crítica do eurocentrismo",
+          "authors": [
+            "enrique-dussel"
+          ]
+        },
+        {
+          "name": "Diálogo e educação problematizadora",
+          "authors": [
+            "paulo-freire"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pensamento-negro-brasileiro",
+      "family": "Tradições africanas, americanas e caribenhas",
+      "name": "Pensamento negro brasileiro",
+      "focus": "Gonzalez e Carneiro investigam como raça, gênero e autoridade intelectual se articulam na experiência brasileira.",
+      "topics": [
+        {
+          "name": "Linguagem e amefricanidade",
+          "authors": [
+            "lelia-gonzalez"
+          ]
+        },
+        {
+          "name": "Epistemicídio e educação",
+          "authors": [
+            "sueli-carneiro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pensamentos-indigenas-no-brasil",
+      "family": "Tradições africanas, americanas e caribenhas",
+      "name": "Pensamentos indígenas no Brasil",
+      "focus": "Krenak e Kopenawa falam a partir de povos e histórias distintos. A leitura aproxima seus questionamentos sobre território e conhecimento.",
+      "topics": [
+        {
+          "name": "Humanidade e relação com a Terra",
+          "authors": [
+            "ailton-krenak"
+          ]
+        },
+        {
+          "name": "Conhecimento yanomami e floresta",
+          "authors": [
+            "davi-kopenawa"
+          ]
+        }
+      ]
     }
   ]
 };

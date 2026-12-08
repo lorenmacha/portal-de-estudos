@@ -30,7 +30,22 @@
   let books = loadBooks();
   const normalize = text => text.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
   const workKey = (author, title) => author.id + '/' + normalize(title).replaceAll(' ', '-');
-  const lookup = new Map(atlas.people.map(a => [a.id, normalize([a.name,a.field,a.period,...a.works,...a.tags,a.question].join(' '))]));
+  const schools = new Map(atlas.schools.map(s => [s.id, s]));
+  const topicsByAuthor = new Map(atlas.people.map(a => [a.id, new Map()]));
+  for (const school of schools.values()) {
+    for (const topic of school.topics) {
+      for (const authorId of topic.authors) {
+        const memberships = topicsByAuthor.get(authorId);
+        if (!memberships.has(school.id)) memberships.set(school.id, []);
+        memberships.get(school.id).push(topic.name);
+      }
+    }
+  }
+  const fields = [...new Set(atlas.people.map(a => a.field))].sort((a,b) => a.localeCompare(b,'pt-BR'));
+  const lookup = new Map(atlas.people.map(a => {
+    const terms = [...topicsByAuthor.get(a.id)].flatMap(([id, topics]) => [schools.get(id).name, ...topics]);
+    return [a.id, normalize([a.name,a.field,a.period,...a.works,...a.tags,a.question,...terms].join(' '))];
+  }));
   function el(tag, text, className) {
     const node = document.createElement(tag);
     if (text != null) node.textContent = text;
@@ -57,8 +72,80 @@
     node.target='_blank'; node.rel='noopener noreferrer';
     return node;
   }
+  function schoolUrl(schoolId, topicName) {
+    const url = new URL(location.href);
+    url.searchParams.delete('escola');
+    url.searchParams.delete('tema');
+    if (schools.has(schoolId)) {
+      url.searchParams.set('escola',schoolId);
+      if (topicName) url.searchParams.set('tema',normalize(topicName).replaceAll(' ','-'));
+    }
+    return url;
+  }
+  function updateTopics(schoolId, topicName='') {
+    const school = schools.get(schoolId);
+    $('school').value = school?.id || '';
+    const field = $('field');
+    field.replaceChildren(choice('',school ? 'Todos os temas desta escola' : 'Todos os temas'));
+    const names = school ? school.topics.map(t => t.name) : fields;
+    addChoices(field,names);
+    if (names.includes(topicName)) field.value = topicName;
+    const focus = $('school-focus');
+    focus.hidden = !school;
+    if (school) {
+      focus.querySelector('h3').textContent = school.name;
+      focus.querySelector('p').textContent = school.focus;
+    }
+  }
+  function readSchoolUrl() {
+    const params = new URLSearchParams(location.search);
+    const school = schools.get(params.get('escola'));
+    const topic = school?.topics.find(t => normalize(t.name).replaceAll(' ','-') === params.get('tema'));
+    updateTopics(school?.id,topic?.name);
+  }
+  function schoolLink(school, topicName) {
+    const url = schoolUrl(school.id,topicName);
+    url.hash = 'catalogo';
+    const a = link(topicName || school.name,url.href);
+    a.addEventListener('click',event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      $('search').value = ''; $('period').value = '';
+      updateTopics(school.id,topicName);
+      if (location.href !== url.href) history.pushState(null,'',url);
+      $('school-groups').closest('details').open = false;
+      renderCatalog();
+      $('school').focus({preventScroll:true});
+      $('catalogo').scrollIntoView({block:'start'});
+    });
+    return a;
+  }
+  function buildSchoolIndex() {
+    const families = new Map();
+    for (const school of schools.values()) {
+      if (!families.has(school.family)) {
+        const options = el('optgroup');
+        options.label = school.family;
+        $('school').append(options);
+        const section = el('details',null,'school-family');
+        const list = el('ul');
+        section.append(el('summary',school.family),list);
+        $('school-groups').append(section);
+        families.set(school.family,{options,list});
+      }
+      const {options,list} = families.get(school.family);
+      options.append(choice(school.id,school.name));
+      const item = el('li');
+      const topics = el('div',null,'school-topics');
+      school.topics.forEach(t => topics.append(schoolLink(school,t.name)));
+      item.append(schoolLink(school),topics);
+      list.append(item);
+    }
+  }
   function showAuthor(author, focus=true) {
-    $('search').value=''; $('field').value=''; $('period').value='';
+    $('search').value=''; $('period').value='';
+    updateTopics('');
+    history.replaceState(null,'',schoolUrl(''));
     selected=author;
     renderCatalog();
     if (focus) $('ficha').focus();
@@ -123,6 +210,11 @@
     const portrait=el('div',null,'portrait');portrait.hidden=true;
     panel.append(portrait,el('p',author.period+' / '+author.field,'period'),el('h3',author.name));
     addPortrait(portrait,author);
+    const related = el('div',null,'profile-schools');
+    related.setAttribute('role','group');
+    related.setAttribute('aria-label','Escolas e tradições de leitura');
+    for (const id of topicsByAuthor.get(author.id).keys()) related.append(schoolLink(schools.get(id)));
+    panel.append(related);
     const tags=el('div',null,'tags');
     author.tags.forEach(t=>tags.append(el('span',t)));
     panel.append(tags,el('blockquote',author.question),el('p',author.guide),el('h4','Obras para ler'));
@@ -139,7 +231,15 @@
   }
   function renderCatalog() {
     const tokens=normalize($('search').value).split(' ').filter(Boolean);
-    const filtered=atlas.people.filter(a=>(!$('field').value || a.field===$('field').value) && (!$('period').value || a.period===$('period').value) && tokens.every(t=>lookup.get(a.id).includes(t)));
+    const schoolId = $('school').value;
+    const field = $('field').value;
+    const period = $('period').value;
+    const filtered = atlas.people.filter(a => {
+      const topics = topicsByAuthor.get(a.id).get(schoolId);
+      if (schoolId && !topics) return false;
+      if (field && !(schoolId ? topics.includes(field) : a.field === field)) return false;
+      return (!period || a.period === period) && tokens.every(t => lookup.get(a.id).includes(t));
+    });
     if (!filtered.includes(selected)) selected=filtered[0];
     const buttons=filtered.map(a=>{
       const b=button(a.name,()=>{
@@ -148,7 +248,8 @@
         renderProfile(a);
         if (matchMedia('(max-width:700px)').matches) $('ficha').focus();
       },'person');
-      b.append(el('small',a.field+' · '+a.period));b.setAttribute('aria-pressed',String(a===selected));
+      const subjects = schoolId ? topicsByAuthor.get(a.id).get(schoolId).join(' · ') : a.field;
+      b.append(el('small',subjects+' · '+a.period));b.setAttribute('aria-pressed',String(a===selected));
       return b;
     });
     $('results').replaceChildren(...buttons);$('empty').hidden=filtered.length>0;
@@ -194,9 +295,21 @@
     $('opening-question').textContent=first.question;
     $('opening-author').textContent=first.name+' · '+first.works[0]+' →';
     $('opening-author').addEventListener('click',event=>{event.preventDefault();showAuthor(first)});
-    addChoices($('field'),[...new Set(atlas.people.map(a=>a.field))].sort((a,b)=>a.localeCompare(b,'pt-BR')));
+    buildSchoolIndex();
+    readSchoolUrl();
     addChoices($('period'),new Set(atlas.people.map(a=>a.period)));
-    for(const id of ['search','field','period']) $(id).addEventListener(id==='search'?'input':'change',renderCatalog);
+    $('search').addEventListener('input',renderCatalog);
+    $('period').addEventListener('change',renderCatalog);
+    for (const id of ['school','field']) $(id).addEventListener('change',() => {
+      if (id === 'school') updateTopics($('school').value);
+      history.replaceState(null,'',schoolUrl($('school').value,$('field').value));
+      renderCatalog();
+    });
+    window.addEventListener('popstate',() => {
+      $('search').value = ''; $('period').value = '';
+      readSchoolUrl();
+      renderCatalog();
+    });
     $('clear').addEventListener('click',()=>{showAuthor(first,false);$('search').focus()});
     for(const pair of atlas.debates) {
       const card=el('article',null,'pair'),authors=el('div',null,'authors');

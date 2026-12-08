@@ -1741,6 +1741,1049 @@ window.atlasDeLeituras = {
       "title": "Centro de Estudos da Metrópole · Marta Arretche",
       "description": "Apresentação de Democracia, federalismo e centralização no Brasil pelo Centro de Estudos da Metrópole.",
       "url": "https://centrodametropole.fflch.usp.br/pt-br/livros/democracia-federalismo-e-centralizacao-no-brasil"
+    },
+    {
+      "title": "Hall e Taylor · os novos institucionalismos",
+      "description": "Artigo que distingue as vertentes histórica, sociológica e de escolha racional.",
+      "url": "https://doi.org/10.1111/j.1467-9248.1996.tb00343.x"
+    },
+    {
+      "title": "ANPOCS · Pensamento político brasileiro",
+      "description": "Tradições, interpretações e bibliografia para situar o debate brasileiro.",
+      "url": "https://ebcs.anpocs.org.br/verbete/pensamento-politico-brasileiro"
+    },
+    {
+      "title": "CEPAL · Centro e periferia",
+      "description": "Leitura sobre o modelo centro-periferia e a tradição estruturalista latino-americana.",
+      "url": "https://repositorio.cepal.org/handle/11362/81224"
+    }
+  ],
+  "schools": [
+    {
+      "id": "filosofia-politica-grega",
+      "family": "Tradições clássicas e formação do Estado",
+      "name": "Filosofia política grega",
+      "focus": "Platão e Aristóteles oferecem respostas diferentes sobre como comparar regimes e julgar quem deve governar.",
+      "topics": [
+        {
+          "name": "Justiça e educação dos governantes",
+          "authors": [
+            "platao"
+          ]
+        },
+        {
+          "name": "Constituições e finalidade do governo",
+          "authors": [
+            "aristoteles",
+            "platao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "republicanismo-classico-e-renascentista",
+      "family": "Tradições clássicas e formação do Estado",
+      "name": "Republicanismo clássico e renascentista",
+      "focus": "A república romana de Cícero e a leitura de Roma por Maquiavel permitem comparar bem comum, conflito e liberdade.",
+      "topics": [
+        {
+          "name": "Constituição mista e bem comum",
+          "authors": [
+            "cicero"
+          ]
+        },
+        {
+          "name": "Conflito e liberdade republicana",
+          "authors": [
+            "nicolau-maquiavel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legismo-chines",
+      "family": "Tradições clássicas e formação do Estado",
+      "name": "Legismo chinês",
+      "focus": "Em Han Fei, recompensas, punições e técnicas administrativas respondem ao problema do controle dos agentes do governo.",
+      "topics": [
+        {
+          "name": "Autoridade e incentivos",
+          "authors": [
+            "han-fei"
+          ]
+        },
+        {
+          "name": "Delegação e controle dos ministros",
+          "authors": [
+            "han-fei"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tradicao-indiana-do-arthasastra",
+      "family": "Tradições clássicas e formação do Estado",
+      "name": "Tradição indiana do Arthaśāstra",
+      "focus": "O tratado atribuído a Kautilya examina os meios administrativos, fiscais e diplomáticos de sustentar um reino.",
+      "topics": [
+        {
+          "name": "Administração e recursos do Estado",
+          "authors": [
+            "kautilya"
+          ]
+        },
+        {
+          "name": "Diplomacia e relações entre reinos",
+          "authors": [
+            "kautilya"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pensamento-historico-de-ibn-khaldun",
+      "family": "Tradições clássicas e formação do Estado",
+      "name": "Pensamento histórico de Ibn Khaldun",
+      "focus": "Na Muqaddimah, a trajetória das dinastias depende da transformação dos vínculos sociais que sustentam seu poder.",
+      "topics": [
+        {
+          "name": "Coesão de grupo e conquista",
+          "authors": [
+            "ibn-khaldun"
+          ]
+        },
+        {
+          "name": "Urbanização e declínio dinástico",
+          "authors": [
+            "ibn-khaldun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teorias-da-soberania-e-da-autoridade",
+      "family": "Tradições clássicas e formação do Estado",
+      "name": "Teorias da soberania e da autoridade",
+      "focus": "Percurso entre justificações concorrentes do poder de legislar, do comando soberano e da decisão excepcional.",
+      "topics": [
+        {
+          "name": "Legislador e autoridade civil",
+          "authors": [
+            "marsilio-de-padua"
+          ]
+        },
+        {
+          "name": "Soberania e poder de legislar",
+          "authors": [
+            "jean-bodin",
+            "thomas-hobbes"
+          ]
+        },
+        {
+          "name": "Exceção e decisão soberana",
+          "authors": [
+            "carl-schmitt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contratualismo-moderno",
+      "family": "Tradições clássicas e formação do Estado",
+      "name": "Contratualismo moderno",
+      "focus": "Hobbes, Locke e Rousseau partem do acordo, mas divergem sobre o que cada pessoa autoriza e pode exigir do governo.",
+      "topics": [
+        {
+          "name": "Segurança e autorização",
+          "authors": [
+            "thomas-hobbes"
+          ]
+        },
+        {
+          "name": "Consentimento e limites do governo",
+          "authors": [
+            "john-locke"
+          ]
+        },
+        {
+          "name": "Vontade geral e soberania popular",
+          "authors": [
+            "jean-jacques-rousseau"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liberalismo-politico",
+      "family": "Ideologias e pensamento social",
+      "name": "Liberalismo político",
+      "focus": "As leituras comparam limites do poder, liberdade civil, direitos e participação em diferentes vertentes liberais.",
+      "topics": [
+        {
+          "name": "Direitos e tolerância",
+          "authors": [
+            "john-locke",
+            "mary-wollstonecraft"
+          ]
+        },
+        {
+          "name": "Liberdade individual e representação",
+          "authors": [
+            "benjamin-constant",
+            "john-stuart-mill"
+          ]
+        },
+        {
+          "name": "Associações e limites à maioria",
+          "authors": [
+            "alexis-de-tocqueville"
+          ]
+        },
+        {
+          "name": "Regras gerais e limites ao planejamento",
+          "authors": [
+            "friedrich-hayek"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "constitucionalismo-e-federalismo",
+      "family": "Ideologias e pensamento social",
+      "name": "Constitucionalismo e federalismo",
+      "focus": "A distribuição de competências e os freios entre órgãos respondem ao problema da concentração do poder.",
+      "topics": [
+        {
+          "name": "Separação de poderes",
+          "authors": [
+            "montesquieu",
+            "james-madison"
+          ]
+        },
+        {
+          "name": "Facções e república federativa",
+          "authors": [
+            "james-madison"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conservadorismo-burkeano",
+      "family": "Ideologias e pensamento social",
+      "name": "Conservadorismo burkeano",
+      "focus": "Burke examina por que instituições herdadas podem conter conhecimento político e em que condições convém reformá-las.",
+      "topics": [
+        {
+          "name": "Tradição e prudência",
+          "authors": [
+            "edmund-burke"
+          ]
+        },
+        {
+          "name": "Revolução e continuidade institucional",
+          "authors": [
+            "edmund-burke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marxismo-e-tradicoes-socialistas",
+      "family": "Ideologias e pensamento social",
+      "name": "Marxismo e tradições socialistas",
+      "focus": "Compare análises de classe, hegemonia, organização operária e revolução. Flora Tristan representa o socialismo anterior a Marx.",
+      "topics": [
+        {
+          "name": "Classe e autonomia do Estado",
+          "authors": [
+            "karl-marx"
+          ]
+        },
+        {
+          "name": "Hegemonia e sociedade civil",
+          "authors": [
+            "antonio-gramsci"
+          ]
+        },
+        {
+          "name": "Organização operária, gênero e greve",
+          "authors": [
+            "flora-tristan",
+            "rosa-luxemburgo"
+          ]
+        },
+        {
+          "name": "Terra e questão indígena no Peru",
+          "authors": [
+            "jose-carlos-mariategui"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abolicionismos-atlanticos",
+      "family": "Ideologias e pensamento social",
+      "name": "Abolicionismos atlânticos",
+      "focus": "Douglass e Nabuco discutem, em contextos nacionais distintos, como a escravidão estruturava a sociedade e limitava a cidadania.",
+      "topics": [
+        {
+          "name": "Discurso público e exclusão política",
+          "authors": [
+            "frederick-douglass"
+          ]
+        },
+        {
+          "name": "Escravidão e formação do Estado brasileiro",
+          "authors": [
+            "joaquim-nabuco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pensamento-anticolonial-e-pos-colonial",
+      "family": "Ideologias e pensamento social",
+      "name": "Pensamento anticolonial e pós-colonial",
+      "focus": "Estes autores examinam a constituição colonial das instituições e as tensões que persistem na construção da cidadania.",
+      "topics": [
+        {
+          "name": "Independência e elites nacionais",
+          "authors": [
+            "frantz-fanon"
+          ]
+        },
+        {
+          "name": "Autoridade colonial e cidadania",
+          "authors": [
+            "mahmood-mamdani"
+          ]
+        },
+        {
+          "name": "Nacionalismo e política dos governados",
+          "authors": [
+            "partha-chatterjee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tradicao-anticastas",
+      "family": "Ideologias e pensamento social",
+      "name": "Tradição anticastas",
+      "focus": "Ambedkar relaciona a hierarquia social à possibilidade de exercer direitos iguais na Índia.",
+      "topics": [
+        {
+          "name": "Casta e divisão dos trabalhadores",
+          "authors": [
+            "b-r-ambedkar"
+          ]
+        },
+        {
+          "name": "Democracia social e igualdade política",
+          "authors": [
+            "b-r-ambedkar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sociologia-historica-do-poder-e-da-nacao",
+      "family": "Ideologias e pensamento social",
+      "name": "Sociologia histórica do poder e da nação",
+      "focus": "Percurso comparativo sobre dominação, recursos do Estado e formação de comunidades nacionais.",
+      "topics": [
+        {
+          "name": "Dominação legítima e burocracia",
+          "authors": [
+            "max-weber"
+          ]
+        },
+        {
+          "name": "Guerra, coerção e formação estatal",
+          "authors": [
+            "charles-tilly"
+          ]
+        },
+        {
+          "name": "Nacionalismo e circulação impressa",
+          "authors": [
+            "benedict-anderson"
+          ]
+        },
+        {
+          "name": "Esquemas administrativos e saber local",
+          "authors": [
+            "james-c-scott"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pluralismo-e-teoria-da-poliarquia",
+      "family": "Democracia, eleições e ação coletiva",
+      "name": "Pluralismo e teoria da poliarquia",
+      "focus": "Robert Dahl examina a democracia por meio das condições que tornam possíveis a competição pública e a inclusão política.",
+      "topics": [
+        {
+          "name": "Contestação e oposição",
+          "authors": [
+            "robert-dahl"
+          ]
+        },
+        {
+          "name": "Inclusão e participação",
+          "authors": [
+            "robert-dahl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teoria-competitiva-da-democracia",
+      "family": "Democracia, eleições e ação coletiva",
+      "name": "Teoria competitiva da democracia",
+      "focus": "A competição pelo voto oferece um ponto de partida para investigar seleção de governantes, alternância e aceitação da derrota.",
+      "topics": [
+        {
+          "name": "Competição entre lideranças",
+          "authors": [
+            "joseph-schumpeter"
+          ]
+        },
+        {
+          "name": "Incerteza eleitoral e alternância",
+          "authors": [
+            "adam-przeworski"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "democracia-participativa-e-deliberativa",
+      "family": "Democracia, eleições e ação coletiva",
+      "name": "Democracia participativa e deliberativa",
+      "focus": "As leituras perguntam quem pode intervir nas decisões, com quais formas de expressão e sob quais regras.",
+      "topics": [
+        {
+          "name": "Aprendizagem pela participação",
+          "authors": [
+            "carole-pateman",
+            "leonardo-avritzer"
+          ]
+        },
+        {
+          "name": "Deliberação, conflito e inclusão",
+          "authors": [
+            "jane-mansbridge",
+            "iris-marion-young"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teorias-da-representacao",
+      "family": "Democracia, eleições e ação coletiva",
+      "name": "Teorias da representação",
+      "focus": "Compare representar interesses, tornar grupos presentes e escolher governantes por eleição ou sorteio.",
+      "topics": [
+        {
+          "name": "Significados da representação",
+          "authors": [
+            "hanna-pitkin"
+          ]
+        },
+        {
+          "name": "Presença política e exclusão",
+          "authors": [
+            "anne-phillips",
+            "iris-marion-young"
+          ]
+        },
+        {
+          "name": "Eleição, sorteio e governo representativo",
+          "authors": [
+            "bernard-manin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teoria-politica-feminista",
+      "family": "Democracia, eleições e ação coletiva",
+      "name": "Teoria política feminista",
+      "focus": "Direitos, divisão entre público e privado e composição das assembleias ganham sentidos distintos nas obras deste percurso.",
+      "topics": [
+        {
+          "name": "Educação e cidadania",
+          "authors": [
+            "mary-wollstonecraft"
+          ]
+        },
+        {
+          "name": "Contrato e relações de gênero",
+          "authors": [
+            "carole-pateman"
+          ]
+        },
+        {
+          "name": "Presença, diferença e voz",
+          "authors": [
+            "anne-phillips",
+            "iris-marion-young"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escola-de-michigan",
+      "family": "Democracia, eleições e ação coletiva",
+      "name": "Escola de Michigan",
+      "focus": "A tradição de estudos de comportamento eleitoral associada a The American Voter investiga como vínculos partidários orientam o voto.",
+      "topics": [
+        {
+          "name": "Identificação partidária",
+          "authors": [
+            "angus-campbell"
+          ]
+        },
+        {
+          "name": "Atitudes políticas e decisão eleitoral",
+          "authors": [
+            "angus-campbell"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abordagem-comparada-dos-partidos-e-sistemas-eleitorais",
+      "family": "Democracia, eleições e ação coletiva",
+      "name": "Abordagem comparada dos partidos e sistemas eleitorais",
+      "focus": "As regras eleitorais alteram os incentivos dos partidos e a tradução das preferências dos eleitores em cadeiras.",
+      "topics": [
+        {
+          "name": "Sistemas partidários e competição",
+          "authors": [
+            "maurice-duverger",
+            "giovanni-sartori",
+            "herbert-kitschelt"
+          ]
+        },
+        {
+          "name": "Votos, cadeiras e representação",
+          "authors": [
+            "g-bingham-powell-jr",
+            "jairo-nicolau"
+          ]
+        },
+        {
+          "name": "Regras e integridade eleitoral",
+          "authors": [
+            "pippa-norris"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teoria-da-mobilizacao-e-do-confronto-politico",
+      "family": "Democracia, eleições e ação coletiva",
+      "name": "Teoria da mobilização e do confronto político",
+      "focus": "Protestos podem ser estudados por suas redes, pelas oportunidades políticas e pelas formas de ação disponíveis.",
+      "topics": [
+        {
+          "name": "Repertórios de mobilização",
+          "authors": [
+            "charles-tilly",
+            "sidney-tarrow"
+          ]
+        },
+        {
+          "name": "Oportunidades políticas e ciclos de protesto",
+          "authors": [
+            "sidney-tarrow"
+          ]
+        },
+        {
+          "name": "Resistência cotidiana",
+          "authors": [
+            "james-c-scott"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teoria-democratica-e-critica-do-autoritarismo",
+      "family": "Democracia, eleições e ação coletiva",
+      "name": "Teoria democrática e crítica do autoritarismo",
+      "focus": "Percurso entre argumentos normativos e históricos sobre pluralismo, violência e as condições de existência da democracia.",
+      "topics": [
+        {
+          "name": "Poder, violência e totalitarismo",
+          "authors": [
+            "hannah-arendt"
+          ]
+        },
+        {
+          "name": "Regras democráticas e pluralismo",
+          "authors": [
+            "norberto-bobbio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolha-racional-e-acao-coletiva",
+      "family": "Instituições, métodos e políticas públicas",
+      "name": "Escolha racional e ação coletiva",
+      "focus": "Modelos baseados em incentivos ajudam a comparar a competição eleitoral com os problemas de cooperação e provisão de bens coletivos.",
+      "topics": [
+        {
+          "name": "Competição eleitoral e cálculo do voto",
+          "authors": [
+            "anthony-downs"
+          ]
+        },
+        {
+          "name": "Bens coletivos e incentivos",
+          "authors": [
+            "mancur-olson",
+            "elinor-ostrom"
+          ]
+        },
+        {
+          "name": "Decisão estratégica sob autoritarismo",
+          "authors": [
+            "milan-svolik"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escola-de-bloomington",
+      "family": "Instituições, métodos e políticas públicas",
+      "name": "Escola de Bloomington",
+      "focus": "Ostrom estuda como os próprios usuários podem construir regras para governar recursos compartilhados.",
+      "topics": [
+        {
+          "name": "Governo dos bens comuns",
+          "authors": [
+            "elinor-ostrom"
+          ]
+        },
+        {
+          "name": "Regras em uso e diversidade institucional",
+          "authors": [
+            "elinor-ostrom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "institucionalismo-historico",
+      "family": "Instituições, métodos e políticas públicas",
+      "name": "Institucionalismo histórico",
+      "focus": "Trajetórias e escolhas passadas ajudam a explicar por que instituições similares produzem resultados políticos diferentes.",
+      "topics": [
+        {
+          "name": "Estado e revoluções sociais",
+          "authors": [
+            "theda-skocpol"
+          ]
+        },
+        {
+          "name": "Conjunturas críticas e incorporação do trabalho",
+          "authors": [
+            "ruth-berins-collier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nova-economia-institucional",
+      "family": "Instituições, métodos e políticas públicas",
+      "name": "Nova economia institucional",
+      "focus": "North examina como regras, incentivos e organizações explicam continuidade e mudança institucional.",
+      "topics": [
+        {
+          "name": "Instituições formais e informais",
+          "authors": [
+            "douglass-north"
+          ]
+        },
+        {
+          "name": "Dependência de trajetória",
+          "authors": [
+            "douglass-north"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "democracia-comparada-e-estudos-de-regimes",
+      "family": "Instituições, métodos e políticas públicas",
+      "name": "Democracia comparada e estudos de regimes",
+      "focus": "As leituras comparam tipos de democracia, arranjos constitucionais, mudanças de regime e formas de limitar os governantes.",
+      "topics": [
+        {
+          "name": "Maioria, consenso e partilha do poder",
+          "authors": [
+            "arend-lijphart"
+          ]
+        },
+        {
+          "name": "Presidencialismo e controles entre poderes",
+          "authors": [
+            "juan-linz",
+            "guillermo-odonnell"
+          ]
+        },
+        {
+          "name": "Autoritarismo e competição desigual",
+          "authors": [
+            "juan-linz",
+            "barbara-geddes",
+            "steven-levitsky",
+            "milan-svolik"
+          ]
+        },
+        {
+          "name": "Desenvolvimento e democracia",
+          "authors": [
+            "seymour-martin-lipset",
+            "adam-przeworski"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metodos-comparativos-e-analise-causal",
+      "family": "Instituições, métodos e políticas públicas",
+      "name": "Métodos comparativos e análise causal",
+      "focus": "O problema comum é distinguir explicações rivais ao observar trajetórias e escolher casos para comparar.",
+      "topics": [
+        {
+          "name": "Seleção de casos",
+          "authors": [
+            "barbara-geddes",
+            "david-collier"
+          ]
+        },
+        {
+          "name": "Rastreamento de processos",
+          "authors": [
+            "david-collier"
+          ]
+        },
+        {
+          "name": "Reformas econômicas em perspectiva comparada",
+          "authors": [
+            "kurt-weyland"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analise-da-decisao-e-das-politicas-publicas",
+      "family": "Instituições, métodos e políticas públicas",
+      "name": "Análise da decisão e das políticas públicas",
+      "focus": "Diferentes abordagens acompanham a decisão sob limites de informação, a entrada de problemas na agenda e a execução de programas.",
+      "topics": [
+        {
+          "name": "Racionalidade limitada",
+          "authors": [
+            "herbert-simon"
+          ]
+        },
+        {
+          "name": "Múltiplos fluxos e agenda governamental",
+          "authors": [
+            "john-kingdon"
+          ]
+        },
+        {
+          "name": "Implementação e burocracia de nível de rua",
+          "authors": [
+            "aaron-wildavsky",
+            "michael-lipsky"
+          ]
+        },
+        {
+          "name": "Orçamento e decisão pública",
+          "authors": [
+            "aaron-wildavsky"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economia-politica-de-hirschman",
+      "family": "Instituições, métodos e políticas públicas",
+      "name": "Economia política de Hirschman",
+      "focus": "As respostas à deterioração das organizações permitem examinar a ação política dentro e fora de mercados.",
+      "topics": [
+        {
+          "name": "Saída e voz",
+          "authors": [
+            "albert-o-hirschman"
+          ]
+        },
+        {
+          "name": "Lealdade e mudança institucional",
+          "authors": [
+            "albert-o-hirschman"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "realismo-e-neorrealismo",
+      "family": "Relações internacionais e desenvolvimento",
+      "name": "Realismo e neorrealismo",
+      "focus": "Morgenthau parte do interesse e do poder. Waltz desloca o centro da explicação para a estrutura do sistema internacional.",
+      "topics": [
+        {
+          "name": "Realismo clássico e interesse nacional",
+          "authors": [
+            "hans-morgenthau"
+          ]
+        },
+        {
+          "name": "Realismo estrutural e equilíbrio de poder",
+          "authors": [
+            "kenneth-waltz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "institucionalismo-liberal",
+      "family": "Relações internacionais e desenvolvimento",
+      "name": "Institucionalismo liberal",
+      "focus": "Keohane investiga como os regimes internacionais podem tornar a cooperação viável mesmo entre Estados que defendem interesses próprios.",
+      "topics": [
+        {
+          "name": "Cooperação após a hegemonia",
+          "authors": [
+            "robert-keohane"
+          ]
+        },
+        {
+          "name": "Informação, compromissos e interdependência",
+          "authors": [
+            "robert-keohane"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construtivismo-em-relacoes-internacionais",
+      "family": "Relações internacionais e desenvolvimento",
+      "name": "Construtivismo em relações internacionais",
+      "focus": "Wendt examina como identidades e expectativas compartilhadas dão sentido às capacidades materiais dos Estados.",
+      "topics": [
+        {
+          "name": "Anarquia e identidade estatal",
+          "authors": [
+            "alexander-wendt"
+          ]
+        },
+        {
+          "name": "Construção social das ameaças",
+          "authors": [
+            "alexander-wendt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abordagens-feministas-das-relacoes-internacionais",
+      "family": "Relações internacionais e desenvolvimento",
+      "name": "Abordagens feministas das relações internacionais",
+      "focus": "Enloe examina os trabalhos e as relações de gênero que sustentam instituições e práticas internacionais.",
+      "topics": [
+        {
+          "name": "Divisão do trabalho e poder internacional",
+          "authors": [
+            "cynthia-enloe"
+          ]
+        },
+        {
+          "name": "Gênero e organizações militares",
+          "authors": [
+            "cynthia-enloe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economia-politica-internacional-de-susan-strange",
+      "family": "Relações internacionais e desenvolvimento",
+      "name": "Economia política internacional de Susan Strange",
+      "focus": "A noção de poder estrutural permite perguntar quem define as condições sob as quais Estados e mercados operam.",
+      "topics": [
+        {
+          "name": "Poder estrutural e mercados",
+          "authors": [
+            "susan-strange"
+          ]
+        },
+        {
+          "name": "Finanças e autoridade do Estado",
+          "authors": [
+            "susan-strange"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estruturalismo-latino-americano-da-cepal",
+      "family": "Relações internacionais e desenvolvimento",
+      "name": "Estruturalismo latino-americano da CEPAL",
+      "focus": "Prebisch parte da posição desigual das economias na divisão internacional do trabalho para pensar o desenvolvimento.",
+      "topics": [
+        {
+          "name": "Centro e periferia",
+          "authors": [
+            "raul-prebisch"
+          ]
+        },
+        {
+          "name": "Comércio e industrialização",
+          "authors": [
+            "raul-prebisch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interpretacoes-da-formacao-politica-brasileira",
+      "family": "Pensamento e pesquisa política no Brasil",
+      "name": "Interpretações da formação política brasileira",
+      "focus": "São interpretações concorrentes sobre a formação do Estado e as relações entre poder local, sociedade e instituições.",
+      "topics": [
+        {
+          "name": "Patrimonialismo, estamento e personalismo",
+          "authors": [
+            "raymundo-faoro",
+            "sergio-buarque-de-holanda"
+          ]
+        },
+        {
+          "name": "Coronelismo e poder local",
+          "authors": [
+            "victor-nunes-leal"
+          ]
+        },
+        {
+          "name": "Formação de classes e exclusão política",
+          "authors": [
+            "florestan-fernandes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estudos-de-cidadania-e-pensamento-negro-brasileiro",
+      "family": "Pensamento e pesquisa política no Brasil",
+      "name": "Estudos de cidadania e pensamento negro brasileiro",
+      "focus": "Compare reconstruções da formação da cidadania com projetos políticos produzidos pelo movimento negro brasileiro.",
+      "topics": [
+        {
+          "name": "Cidadania regulada e direitos sociais",
+          "authors": [
+            "wanderley-guilherme-dos-santos",
+            "jose-murilo-de-carvalho"
+          ]
+        },
+        {
+          "name": "Raça, gênero e participação",
+          "authors": [
+            "lelia-gonzalez",
+            "florestan-fernandes"
+          ]
+        },
+        {
+          "name": "Quilombismo e organização política",
+          "authors": [
+            "abdias-nascimento"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estudos-legislativos-e-presidencialismo-de-coalizao",
+      "family": "Pensamento e pesquisa política no Brasil",
+      "name": "Estudos legislativos e presidencialismo de coalizão",
+      "focus": "Abranches, Figueiredo e Limongi oferecem interpretações distintas sobre formação de maiorias e coordenação entre Executivo e Legislativo.",
+      "topics": [
+        {
+          "name": "Formação de coalizões",
+          "authors": [
+            "sergio-abranches"
+          ]
+        },
+        {
+          "name": "Poder de agenda e disciplina partidária",
+          "authors": [
+            "fernando-limongi-e-argelina-figueiredo"
+          ]
+        },
+        {
+          "name": "Gabinetes e participação dos partidos",
+          "authors": [
+            "rachel-meneguello"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estudos-do-federalismo-brasileiro",
+      "family": "Pensamento e pesquisa política no Brasil",
+      "name": "Estudos do federalismo brasileiro",
+      "focus": "Arretche e Abrucio distinguem dimensões da distribuição de poder entre União, estados e municípios.",
+      "topics": [
+        {
+          "name": "Competências e centralização decisória",
+          "authors": [
+            "marta-arretche"
+          ]
+        },
+        {
+          "name": "Governadores e redemocratização",
+          "authors": [
+            "fernando-abrucio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estudos-dos-partidos-e-do-voto-no-brasil",
+      "family": "Pensamento e pesquisa política no Brasil",
+      "name": "Estudos dos partidos e do voto no Brasil",
+      "focus": "A pesquisa acompanha organizações partidárias, regras da disputa e a composição social do eleitorado em diferentes regimes.",
+      "topics": [
+        {
+          "name": "Formação e organização dos partidos",
+          "authors": [
+            "maria-do-carmo-campello-de-souza",
+            "lucia-hippolito",
+            "rachel-meneguello"
+          ]
+        },
+        {
+          "name": "Oposição sob a ditadura",
+          "authors": [
+            "maria-dalva-kinzo"
+          ]
+        },
+        {
+          "name": "Regras eleitorais e realinhamento do voto",
+          "authors": [
+            "jairo-nicolau",
+            "andre-singer"
+          ]
+        }
+      ]
     }
   ]
 };

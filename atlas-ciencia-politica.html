@@ -3,17 +3,24 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Investigue como o poder se organiza, como as democracias funcionam e como comparar instituições."><title>Atlas de Ciência Política · Portal de Estudos</title>
-  <link rel="stylesheet" href="assets/atlas-leituras.css">
-  <script defer src="assets/leituras-ciencia-politica.js"></script><script defer src="assets/atlas-leituras.js"></script>
+  <link rel="stylesheet" href="assets/atlas-leituras.css?v=escolas1">
+  <script defer src="assets/leituras-ciencia-politica.js?v=escolas1"></script><script defer src="assets/atlas-leituras.js?v=escolas1"></script>
 </head>
 <body>
 <a class="skip" href="#catalogo">Ir ao catálogo</a>
 <header class="mast"><div class="wrap mast-row"><a href="index.html">← Portal de Estudos</a><nav aria-label="Outros atlas"><a href="atlas-filosofia.html">Filosofia</a><a href="atlas-das-ideias.html">Atlas das Ideias</a></nav></div></header>
 <main class="wrap">
   <section class="hero"><div><p class="kicker">Biblioteca de estudos</p><h1>Atlas de<br><em>Ciência Política</em></h1><p class="intro">Investigue como o poder se organiza, como as democracias funcionam e como comparar instituições.</p></div><div class="reading-entry"><p class="kicker">Por onde começar</p><h2 id="opening-question"></h2><a href="#ficha" id="opening-author"></a></div></section>
-  <nav class="tabs" aria-label="Seções"><a href="#catalogo">Autores e obras</a><a href="#debates">Leituras em paralelo</a><a href="#plano">Meu plano</a><a href="#fontes">Fontes</a></nav>
-  <section id="catalogo"><div class="section-title"><h2>Autores e obras</h2><span id="tally"></span></div>
-    <div class="filters"><label>Buscar<input id="search" type="search" placeholder="Autor, obra ou conceito…" autocomplete="off"></label><label>Tema<select id="field"><option value="">Todos os temas</option></select></label><label>Período<select id="period"><option value="">Todos os períodos</option></select></label></div>
+  <nav class="tabs" aria-label="Seções"><a href="#catalogo">Escolas e temas</a><a href="#debates">Leituras em paralelo</a><a href="#plano">Meu plano</a><a href="#fontes">Fontes</a></nav>
+  <section id="catalogo"><div class="section-title"><h2>Escolas e temas</h2><span id="tally" aria-live="polite"></span></div>
+    <details class="school-index"><summary>Consultar o índice de escolas e temas</summary><div id="school-groups"></div></details>
+    <div class="filters">
+      <label>Escola, tradição ou abordagem<select id="school"><option value="">Todas as escolas</option></select></label>
+      <label>Tema<select id="field"><option value="">Todos os temas</option></select></label>
+      <label>Período<select id="period"><option value="">Todos os períodos</option></select></label>
+      <label>Buscar<input id="search" type="search" placeholder="Autor, obra, escola ou tema…" autocomplete="off"></label>
+    </div>
+    <div id="school-focus" hidden><h3></h3><p></p></div>
     <div class="workspace"><div><div id="results" role="group" aria-label="Resultados"></div><p id="empty" hidden>Nenhum resultado. Tente outro termo ou <button type="button" class="text-btn" id="clear">limpe os filtros</button>.</p></div><article id="ficha" class="profile" tabindex="-1" aria-label="Ficha do autor"></article></div>
   </section>
   <section id="debates"><div class="section-title"><h2>Leituras em paralelo</h2></div><div id="pairs" class="pair-grid"></div></section>
