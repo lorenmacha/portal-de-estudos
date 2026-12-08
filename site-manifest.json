@@ -95,7 +95,9 @@
     "literature-study-plan",
     "literature-typography-comparison",
     "economics-typography-themes",
-    "shared-portal-typography-preference"
+    "shared-portal-typography-preference",
+    "philosophy-reading-atlas",
+    "political-science-reading-atlas"
   ],
   "limitations": [
     "youtube-auto-caption-capture-requires-backend",
