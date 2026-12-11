@@ -3,6 +3,10 @@ const catalog=JSON.parse(document.getElementById('catalog').textContent);
 const params=new URLSearchParams(location.search);
 const guide=catalog[params.get('id')];
 if(guide && ["DIR02019","DIR02018","DIR03305","DIR03044","DIR03007"].includes(guide.code))location.replace('https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/guias/'+guide.code+location.search+location.hash);
+/* inicia envio */
+const planosOficiais={"2230":"DIR01101","2231":"DIR01102","2232":"DIR01103","2233":"DIR01104","2272":"DIR02236","2362":"DIR03304","2366":"DIR03309","2369":"DIR03312","2370":"DIR03325","2371":"DIR03326","8679":"DIR01001","8691":"DIR01003","8692":"DIR02004","8693":"DIR01004","18157":"DIR03043"};
+if(guide && planosOficiais[guide.id])location.replace("https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/guias/"+planosOficiais[guide.id]+location.search+location.hash);
+/* fim envio */
 const main=document.querySelector('main');
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 function link(parent,text,url){const a=add(parent,'a',text);a.href=url}
