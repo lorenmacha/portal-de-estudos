@@ -7,5 +7,17 @@
   "display": "standalone",
   "background_color": "#191919",
   "theme_color": "#191919",
-  "lang": "pt-BR"
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/icons/livro-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "assets/icons/livro-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
 }
