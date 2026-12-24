@@ -48,7 +48,7 @@ function mount(parent,mode,tracks,open=false){
  function prepare(){
   all=tracks.flatMap((tr,j)=>tr.items.map((it,i)=>{
    const key=mode+':'+(tr.file||tr.code||'')+':'+it.id;
-   const search=norm([tr.name,tr.group,it.t,it.u,it.b,it.f,it.d,it.q,it.a,it.plan?.topics.join(' '),it.notes?.map(p=>p.name+' '+p.works.join(' ')+' '+p.tags.join(' ')).join(' '),sources[it.s]?.[0],sources[it.s2]?.[0],it.h?'Enem H'+it.h+' Fuvest Unicamp':''].join(' '));
+   const search=norm([tr.name,tr.group,it.t,it.u,it.b,it.f,it.d,it.q,it.a,it.more?.join(' '),it.plan?.topics.join(' '),it.notes?.map(p=>p.name+' '+p.works.join(' ')+' '+p.tags.join(' ')).join(' '),sources[it.s]?.[0],sources[it.s2]?.[0],it.h?'Enem H'+it.h+' Fuvest Unicamp':''].join(' '));
    return {...it,i,j,key,search,tr};
   }));
  }
@@ -77,6 +77,7 @@ function mount(parent,mode,tracks,open=false){
  function coverage(){
   if(mode!=='vest')return;
   const area=cur.tr.group, section=all.filter(o=>o.tr.group===area);
+  const questions=section.reduce((n,o)=>n+(o.more?2:1),0);
   const skills=new Map();
   for(const o of section)if(o.h){
    if(!skills.has(o.h))skills.set(o.h,[]);
@@ -86,7 +87,7 @@ function mount(parent,mode,tracks,open=false){
   const reached=entries.filter(([,v])=>v.some(done)).length;
   const details=$('coverage').querySelector('details');
   const keep=details?.open&&details.dataset.area===area;
-  $('coverage').innerHTML='<details data-area="'+esc(area)+'" '+(keep?'open':'')+'><summary><strong>Matriz do Enem · '+esc(area)+'</strong><span>'+section.length+' tópicos · '+skills.size+' habilidades associadas</span></summary>'+
+  $('coverage').innerHTML='<details data-area="'+esc(area)+'" '+(keep?'open':'')+'><summary><strong>Matriz do Enem · '+esc(area)+'</strong><span>'+section.length+' tópicos · '+questions+' questões · '+skills.size+' habilidades associadas</span></summary>'+
    '<p>Escolha uma habilidade para filtrar as atividades desta área. A associação é uma sugestão de estudo. Uma atividade não esgota a habilidade.</p>'+
    '<div class="skills">'+entries.map(([h,items])=>'<button data-skill="'+h+'" aria-pressed="'+(norm(filter)==='h'+h)+'" title="'+esc(items.map(x=>x.t).join(' · '))+'">H'+h+(items.some(done)?'<small aria-label="uma atividade feita">✓</small>':'')+'</button>').join('')+'</div>'+
    '<p>'+reached+' de '+skills.size+' habilidades com ao menos uma etapa concluída. '+ref('m',entries[0]?.[1][0].pg,'Ler a matriz oficial')+'</p></details>';
@@ -163,6 +164,7 @@ function mount(parent,mode,tracks,open=false){
   (cur.partial?'<small class="notice">O guia original está incompleto. Esta explicação e a resposta sugerida são material de apoio.</small>':'')+
   '<div class="practice"><b>Pratique</b><p>'+esc(cur.q)+'</p>'+
   (cur.a?'<details class="answer"><summary>'+(mode==='vest'?'Ver resposta comentada':'Ver exemplo de resposta')+'</summary><p>'+esc(cur.a)+'</p></details>':'')+
+  (cur.more?'<details class="answer" style="margin-top:10px"><summary>Questão de aprofundamento</summary><p>'+esc(cur.more[0])+'</p><details><summary>Ver resolução da segunda questão</summary><p>'+esc(cur.more[1])+'</p></details></details>':'')+
   (cur.plan?.exercise&&cur.plan.exercise!==cur.q?'<details class="answer"><summary>Atividade de aprofundamento</summary><p>'+esc(cur.plan.exercise)+'</p></details>':'')+
   '</div><div class="open">'+action(cur)+'</div>'+material(cur)+
   '<div class="actions"><button class="done" aria-pressed="'+finished+'" data-action="mark">'+(finished?'✓ Concluída · desfazer':'Concluir etapa')+'</button>'+
