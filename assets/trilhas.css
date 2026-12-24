@@ -1,0 +1,101 @@
+:host{display:block;container-type:inline-size;color-scheme:dark;font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.panel{--bg:#1d2322;--card:#242d2a;--light:#2d3d37;--border:#46554e;--ink:#faf7ed;--soft:#c6cfc9;--accent:#a8d8bf;--hot:#f0cf92;--opposite:#12291f;position:relative;border-radius:17px;background:var(--bg);border:1px solid var(--border);color:var(--ink);overflow:hidden}
+.light{--bg:#fffdf6;--card:#f8f6ec;--light:#e1ede4;--border:#d4d9ca;--ink:#213733;--soft:#4d5c55;--accent:#21614c;--hot:#855516;--opposite:#fff;color-scheme:light}
+h3,p,b,strong,small,button,input,select,a,summary{margin:0;padding:0;line-height:1.5;color:inherit;overflow-wrap:anywhere}
+button,input,select{background:none;border:none;min-width:0;font:inherit}
+button,summary,select{cursor:pointer}
+button,summary{min-height:44px}
+button{text-align:left}
+button:disabled{opacity:.45;cursor:default}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover,button:hover:not(:disabled),summary:hover{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+svg{width:21px;height:21px;flex:none;color:var(--accent)}
+.bar{background:linear-gradient(105deg,var(--light),var(--card))}
+#toggle{display:flex;gap:16px;align-items:center;width:100%;padding:22px 24px}
+#toggle:focus-visible,#rows button:focus-visible{outline-offset:-3px}
+#toggle>svg{width:30px;height:30px}
+#toggle>span:nth-child(2){min-width:0;flex:1}
+#toggle strong,h3{font:500 clamp(1.58rem,3.1cqi,2rem)/1.18 Georgia,serif;letter-spacing:-.027em}
+small{display:block;font-size:.89rem;line-height:1.48;color:var(--soft);font-weight:400}
+#summary{margin-top:4px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.expand{font-size:.91rem;color:var(--accent);display:flex;align-items:center;gap:13px;font-weight:600}
+.expand:before{content:"Abrir trilha"}
+[aria-expanded=true] .expand:before{content:"Recolher"}
+.expand:after,.select:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px)}
+[aria-expanded=true] .expand:after{transform:rotate(225deg) translate(-2px,-2px)}
+#inside{padding:20px}
+.tools,.grid{display:grid;grid-template-columns:minmax(230px,35%) minmax(0,1fr);gap:20px}
+.tools{margin-bottom:18px}
+.select,.query{display:flex;min-width:0;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;position:relative}
+.select span{position:absolute;left:12px;top:-10px;padding:0 5px;font-size:.8rem;color:var(--soft);background:var(--bg)}
+.select:after{position:absolute;right:18px;pointer-events:none}
+select,input{width:100%;height:50px;padding:8px 13px;border-radius:10px}
+select{appearance:none;padding-right:37px;text-overflow:ellipsis}
+option,optgroup{background:var(--bg);color:var(--ink)}
+.query svg{position:absolute;left:14px}
+input{padding-left:44px}
+input::placeholder{color:var(--soft);opacity:1}
+.index{align-self:start;min-width:0}
+.indexHead,.foot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.indexHead{font-size:.94rem}
+#tot{flex:1 1 90px}
+#count,.foot,.after,.before{font-size:.875rem;color:var(--soft)}
+.line{background:var(--border);border-radius:5px;height:5px;margin:12px 0 13px}
+.line i{display:block;background:var(--accent);height:100%;border-radius:5px}
+#rows{position:relative;max-height:470px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;scroll-padding:5px;scrollbar-gutter:stable}
+#rows button{width:100%;display:flex;align-items:center;gap:12px;border-radius:10px;padding:12px 10px;font-size:.97rem;font-weight:560}
+#rows button:hover,#rows button[aria-current=step]{background:var(--light)}
+#rows button[aria-current=step]{box-shadow:inset 3px 0 var(--accent)}
+#rows small{margin-top:2px}
+.num{flex:none;min-width:28px;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:550;text-align:center}
+#detail{scroll-margin-top:92px;min-width:0;background:var(--card);padding:clamp(17px,2.25cqi,28px);border-radius:14px;align-self:start;outline:none}
+.meta,.shelf>b,.practice>b{display:block;color:var(--hot);font-weight:650;font-size:.89rem;letter-spacing:.015em}
+h3{margin:7px 0 10px;font-size:clamp(1.65rem,3.25cqi,2.1rem)}
+#detail p{margin:7px 0 11px;line-height:1.6}
+.before button,.open button,.back,#reset{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.before button{min-height:30px;margin-left:6px}
+.open a,.shelf a{display:block;padding:7px 0;font-size:.955rem}
+.open a,.open button{font-weight:620}
+.shelf,.practice{margin:12px 0;border-top:1px solid var(--border);padding-top:15px}
+.shelf p{font-size:.93rem}
+.shelf>small{margin-bottom:7px}
+.shelf summary{font-size:.935rem;font-weight:580;padding:10px 0}
+.shelf details[open]{padding-bottom:7px}
+.shelf details p{font-size:.92rem;color:var(--soft)}
+.links,.actions{display:flex;gap:7px 13px;flex-wrap:wrap;align-items:center}
+.links{margin-top:8px}
+.actions{margin-top:18px;gap:8px}
+.actions button{border:1px solid var(--border);padding:10px 14px;font-size:.92rem;border-radius:10px;font-weight:600;text-align:center}
+.actions .done{margin-right:auto;color:var(--opposite);background:var(--accent);border-color:var(--accent)}
+.actions .done:hover{background:var(--hot);color:var(--opposite);border-color:var(--hot)}
+.after{margin-top:12px}
+.foot{margin:18px 0 0}
+#msg{color:var(--accent)}
+.back{display:none}
+@container(max-width:740px){
+ #toggle{padding:18px 15px;gap:10px}
+ #toggle>svg{width:25px;height:25px}
+ #inside{padding:17px 12px 12px}
+ .tools{gap:13px;grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr;gap:15px}
+ #rows{max-height:210px}
+ #rows button{padding:9px 8px}
+ .indexHead{font-size:.9rem}
+ .expand:before,[aria-expanded=true] .expand:before{display:none}
+ .expand{padding-right:6px}
+ .back{display:block;margin-top:9px}
+ .foot{padding:0 4px}
+ .actions button{padding:9px 11px}
+}
+@container(max-width:520px){
+ .tools{grid-template-columns:1fr}
+ #toggle strong{font-size:1.4rem}
+ #toggle>svg{display:none}
+ #detail{padding:16px 13px}
+ #rows{max-height:190px}
+ .actions button{flex:1}
+ .actions .done{flex-basis:100%}
+}

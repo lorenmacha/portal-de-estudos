@@ -1,0 +1,271 @@
+/* Mapa de estudo do portal. O estado das etapas não interfere em livros ou avaliações. */
+(() => {
+'use strict';
+const data=window.trilhasDeEstudo;
+if (!data) return;
+const {groups,sources}=data;
+const asset=new URL('.',document.currentScript.src);
+const root=new URL('../',asset);
+const here=location.pathname.split('/').pop()||'index.html';
+const get=id=>document.getElementById(id);
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const address=(path,id)=>new URL(path+(id?'#'+encodeURIComponent(id):''),root).href;
+const ext=(url,txt,cls='')=>'<a class="'+cls+'" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(txt)+'</a>';
+const ref=(k,pg=0,title='')=>ext(sources[k][1]+(pg?'#page='+pg:''),title||sources[k][0]);
+const topics=[
+ ['platao|platonismo','plato'],['aristot','aristotle'],['cicero','cicero'],['agostinho','augustine'],['aquino','aquinas'],['maquiavel','machiavelli'],['descartes','descartes'],['hobbes','hobbes'],['locke','locke'],['montesquieu','montesquieu'],['hume','hume'],['rousseau','rousseau'],['adam smith','smith-moral-political'],['kant','kant'],['burke','burke'],['bentham','bentham'],['hegel','hegel'],['comte','comte'],['marx','marx'],['spencer','spencer'],['stuart mill','mill'],['kierkegaard','kierkegaard'],['nietzsche','nietzsche'],['weber','weber'],['schmitt','schmitt'],['horkheimer','horkheimer'],['adorno','adorno'],['marcuse','marcuse'],['lukacs','lukacs'],['oakeshott','oakeshott'],['fanon','frantz-fanon'],['nozick','nozick-political'],['rawls','rawls'],['foucault','foucault'],
+ ['confuci','confucius'],['daoismo','daoism'],['moismo','mohism'],['madhyamaka','madhyamaka'],['vedanta','shankara'],['kyoto','kyoto-school'],['judaica medieval','maimonides'],['racionalismo moderno|empirismo britanico','rationalism-empiricism'],['contratualismo','contractarianism'],['utilitarismo','utilitarianism-history'],['historicismo','history'],['frankfurt','critical-theory'],['pragmatismo','pragmatism'],['analitica','analysis'],['fenomenologia','phenomenology'],['existencialismo','existentialism'],['hermeneutica','hermeneutics'],['estruturalismo e desconstrucao','postmodernism'],['racionalismo critico','popper'],['kuhn','thomas-kuhn'],['etica das virtudes','ethics-virtue'],['tecnica e das midias','technology'],['positivismo juridico','legal-positivism'],['interpretativismo juridico','law-interpretivist'],['das capacidades','capability-approach'],['filosofias africanas','african-sage'],['filosofia e pedagogia','liberation'],['teorias da representacao','political-representation'],['democracia|poliarquia','democracy'],['republicanismo','republicanism'],['legismo chines','chinese-legalism'],['liberalismo politico','liberalism'],['soberania','sovereignty'],['federalismo','federalism'],['conservadorismo','conservatism'],['socialistas','socialism'],['colonial','colonialism'],['nacao','nationalism'],['acao coletiva','free-rider'],['realismo e neorrealismo','realism-intl-relations'],['feminista','feminism-political'],['ceticismo pirronico','skepticism-ancient'],['neoplatonismo','neoplatonism'],['epicurismo','epicurus'],['estoicismo','stoicism']
+].map(([x,y])=>[new RegExp(x),'sep:'+y]);
+function bestRef(subject,fallback){
+ const found=topics.find(([re])=>re.test(norm(subject)));
+ return found&&sources[found[1]]?found[1]:fallback;
+}
+const memory=new Map();
+const ns='trilhas-estudo:v1:';
+let blocked=false;
+function read(key){
+  if(memory.has(key))return memory.get(key);
+  try{return localStorage.getItem(ns+key)}catch{blocked=true;return null}
+}
+function write(key,v){
+  try{v===null?localStorage.removeItem(ns+key):localStorage.setItem(ns+key,v)}
+  catch{blocked=true;memory.set(key,v)}
+}
+const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 5c4-1 6-1 9 1 3-2 5-2 9-1v14c-4-1-6-1-9 1-3-2-5-2-9-1zM12 6v14"/></svg>';
+const searchIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>';
+function mount(parent,mode,tracks,open=false){
+ const host=document.createElement('div');
+ host.className='trilhas-estudo';
+ host.style.cssText='width:100%;min-width:0;grid-column:1/-1;display:block;margin:18px 0 28px;scroll-margin-top:105px';
+ parent.after(host);
+ const shadow=host.attachShadow({mode:'open'});
+ const light=!!window.atlasDeLeituras;
+ let all=[],cur,filter='';
+ const title={vest:'Trilhas de vestibular',idiomas:'Prática de idiomas',guias:'Roteiro por unidade',direito:'Percurso do semestre',ideias:'Percurso de autores',filosofia:'Trilhas de filosofia','ciencia-politica':'Trilhas de ciência política'}[mode];
+ const label={vest:'Disciplina',idiomas:'Idioma',guias:'Guia',direito:'Semestre',ideias:'Período'}[mode]||'Grupo de escolas';
+ const pathKey='last:'+mode;
+ function prepare(){
+  all=tracks.flatMap((tr,j)=>tr.items.map((it,i)=>{
+   const key=mode+':'+(tr.file||tr.code||'')+':'+it.id;
+   const search=norm([tr.name,tr.group,it.t,it.u,it.b,it.f,it.d,it.q,sources[it.s]?.[0],it.h?'Enem H'+it.h+' Fuvest Unicamp':''].join(' '));
+   return {...it,i,j,key,search,tr};
+  }));
+ }
+ prepare();
+ if(!all.length){host.remove();return}
+ const anchor=()=>all.find(x=>x.id===location.hash.slice(1)&&x.tr.file?.endsWith(here));
+ cur=anchor()||all.find(x=>x.key===read(pathKey))||all[0];
+ const done=o=>read('done:'+o.key)==='1';
+ shadow.innerHTML='<link rel="stylesheet" href="'+new URL('trilhas.css?v=1',asset)+'"><section class="panel '+(light?'light':'')+'" aria-label="'+title+'"><div class="bar"><button id="toggle" aria-expanded="'+open+'" aria-controls="inside">'+icon+'<span><strong>'+title+'</strong><small id="summary"></small></span><span class="expand"></span></button></div><div id="inside" '+(open?'':'hidden')+'><div class="tools"><label class="select"><span>'+label+'</span><select id="track"></select></label><label class="query">'+searchIcon+'<input type="search" id="find" aria-label="Buscar tópico ou fonte" placeholder="Buscar tópico ou fonte"></label></div><div class="grid"><div class="index"><div class="indexHead"><b id="tot"></b><span id="count"></span></div><div class="line"><i></i></div><div id="rows" role="group" aria-label="Tópicos em sequência"></div></div><article tabindex="-1" id="detail"></article></div><div class="foot"><span id="save"></span><span id="msg" aria-live="polite"></span></div></div></section>';
+ const $=id=>shadow.getElementById(id);
+ const fit=()=>{$('find').placeholder=host.clientWidth<340?'Buscar tópico':'Buscar tópico ou fonte'};
+ new ResizeObserver(fit).observe(host);
+ const toggle=$('toggle'),panel=$('inside'),rows=$('rows'),detail=$('detail');
+ function options(){
+  $('track').replaceChildren();
+  const batches=new Map();
+  tracks.forEach((t,j)=>{
+   const op=new Option(t.name,String(j));
+   if(mode==='vest'&&tracks.length>4){
+    if(!batches.has(t.group)){const a=document.createElement('optgroup');a.label=t.group;$('track').append(a);batches.set(t.group,a)}
+    batches.get(t.group).append(op);
+   }else $('track').append(op);
+  });
+ }
+ options();
+ function list(){
+  const chosen=all.filter(o=>o.tr===cur.tr);
+  const count=chosen.filter(done).length;
+  const query=norm(filter).split(' ').filter(Boolean);
+  const shown=query.length?all.filter(o=>query.every(a=>o.search.includes(a))).sort((x,y)=>Number(norm(y.t).includes(norm(filter)))-Number(norm(x.t).includes(norm(filter)))):chosen;
+  $('summary').textContent=cur.tr.name+' · '+(cur.i+1)+' de '+chosen.length+' · '+cur.t;
+  $('tot').textContent=query.length?'Resultados':cur.tr.name;
+  $('count').textContent=query.length?String(shown.length):count+' de '+chosen.length+' feitos';
+  $('track').value=cur.j;
+  shadow.querySelector('.line i').style.width=(count/chosen.length*100)+'%';
+  rows.innerHTML=shown.map(o=>'<button data-index="'+all.indexOf(o)+'" aria-current="'+(o===cur?'step':'false')+'"><span class="num">'+(done(o)?'<span aria-label="Concluído">✓</span>':String(o.i+1).padStart(2,'0'))+'</span><span>'+esc(o.t)+'<small>'+esc(query.length?o.tr.name:o.u)+'</small></span></button>').join('')||'<p>Nenhuma etapa encontrada. <button id="reset">Limpar busca</button></p>';
+  if(!query.length){
+   const b=rows.querySelector('[aria-current=step]');
+   if(b)rows.scrollTop=b.offsetTop-rows.clientHeight/3;
+  }else rows.scrollTop=0;
+  $('save').textContent=blocked?'O navegador bloqueou o armazenamento. As etapas ficam só nesta sessão.':'Etapas salvas neste navegador, separadas das leituras e atividades originais.';
+ }
+ function action(o){
+  if(o.open)return '<button id="visit">'+esc(o.caption)+'</button>';
+  if(!o.tr.file)return '';
+  const same=o.tr.file.endsWith(here);
+  return '<a href="'+esc(address(o.tr.file,o.id))+'" '+(same?'':'target="_blank" rel="noopener noreferrer"')+'>'+(o.partial?'Ver trecho disponível':mode==='vest'?'Abrir no material':'Abrir unidade')+'</a>';
+ }
+ function material(o){
+  let h='<div class="shelf"><b>Material de estudo</b>'+ref(o.s)+(o.s2?' '+ref(o.s2):'');
+  if(o.b)h+='<p>'+esc(o.b)+'</p><small>'+esc(o.f)+'</small>';
+  if(mode==='vest'){
+   if(o.u==='Compreensão textual'||o.u==='Organização da frase')h+=ref('esp');
+   if(o.tr.name==='Literatura')h+=ext('https://atlas-de-literatura-lm.workspace-de-3109.chatgpt.site/?mapa=realismo','Mapa de Literatura · privado');
+   h+='<details><summary>Programas e provas</summary><p>A correspondência entre tópico e habilidade é uma sugestão de estudo. Consulte o enunciado e as regras da edição escolhida.</p>'+(o.h?ref('m',o.pg,'Enem · '+o.tr.group+' · H'+o.h):ref('red'))+ref('fuv',o.fu,'Fuvest 2027 · programa da área')+ref('enp')+ref('uc')+'</details>';
+  }
+  let term=((mode==='direito'?'':o.u)+' '+o.t).replace(/Unidade do guia|Prática de idiomas/gi,'').trim();
+  if(o.tr.name==='Inglês'||o.tr.name==='Espanhol')term=o.tr.name+' '+o.t;
+  const domain=new URL(sources[o.s][1]).hostname.replace(/^www\./,'');
+  let more=[[domain,domain],['scielo.br','SciELO']];
+  if(mode==='vest')more.push(['fuvest.br','Fuvest'],['comvest.unicamp.br','Unicamp'],['ufrgs.br/coperse','UFRGS'],['gov.br/inep','Inep']);
+  if(mode==='direito'||mode==='guias')more.push(['lume.ufrgs.br','UFRGS · Lume'],['stj.jus.br','STJ']);
+  h+='<details><summary>Pesquisar este tópico</summary><small>Buscar no Google apenas no domínio escolhido. Os resultados externos precisam ser avaliados.</small><div class="links">'+more.map(([site,name])=>ext('https://www.google.com/search?q='+encodeURIComponent('site:'+site+' '+term),name)).join('')+'</div></details></div>';
+  return h;
+ }
+ function render(){
+  list();
+  const n=all.indexOf(cur),next=all[n+1],prev=all[n-1],finished=done(cur);
+  detail.innerHTML='<div class="meta">Etapa '+(cur.i+1)+' de '+cur.tr.items.length+' · '+esc(cur.u)+'</div><h3>'+esc(cur.t)+'</h3>'+
+  (prev&&prev.tr===cur.tr?'<p class="before">Antes deste tópico <button data-action="prev">'+esc(prev.t)+'</button></p>':'')+
+  (cur.d?'<p>'+esc(cur.d)+'</p>':'')+
+  (cur.partial?'<small class="notice">A unidade original está incompleta. O trecho disponível serve como ponto de partida.</small>':'')+
+  '<div class="open">'+action(cur)+'</div>'+material(cur)+
+  '<div class="practice"><b>Pratique</b><p>'+esc(cur.q)+'</p></div>'+
+  '<div class="actions"><button class="done" aria-pressed="'+finished+'" data-action="mark">'+(finished?'✓ Concluída · desfazer':'Concluir etapa')+'</button>'+
+  '<button data-action="prev" '+(prev?'':'disabled')+'>Anterior</button><button data-action="next" '+(next?'':'disabled')+'>Próxima</button></div>'+
+  (next?'<div class="after">A seguir · '+esc(next.tr!==cur.tr?next.tr.name+' / '+next.t:next.t)+'</div>':'<div class="after">Última etapa deste percurso</div>')+
+  '<button data-action="list" class="back">Voltar aos tópicos</button>';
+ }
+ function go(row,focus=false){
+  if(!row)return;
+  cur=row;filter='';$('find').value='';write(pathKey,cur.key);$('msg').textContent='';render();
+  if(focus){
+    detail.focus({preventScroll:true});
+    if(shadow.querySelector('.grid').clientWidth<700||detail.getBoundingClientRect().top<72)detail.scrollIntoView({block:'start'});
+  }
+ }
+ function expand(on){
+  panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));
+  if(on)list();
+ }
+ toggle.onclick=()=>expand(panel.hidden);
+ $('find').oninput=()=>{filter=$('find').value;list()};
+ $('find').onkeydown=ev=>{if(ev.key==='Enter')rows.querySelector('[data-index]')?.click()};
+ $('track').onchange=()=>{
+  const subset=all.filter(o=>o.j===Number($('track').value));
+  go(subset.find(o=>!done(o))||subset[0]);
+ };
+ rows.onclick=ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.id==='reset'){filter='';$('find').value='';list();$('find').focus();return}
+  go(all[Number(b.dataset.index)],true);
+ };
+ detail.onclick=ev=>{
+  const el=ev.target.closest('button');if(!el)return;
+  if(el.id==='visit'){cur.open();return}
+  const act=el.dataset.action;
+  if(act==='prev'||act==='next'){go(all[all.indexOf(cur)+(act==='prev'?-1:1)],true);return}
+  if(act==='list'){host.scrollIntoView({block:'start'});rows.querySelector('[aria-current=step]')?.focus({preventScroll:true});return}
+  if(act==='mark'){
+   const val=!done(cur);
+   write('done:'+cur.key,val?'1':null);write(pathKey,cur.key);
+   el.setAttribute('aria-pressed',String(val));el.textContent=val?'✓ Concluída · desfazer':'Concluir etapa';
+   list();$('msg').textContent=val?'Etapa concluída.':'Conclusão desfeita.';
+  }
+ };
+ window.addEventListener('storage',e=>{if(e.key?.startsWith(ns+'done:'))render()});
+ window.addEventListener('hashchange',()=>{const link=anchor();if(link)go(link)});
+ render();
+ shadow.querySelector('link').addEventListener('load',()=>{if(!panel.hidden&&!filter)list()});
+ const focusId=id=>{expand(true);go(all.find(o=>o.id===id));host.scrollIntoView({block:'start'});toggle.focus({preventScroll:true})};
+ return {focusId,refresh(next,first){tracks=next;prepare();options();go(all.find(x=>x.id===first)||all[0])}};
+}
+function see(el){el?.scrollIntoView({block:'start'});if(el){el.tabIndex=-1;el.focus({preventScroll:true})}}
+function extraUnits(){
+ const index=window.PORTAL_SEARCH_INDEX||[];
+ const main=document.querySelector('main');
+ for(const x of index.filter(x=>x.file===here&&x.anchor&&!get(x.anchor))){
+  const section=document.createElement('section');section.id=x.anchor;
+  section.innerHTML='<h2>'+esc(x.section)+'</h2><p><b>Resumo parcial do índice</b></p><p>'+esc(x.text)+'</p>';
+  main.append(section);
+ }
+ const target=get(location.hash.slice(1));
+ if(target)requestAnimationFrame(()=>see(target));
+}
+function hook(el,fn){
+ const b=document.createElement('button');b.type='button';b.textContent='Ver na trilha';
+ b.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;margin:5px 0;background:transparent;border:1px solid currentColor;border-radius:9px;font:600 14px/1.35 system-ui;color:inherit;cursor:pointer';
+ b.onclick=fn;el.after(b);
+}
+if(get('vestibular')&&get('guias')){
+ for(const [where,mode,open] of [['vestibular','vest',true],['guias','guias',false],['linguas','idiomas',true]]){
+  mount(get(where).querySelector('.section-head'),mode,groups[mode],open);
+ }
+}else if(groups.vest.some(x=>x.file.endsWith('/'+here))){
+ const ctx=mount(document.querySelector('main header'),'vest',groups.vest.filter(g=>g.file.endsWith('/'+here)),!location.hash);
+ for(const t of document.querySelectorAll('h4[id]'))hook(t,()=>ctx.focusId(t.id));
+}else if(groups.guias.some(x=>x.file.endsWith('/'+here))){
+ extraUnits();
+ const track=groups.guias.filter(g=>g.file.endsWith('/'+here));
+ const ctx=mount(document.querySelector('header'),'guias',track,!location.hash);
+ for(const r of track[0].items){const h=get(r.id)?.querySelector('h2');if(h)hook(h,()=>ctx.focusId(r.id))}
+}else if(here==='curriculo-direito.html'){
+ const groupsByVersion=[...document.querySelectorAll('[data-version]')].map(v=>[...v.querySelectorAll('details[data-semestre]')].map(stage=>{
+  const term=stage.dataset.semestre;
+  return {name:term+'º semestre',group:'Direito',code:v.dataset.version+'-'+term,items:[...stage.querySelectorAll('article')].map(card=>{
+   const t=card.querySelector('h3').textContent;
+   const code=card.querySelector('small').textContent.split(' · ')[0];
+   const id=v.dataset.version+'-'+(code==='Atividade curricular'?t:code);
+   const [s,d,q]=data.law[id]||['dir','Consulte o plano da disciplina.','Registre o objetivo e as fontes da disciplina.'];
+   return {id,t,u:code,s,d,q,caption:'Localizar na grade',open:()=>{
+    get('query').value='';get('query').dispatchEvent(new Event('input'));
+    if(get('semestre').value&&get('semestre').value!==term){get('semestre').value=term;get('semestre').dispatchEvent(new Event('change'))}
+    stage.open=true;see(card);
+   }};
+  })};
+ }));
+ const selected=()=>groupsByVersion[get('versao').selectedIndex];
+ const api=mount(document.querySelector('nav'),'direito',selected());
+ function sync(){api.refresh(selected(),selected().find(g=>g.name.startsWith(get('semestre').value+'º'))?.items[0].id)}
+ get('versao').addEventListener('change',sync);get('semestre').addEventListener('change',sync);
+ if(get('semestre').value)sync();
+ for(const v of document.querySelectorAll('[data-version]'))for(const card of v.querySelectorAll('article')){
+  const code=card.querySelector('small').textContent.split(' · ')[0];
+  const id=v.dataset.version+'-'+(code==='Atividade curricular'?card.querySelector('h3').textContent:code);
+  hook(card.lastElementChild,()=>api.focusId(id));
+ }
+}else if(window.atlasDeLeituras){
+ const atlas=window.atlasDeLeituras;
+ atlas.sources.forEach((x,i)=>sources['s'+i]=[x.title,x.url]);
+ const byId=new Map(atlas.people.map(p=>[p.id,p]));
+ const tracks=[];
+ for(const school of atlas.schools){
+  let t=tracks.find(t=>t.name===school.family);
+  if(!t)tracks.push(t={name:school.family,items:[]});
+  for(const topic of school.topics){
+   const a=topic.authors.map(id=>byId.get(id)).filter(Boolean),first=a[0];
+   const ids=topic.authors.join(' '),term=norm(school.name+' '+topic.name);
+   let s=atlas.id==='filosofia'?'sep':'books';
+   if(atlas.id==='filosofia'){
+    const special=[['platao','s1'],['aristoteles','s2'],['kyoto','s3'],['averrois','s5'],['estoic','s6'],['positivismo juridico','s7'],['dworkin','s8']].find(([q])=>(term+' '+ids).includes(q));
+    if(special)s=special[1];
+   }else{
+    const special=[['presidencialismo de coalizao','s2'],['eleitor','s3'],['arretche','s5'],['institucionalismo','s6'],['pensamento politico brasileiro','s7'],['prebisch','s8'],['hobbes','yale'],['maquiavel','yale']].find(([q])=>(term+' '+ids).includes(q));
+    if(special)s=special[1];
+   }
+   const specific=bestRef(school.name,bestRef(first.name,s));
+   if(s==='sep'||s==='books')s=specific;
+   if(atlas.id==='ciencia-politica'&&school.family.includes('no Brasil')&&s==='books')s='s7';
+   t.items.push({id:school.id+'-'+norm(topic.name).replaceAll(' ','-'),u:school.name,t:topic.name,d:school.focus,
+    b:a.map(p=>p.name).join(' · '),f:first?.works[0],s,s2:s!==specific&&specific.startsWith('sep:')?specific:null,q:first?.question+' '+(a.length>1?'Compare as respostas de '+first.name+' e '+a[1].name+'.':first?.guide),
+    caption:'Abrir autores e obras',open:()=>{
+     get('search').value='';get('period').value='';get('school').value=school.id;get('school').dispatchEvent(new Event('change'));
+     get('field').value=topic.name;get('field').dispatchEvent(new Event('change'));see(get('catalogo'));
+    }});
+  }
+ }
+ mount(document.querySelector('nav.tabs'),atlas.id,tracks);
+}else if(here==='atlas-das-ideias.html'&&typeof A!=='undefined'){
+ const periods=['Antiguidade','Medieval','Moderna','Seculo XIX','Seculo XX','Contemporanea'];
+ const refs={Antiguidade:'plat',Medieval:'phil',Moderna:'yale','Seculo XIX':'sep','Seculo XX':'books',Contemporanea:'sep'};
+ const tr=periods.map(p=>({name:eraLabel[p],items:A.filter(a=>a.era===p).sort((a,b)=>a.born-b.born).map(a=>({
+   id:norm(a.name),t:a.name,u:a.trad,d:a.desc,b:a.works.join(' · '),f:eraLabel[p],
+   s:bestRef(a.name,({'Karl Marx':'marx','Max Weber':'soc','Jean-Jacques Rousseau':'rus','Michel Foucault':'pho'})[a.name]||refs[p]),
+   q:'Leia um trecho de '+a.works[0]+'. Identifique uma tese, a razão que a sustenta e uma possível objeção. Compare com um autor relacionado no mapa.',
+   caption:'Abrir perfil no mapa',open:()=>{selectAuthor(a);see(get('detailPanel'))}
+ }))})).filter(t=>t.items.length);
+ mount(document.querySelector('.nav'),'ideias',tr);
+}
+})();
