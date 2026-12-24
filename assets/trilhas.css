@@ -99,3 +99,22 @@ h3{margin:7px 0 10px;font-size:clamp(1.65rem,3.25cqi,2.1rem)}
  .actions button{flex:1}
  .actions .done{flex-basis:100%}
 }
+
+#coverage:not(:empty){margin:-3px 0 18px;padding:0 14px;border-radius:12px;border:1px solid var(--border)}
+#coverage summary,.answer summary,.syllabus summary{padding:11px 0;color:var(--accent);font-size:.94rem;font-weight:600}
+#coverage summary span{color:var(--soft);font-size:.85rem;display:inline-block;margin:0 0 0 12px;font-weight:400}
+#coverage p{margin:6px 0 14px;color:var(--soft);font-size:.94rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}
+.skills button{border-radius:8px;background:var(--light);text-align:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.skills small{display:inline;color:inherit}
+.skills button[aria-pressed=true],.skills button:hover{background:var(--accent);color:var(--opposite)}
+.answer,.syllabus{background:var(--bg);border-radius:10px;padding:0 15px;overflow-wrap:anywhere}
+.answer[open],.syllabus{padding-bottom:7px}
+.answer[open] summary{color:var(--hot)}
+.syllabus{padding-top:12px}
+.syllabus b{color:var(--hot);font-size:.95rem}
+.syllabus ol{padding-left:20px;margin:8px 0}
+.syllabus li+li{margin-top:4px}
+.syllabus small{padding-bottom:12px}
+.syllabus details+details{border-top:1px solid var(--border)}
+@container(max-width:600px){#coverage summary span{display:block;margin:3px 0 0 15px}.skills{grid-template-columns:repeat(auto-fit,minmax(47px,1fr))}}

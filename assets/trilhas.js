@@ -48,7 +48,7 @@ function mount(parent,mode,tracks,open=false){
  function prepare(){
   all=tracks.flatMap((tr,j)=>tr.items.map((it,i)=>{
    const key=mode+':'+(tr.file||tr.code||'')+':'+it.id;
-   const search=norm([tr.name,tr.group,it.t,it.u,it.b,it.f,it.d,it.q,sources[it.s]?.[0],it.h?'Enem H'+it.h+' Fuvest Unicamp':''].join(' '));
+   const search=norm([tr.name,tr.group,it.t,it.u,it.b,it.f,it.d,it.q,it.a,it.plan?.topics.join(' '),it.notes?.map(p=>p.name+' '+p.works.join(' ')+' '+p.tags.join(' ')).join(' '),sources[it.s]?.[0],sources[it.s2]?.[0],it.h?'Enem H'+it.h+' Fuvest Unicamp':''].join(' '));
    return {...it,i,j,key,search,tr};
   }));
  }
@@ -57,7 +57,7 @@ function mount(parent,mode,tracks,open=false){
  const anchor=()=>all.find(x=>x.id===location.hash.slice(1)&&x.tr.file?.endsWith(here));
  cur=anchor()||all.find(x=>x.key===read(pathKey))||all[0];
  const done=o=>read('done:'+o.key)==='1';
- shadow.innerHTML='<link rel="stylesheet" href="'+new URL('trilhas.css?v=1',asset)+'"><section class="panel '+(light?'light':'')+'" aria-label="'+title+'"><div class="bar"><button id="toggle" aria-expanded="'+open+'" aria-controls="inside">'+icon+'<span><strong>'+title+'</strong><small id="summary"></small></span><span class="expand"></span></button></div><div id="inside" '+(open?'':'hidden')+'><div class="tools"><label class="select"><span>'+label+'</span><select id="track"></select></label><label class="query">'+searchIcon+'<input type="search" id="find" aria-label="Buscar tópico ou fonte" placeholder="Buscar tópico ou fonte"></label></div><div class="grid"><div class="index"><div class="indexHead"><b id="tot"></b><span id="count"></span></div><div class="line"><i></i></div><div id="rows" role="group" aria-label="Tópicos em sequência"></div></div><article tabindex="-1" id="detail"></article></div><div class="foot"><span id="save"></span><span id="msg" aria-live="polite"></span></div></div></section>';
+ shadow.innerHTML='<link rel="stylesheet" href="'+new URL('trilhas.css?v=2',asset)+'"><section class="panel '+(light?'light':'')+'" aria-label="'+title+'"><div class="bar"><button id="toggle" aria-expanded="'+open+'" aria-controls="inside">'+icon+'<span><strong>'+title+'</strong><small id="summary"></small></span><span class="expand"></span></button></div><div id="inside" '+(open?'':'hidden')+'><div class="tools"><label class="select"><span>'+label+'</span><select id="track"></select></label><label class="query">'+searchIcon+'<input type="search" id="find" aria-label="Buscar tópico ou fonte" placeholder="Buscar tópico ou fonte"></label></div><div id="coverage"></div><div class="grid"><div class="index"><div class="indexHead"><b id="tot"></b><span id="count"></span></div><div class="line"><i></i></div><div id="rows" role="group" aria-label="Tópicos em sequência"></div></div><article tabindex="-1" id="detail"></article></div><div class="foot"><span id="save"></span><span id="msg" aria-live="polite"></span></div></div></section>';
  const $=id=>shadow.getElementById(id);
  const fit=()=>{$('find').placeholder=host.clientWidth<340?'Buscar tópico':'Buscar tópico ou fonte'};
  new ResizeObserver(fit).observe(host);
@@ -74,13 +74,43 @@ function mount(parent,mode,tracks,open=false){
   });
  }
  options();
+ function coverage(){
+  if(mode!=='vest')return;
+  const area=cur.tr.group, section=all.filter(o=>o.tr.group===area);
+  const skills=new Map();
+  for(const o of section)if(o.h){
+   if(!skills.has(o.h))skills.set(o.h,[]);
+   skills.get(o.h).push(o);
+  }
+  const entries=[...skills.entries()].sort(([a],[b])=>a-b);
+  const reached=entries.filter(([,v])=>v.some(done)).length;
+  const details=$('coverage').querySelector('details');
+  const keep=details?.open&&details.dataset.area===area;
+  $('coverage').innerHTML='<details data-area="'+esc(area)+'" '+(keep?'open':'')+'><summary><strong>Matriz do Enem · '+esc(area)+'</strong><span>'+section.length+' tópicos · '+skills.size+' habilidades associadas</span></summary>'+
+   '<p>Escolha uma habilidade para filtrar as atividades desta área. A associação é uma sugestão de estudo. Uma atividade não esgota a habilidade.</p>'+
+   '<div class="skills">'+entries.map(([h,items])=>'<button data-skill="'+h+'" aria-pressed="'+(norm(filter)==='h'+h)+'" title="'+esc(items.map(x=>x.t).join(' · '))+'">H'+h+(items.some(done)?'<small aria-label="uma atividade feita">✓</small>':'')+'</button>').join('')+'</div>'+
+   '<p>'+reached+' de '+skills.size+' habilidades com ao menos uma etapa concluída. '+ref('m',entries[0]?.[1][0].pg,'Ler a matriz oficial')+'</p></details>';
+ }
+ $('coverage').onclick=ev=>{
+  const el=ev.target.closest('button[data-skill]');
+  if(!el)return;
+  filter=el.getAttribute('aria-pressed')==='true'?'':'H'+el.dataset.skill;
+  $('find').value=filter;
+  list();
+  $('coverage').querySelector('details').open=false;
+  const first=rows.querySelector('[data-index]');
+  if(first){first.focus({preventScroll:true});rows.scrollTop=0}
+  if(shadow.querySelector('.grid').clientWidth<700)rows.scrollIntoView({block:'center'});
+ };
  function list(){
+  coverage();
   const chosen=all.filter(o=>o.tr===cur.tr);
   const count=chosen.filter(done).length;
   const query=norm(filter).split(' ').filter(Boolean);
-  const shown=query.length?all.filter(o=>query.every(a=>o.search.includes(a))).sort((x,y)=>Number(norm(y.t).includes(norm(filter)))-Number(norm(x.t).includes(norm(filter)))):chosen;
+  const skill=mode==='vest'&&norm(filter).match(/^(?:enem *)?h *(\d{1,2})$/);
+  const shown=skill?all.filter(o=>o.tr.group===cur.tr.group&&o.h>0&&o.h===Number(skill[1])):query.length?all.filter(o=>query.every(a=>o.search.includes(a))).sort((x,y)=>Number(norm(y.t).includes(norm(filter)))-Number(norm(x.t).includes(norm(filter)))):chosen;
   $('summary').textContent=cur.tr.name+' · '+(cur.i+1)+' de '+chosen.length+' · '+cur.t;
-  $('tot').textContent=query.length?'Resultados':cur.tr.name;
+  $('tot').textContent=skill?'H'+skill[1]+' · '+cur.tr.group:query.length?'Resultados':cur.tr.name;
   $('count').textContent=query.length?String(shown.length):count+' de '+chosen.length+' feitos';
   $('track').value=cur.j;
   shadow.querySelector('.line i').style.width=(count/chosen.length*100)+'%';
@@ -99,12 +129,15 @@ function mount(parent,mode,tracks,open=false){
  }
  function material(o){
   let h='<div class="shelf"><b>Material de estudo</b>'+ref(o.s)+(o.s2?' '+ref(o.s2):'');
-  if(o.b)h+='<p>'+esc(o.b)+'</p><small>'+esc(o.f)+'</small>';
+  if(o.b&&!o.notes)h+='<p>'+esc(o.b)+'</p><small>'+esc(o.f)+'</small>';
   if(mode==='vest'){
-   if(o.u==='Compreensão textual'||o.u==='Organização da frase')h+=ref('esp');
+   if(o.tr.name==='Língua estrangeira'&&o.s!=='esp')h+=ref('esp');
    if(o.tr.name==='Literatura')h+=ext('https://atlas-de-literatura-lm.workspace-de-3109.chatgpt.site/?mapa=realismo','Mapa de Literatura · privado');
-   h+='<details><summary>Programas e provas</summary><p>A correspondência entre tópico e habilidade é uma sugestão de estudo. Consulte o enunciado e as regras da edição escolhida.</p>'+(o.h?ref('m',o.pg,'Enem · '+o.tr.group+' · H'+o.h):ref('red'))+ref('fuv',o.fu,'Fuvest 2027 · programa da área')+ref('enp')+ref('uc')+'</details>';
+   h+='<details><summary>Programas e provas</summary><p>A correspondência entre tópico e habilidade é uma sugestão de estudo. Consulte o enunciado e as regras da edição escolhida.</p>'+(o.h?ref('m',o.pg,'Enem · '+o.tr.group+' · H'+o.h):o.h===0?ref('red'):'')+ref('fuv',o.fu,'Fuvest 2027 · programa da área')+ref('enp')+ref('uc')+'</details>';
   }
+  if(o.plan?.url)h+=ext(o.plan.url,'UFRGS · Súmula da disciplina');
+  if(o.plan?.plan)h+=ext(o.plan.plan,'UFRGS · Plano de ensino do período');
+  if(o.plan?.file)h+=ext(address(o.plan.file),'Estudar as unidades do guia');
   let term=((mode==='direito'?'':o.u)+' '+o.t).replace(/Unidade do guia|Prática de idiomas/gi,'').trim();
   if(o.tr.name==='Inglês'||o.tr.name==='Espanhol')term=o.tr.name+' '+o.t;
   const domain=new URL(sources[o.s][1]).hostname.replace(/^www\./,'');
@@ -114,15 +147,24 @@ function mount(parent,mode,tracks,open=false){
   h+='<details><summary>Pesquisar este tópico</summary><small>Buscar no Google apenas no domínio escolhido. Os resultados externos precisam ser avaliados.</small><div class="links">'+more.map(([site,name])=>ext('https://www.google.com/search?q='+encodeURIComponent('site:'+site+' '+term),name)).join('')+'</div></details></div>';
   return h;
  }
+ function syllabus(o){
+  const p=o.plan;
+  if(p)return '<div class="syllabus"><b>Sequência sugerida</b><ol>'+p.topics.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></div>';
+  if(!o.notes)return '';
+  return '<div class="syllabus"><b>Leituras em sequência</b>'+o.notes.map((x,i)=>'<details><summary>'+esc((i+1)+'. '+x.name+' · '+x.works[0])+'</summary><p>'+esc(x.guide)+'</p><small>'+esc(x.question)+'</small></details>').join('')+'</div>';
+ }
  function render(){
   list();
   const n=all.indexOf(cur),next=all[n+1],prev=all[n-1],finished=done(cur);
-  detail.innerHTML='<div class="meta">Etapa '+(cur.i+1)+' de '+cur.tr.items.length+' · '+esc(cur.u)+'</div><h3>'+esc(cur.t)+'</h3>'+
+  detail.innerHTML='<div class="meta">Etapa '+(cur.i+1)+' de '+cur.tr.items.length+' · '+esc(cur.u)+(mode==='vest'?(cur.h?' · Enem H'+cur.h:cur.h===0?' · Redação':' · Aprofundamento'):'')+'</div><h3>'+esc(cur.t)+'</h3>'+
   (prev&&prev.tr===cur.tr?'<p class="before">Antes deste tópico <button data-action="prev">'+esc(prev.t)+'</button></p>':'')+
   (cur.d?'<p>'+esc(cur.d)+'</p>':'')+
-  (cur.partial?'<small class="notice">A unidade original está incompleta. O trecho disponível serve como ponto de partida.</small>':'')+
-  '<div class="open">'+action(cur)+'</div>'+material(cur)+
-  '<div class="practice"><b>Pratique</b><p>'+esc(cur.q)+'</p></div>'+
+  syllabus(cur)+
+  (cur.partial?'<small class="notice">O guia original está incompleto. Esta explicação e a resposta sugerida são material de apoio.</small>':'')+
+  '<div class="practice"><b>Pratique</b><p>'+esc(cur.q)+'</p>'+
+  (cur.a?'<details class="answer"><summary>'+(mode==='vest'?'Ver resposta comentada':'Ver exemplo de resposta')+'</summary><p>'+esc(cur.a)+'</p></details>':'')+
+  (cur.plan?.exercise&&cur.plan.exercise!==cur.q?'<details class="answer"><summary>Atividade de aprofundamento</summary><p>'+esc(cur.plan.exercise)+'</p></details>':'')+
+  '</div><div class="open">'+action(cur)+'</div>'+material(cur)+
   '<div class="actions"><button class="done" aria-pressed="'+finished+'" data-action="mark">'+(finished?'✓ Concluída · desfazer':'Concluir etapa')+'</button>'+
   '<button data-action="prev" '+(prev?'':'disabled')+'>Anterior</button><button data-action="next" '+(next?'':'disabled')+'>Próxima</button></div>'+
   (next?'<div class="after">A seguir · '+esc(next.tr!==cur.tr?next.tr.name+' / '+next.t:next.t)+'</div>':'<div class="after">Última etapa deste percurso</div>')+
@@ -189,7 +231,64 @@ function hook(el,fn){
  b.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;margin:5px 0;background:transparent;border:1px solid currentColor;border-radius:9px;font:600 14px/1.35 system-ui;color:inherit;cursor:pointer';
  b.onclick=fn;el.after(b);
 }
+function searchSteps(q){
+ const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const phrase=normalize(q), terms=phrase.split(/\s+/);
+ const study=window.trilhasDeEstudo;
+ if(!study)return [];
+ const results=[];
+ for(const tr of [...study.groups.vest,...study.groups.guias]){
+  for(const it of tr.items){
+   const title=normalize(it.t);
+   const key=normalize([tr.name,it.t,it.u,it.d,it.q,it.b,study.sources[it.s]?.[0]].join(' '));
+   if(!terms.every(t=>key.includes(t)))continue;
+   results.push({rank:title===phrase?3:title.includes(phrase)?2:terms.every(t=>title.includes(t))?1:0,href:tr.file+'#'+encodeURIComponent(it.id),guide_title:tr.name,section_title:it.t,snippet:it.d,source_type:'step'});
+  }
+ }
+ return results.sort((a,b)=>b.rank-a.rank);
+}
+function combineSteps(q,rows){
+ const topics=searchSteps(q), prim=topics.filter(x=>x.rank>0);
+ const known=new Set(topics.map(t=>t.href));
+ const other=rows.filter(t=>!known.has(t.href||('guias/'+t.guide_file+'#'+t.section_id)));
+ return [...prim.slice(0,8),...other.slice(0,6),...prim.slice(8),...topics.filter(x=>!x.rank),...other.slice(6)].slice(0,14);
+}
+function extendPortal(){
+ const input=get('search');
+ if(input&&typeof window.paintSearch==='function'){
+  input.placeholder='Buscar tópicos, guias, aulas e links…';
+  const renderResults=window.paintSearch;
+  window.paintSearch=(rows,q,meta)=>{
+   const merged=combineSteps(q,rows);
+   renderResults(merged,q,meta);
+   get('searchResults')?.querySelectorAll('.search-result .source-badge').forEach((badge,i)=>{
+    if(merged[i]?.source_type==='step')badge.textContent='Tópico';
+   });
+  };
+ }
+ for(const card of get('vestibular').querySelectorAll('.topic-card')){
+  const tr=groups.vest.find(x=>x.name===card.querySelector('summary strong')?.textContent);
+  if(!tr)continue;
+  card.querySelector('summary small').textContent=tr.items.length+' tópicos';
+  for(const el of card.querySelectorAll('h4,ul'))el.remove();
+  let previous='',ul;
+  for(const x of tr.items){
+   if(x.u!==previous){
+    const h=document.createElement('h4');
+    h.textContent=x.u;
+    ul=document.createElement('ul');
+    card.append(h,ul);
+    previous=x.u;
+   }
+   const li=document.createElement('li'),a=document.createElement('a');
+   a.href=address(tr.file,x.id);
+   a.textContent=x.t;
+   li.append(a);ul.append(li);
+  }
+ }
+}
 if(get('vestibular')&&get('guias')){
+ extendPortal();
  for(const [where,mode,open] of [['vestibular','vest',true],['guias','guias',false],['linguas','idiomas',true]]){
   mount(get(where).querySelector('.section-head'),mode,groups[mode],open);
  }
@@ -209,7 +308,7 @@ if(get('vestibular')&&get('guias')){
    const code=card.querySelector('small').textContent.split(' · ')[0];
    const id=v.dataset.version+'-'+(code==='Atividade curricular'?t:code);
    const [s,d,q]=data.law[id]||['dir','Consulte o plano da disciplina.','Registre o objetivo e as fontes da disciplina.'];
-   return {id,t,u:code,s,d,q,caption:'Localizar na grade',open:()=>{
+   return {id,t,u:code,s,d,q,plan:data.planos?.[id],caption:'Localizar na grade',open:()=>{
     get('query').value='';get('query').dispatchEvent(new Event('input'));
     if(get('semestre').value&&get('semestre').value!==term){get('semestre').value=term;get('semestre').dispatchEvent(new Event('change'))}
     stage.open=true;see(card);
@@ -249,7 +348,7 @@ if(get('vestibular')&&get('guias')){
    if(s==='sep'||s==='books')s=specific;
    if(atlas.id==='ciencia-politica'&&school.family.includes('no Brasil')&&s==='books')s='s7';
    t.items.push({id:school.id+'-'+norm(topic.name).replaceAll(' ','-'),u:school.name,t:topic.name,d:school.focus,
-    b:a.map(p=>p.name).join(' · '),f:first?.works[0],s,s2:s!==specific&&specific.startsWith('sep:')?specific:null,q:first?.question+' '+(a.length>1?'Compare as respostas de '+first.name+' e '+a[1].name+'.':first?.guide),
+    notes:a,b:a.map(p=>p.name).join(' · '),f:first?.works[0],s,s2:s!==specific&&specific.startsWith('sep:')?specific:null,q:first.question+' '+(a.length>1?'Compare a posição de '+first.name+' com a de '+a[1].name+' sobre o problema do tópico. Indique uma passagem de cada obra.':'Relacione o argumento a uma passagem da obra e formule uma objeção.'),
     caption:'Abrir autores e obras',open:()=>{
      get('search').value='';get('period').value='';get('school').value=school.id;get('school').dispatchEvent(new Event('change'));
      get('field').value=topic.name;get('field').dispatchEvent(new Event('change'));see(get('catalogo'));
