@@ -22,12 +22,30 @@ theme();
 function large(on){root.classList.toggle('large',on);label($('#size'),on?'Restaurar texto':'Aumentar texto');$('#size').setAttribute('aria-pressed',String(on))}
 large(read('portal:letraGrande',false)===true);
 $('#size').onclick=()=>{large(!root.classList.contains('large'));store('portal:letraGrande',root.classList.contains('large'))};
-function fail(text){const a=make('a','Ver disciplinas');a.href='index.html?v=7#guias';$('#loading').replaceChildren(make('p',text),a)}
+function fail(text){const a=make('a','Ver disciplinas');a.href='index.html?v=9#guias';$('#loading').replaceChildren(make('p',text),a)}
 if(!g)return fail('Escolha uma disciplina para começar.');
 const data=window.trilhasDeEstudo,track=data?.groups.guias.find(x=>x.file==='guias/'+g.file);
 if(!track)return fail('A trilha não carregou. Reabra o guia com uma conexão ativa.');
 const plan=window.planosUFRGS?.porGuia[g.file];
-window.planosUFRGS?.aplicar(data);
+// O índice, o catálogo e as trilhas usam os mesmos identificadores.
+const study=window.portalPratica,course=study?.models.get(g.file);
+if(course){
+ const sections={roteiro:['Roteiro de estudo']};
+ for(const [id,parts] of Object.entries(plan.sections)){
+  if(id===plan.list&&!plan.exercises)sections.simulado=['Simulado'];
+  sections[id]=parts;
+ }
+ plan.sections=sections;
+}else window.planosUFRGS?.aplicar(data);
+const subject=$('#subject');
+for(const guide of model.lista)subject.add(new Option(guide.title,guide.file));
+const currentMode=()=>course&&Object.keys(course.ids).find(k=>course.ids[k]===active?.id);
+subject.onchange=()=>{
+ const target=study?.models.get(subject.value);
+ location.href=model.url(subject.value,target?.ids[currentMode()]||'');
+ subject.value='';
+};
+
 const index=(window.PORTAL_SEARCH_INDEX||[]).filter(x=>x.file===g.file&&x.anchor);
 const favKey='portal:favorites:v1',recentKey='portal:recent:v1',lastKey='portal:lastAccess:v1',key='portal:posicao:'+g.file;
 const arr=k=>{const a=read(k,[]);return Array.isArray(a)?a:[]};
@@ -69,6 +87,7 @@ function progress(){
  $('#stats').textContent=n+' de '+g.items+' itens';$('#percent').textContent=pc+'%';$('#meter').max=g.items;$('#meter').value=n;
  inputs.forEach((b,i)=>{b.checked=!!marks[i];b.disabled=!valid||!marks.length});
  extra.forEach((b,i)=>{b.checked=!!marks[g.legacy+i];b.disabled=!marks.length});
+ filterChecklist();
  contents.forEach((c,i)=>{
   const n=c.boxes.filter(b=>b.checked).length;
   c.number.textContent=c.boxes.length&&n===c.boxes.length?'✓':String(i+1).padStart(2,'0');
@@ -100,7 +119,14 @@ for(const c of contents){
 if(list){
  for(let i=0;i<g.extra.length;i++){
   const b=make('input');b.type='checkbox';
-  b.onchange=()=>{try{model.marcar(g,g.legacy+i,b.checked)}catch{message('A marcação não pôde ser salva.')}progress()};
+  b.onchange=()=>{
+   try{model.marcar(g,g.legacy+i,b.checked)}catch{message('A marcação não pôde ser salva.')}
+   progress();
+   if(pendingOnly&&b.checked){
+    const remaining=extra.filter(el=>!el.checked);
+    (remaining.find(el=>extra.indexOf(el)>i)||remaining[0]||$('#check-filter')).focus();
+   }
+  };
   extra.push(b);list.boxes.push(b);
  }
 }
@@ -173,57 +199,52 @@ function jump(id,caption){
 }
 if(plan){
  const panel=$('#coverage');panel.hidden=false;
- panel.append(make('summary',plan.edition+' · Ver roteiro e fontes'),
-  make('p',plan.code+' · '+plan.summary),
-  make('p','O roteiro é uma síntese de estudo. O arquivo original termina antes do fim do guia. Os trechos preservados estão identificados em cada seção.'),
-  make('h3','Percurso sugerido'));
- const steps=make('ol');
- for(const id of plan.route){
-  const li=make('li');li.append(jump(id));steps.append(li);
- }
- panel.append(steps);
+ panel.append(make('summary',plan.edition+' · Ver fontes'),make('p',plan.code+' · '+plan.summary),
+  make('p','O roteiro é uma síntese de estudo. Os trechos preservados dos arquivos originais estão identificados em cada seção.'));
  sources(panel);
- panel.addEventListener('click',e=>{
-  const a=e.target.closest('a');
-  if(a?.hash&&a.hash===location.hash){e.preventDefault();show(pos)}
- });
 }
-// O sorteio é local à sessão e nunca marca uma resposta como concluída.
-let remaining=[],roundStarted=false,question;
-function drawPractice(el){
- const card=make('section','','practice-draw'),header=make('div','','rubric');
- const draw=make('button','Sortear tema','primary'),body=make('div');
- draw.type='button';body.setAttribute('aria-live','polite');
- function render(){
-  body.replaceChildren();
-  header.textContent=roundStarted?'Tema '+(plan.exercises.length-remaining.length)+' de '+plan.exercises.length:'Simulado · 26 temas';
-  if(!question)return;
-  const [n,id,q,answer]=question,d=make('details');
-  d.append(make('summary','Ver resposta comentada'),make('p',answer));
-  body.append(make('h3','Questão '+n),make('p',q),d,jump(id,'Retomar · '+plan.sections[id][0]+' →'));
-  draw.textContent=remaining.length?'Sortear outro tema':'Iniciar nova rodada';
+function roadmap(el){
+ const intro=make('p',plan.summary,'route-intro'),steps=make('ol','','route-steps');
+ const docs=make('div','','route-docs');
+ for(const id of plan.route){
+  if(id===plan.list||id===course.ids.simulado||course.lessons.some(l=>l.id===id))continue;
+  docs.append(jump(id));
  }
- draw.onclick=()=>{
-  if(!remaining.length)remaining=plan.exercises.slice();
-  roundStarted=true;
-  question=remaining.splice(Math.floor(Math.random()*remaining.length),1)[0];
-  render();
- };
- render();card.append(header,body,draw);el.append(card);
-}
-function courseNav(c,el){
- const nav=make('nav','','lesson-links');
- nav.setAttribute('aria-label','Revisão de Política');
- for(const [id,label] of [['cronograma','Roteiro'],['avaliacao','Simulado'],['prioridades','Checklist']]){
-  const a=jump(id,label);
-  if(c.id===id)a.setAttribute('aria-current','page');
-  nav.append(a);
+ el.append(intro);
+ if(docs.childElementCount)el.append(docs);
+ for(const [i,unit] of course.lessons.entries()){
+  const li=make('li'),a=make('a');
+  a.href='#'+unit.id;
+  const name=unit.t.replace(/^Aula \d+ · /,'');
+  a.append(make('span',String(i+1).padStart(2,'0'),'route-number'),make('span',name));
+  a.insertAdjacentHTML('beforeend',study.icon('proxima'));li.append(a);steps.append(li);
  }
- el.append(nav);
+ el.append(steps);
 }
-
+let pendingOnly=false;
+function filterChecklist(){
+ const counter=$('#check-counter');
+ if(!counter)return;
+ const count=extra.filter(b=>!b.checked).length;
+ counter.textContent=count===0?'Checklist concluído':count+(count===1?' item pendente':' itens pendentes');
+ $('#check-filter').setAttribute('aria-pressed',String(pendingOnly));
+ for(const group of all('#texto .review-group')){
+  const rows=all('li.task',group);
+  for(const item of rows)item.hidden=pendingOnly&&item.querySelector('input').checked;
+  group.hidden=rows.every(item=>item.hidden);
+ }
+}
 function renderPage(c,el,[title,...blocks]){
- if(plan.exercises)courseNav(c,el);
+ if(course&&c.id===course.ids.roteiro){roadmap(el);return}
+ if(course&&c.id===course.ids.simulado){
+  study.practice(el,course.bank,'guia:'+g.file,b=>jump(b.id,'Retomar · '+plan.sections[b.id][0]+' →'),g.abbr+' · Simulado');
+ }
+ if(c===list){
+  const bar=make('div','','study-filter'),counter=make('span'),filter=make('button','Só pendentes');
+  filter.type='button';filter.id='check-filter';counter.id='check-counter';counter.setAttribute('role','status');
+  filter.onclick=()=>{pendingOnly=!pendingOnly;filterChecklist()};
+  bar.append(counter,filter);el.append(bar);
+ }
  if(plan.code==='DIR04019'&&c.id==='avaliacao'){
   el.append(make('p','O plano apresenta dois formatos de prova. Confira a orientação da turma.','notice'));
  }
@@ -238,7 +259,6 @@ function renderPage(c,el,[title,...blocks]){
   }
   if(to)el.append(jump(to,'Revisar · '+plan.sections[to][0]+' →'));
  }
- if(plan.exercises&&c.id==='avaliacao')drawPractice(el);
  if(plan.videos?.[c.id]){
   const video=make('div','','video-guide');
   video.append(make('strong','Para localizar no Moodle'),make('p',plan.videos[c.id]),external('https://moodle.ufrgs.br/','Moodle UFRGS · entre na turma'));
@@ -283,9 +303,6 @@ function renderPage(c,el,[title,...blocks]){
   }
   box.append(ul);el.append(box);
  }
- if(!plan.exercises&&c!==list&&!blocks.some(b=>Array.isArray(b)&&b[4]===list.id))el.append(jump(list.id,'Ir para a revisão final →'));
- const refs=make('details','','guide-refs');
- refs.append(make('summary','Fontes · '+plan.code));sources(refs);el.append(refs);
 }
 
 function support(c){
@@ -362,9 +379,19 @@ function go(i){
  if(location.hash==='#'+contents[i].id)show(i);else location.hash=contents[i].id;
 }
 $('#prev').onclick=()=>go(pos-1);$('#next').onclick=()=>go(pos+1);
-$('#advance').onclick=()=>{if(pos+1<contents.length)go(pos+1);else location.href='index.html?v=7#guias'};
+$('#advance').onclick=()=>{if(pos+1<contents.length)go(pos+1);else location.href='index.html?v=9#guias'};
 function show(i,first=false){
  pos=i;active=contents[i];
+ const tools=$('#course-tools');tools.replaceChildren();
+ if(course){
+  const links=Object.fromEntries(Object.entries(course.ids).map(([key,id])=>[key,'#'+id]));
+  study.switcher(tools,currentMode(),links,'Estudar '+g.title);
+  tools.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();show(pos)}};
+ }
+ if(currentMode())$('#notas').after($('.memory'));
+ else $('#texto').before($('.memory'));
+ if(first&&params.get('plano')==='1')$('#heading').after($('#coverage'));
+ else $('.foot').before($('#coverage'));
  $('#number').textContent='Seção '+(i+1)+' de '+contents.length;
  $('#heading').textContent=active.title;$('#coverage').open=first&&params.get('plano')==='1';
  document.title=active.title+' · '+g.title;
@@ -387,13 +414,13 @@ $('#toggle').addEventListener('click',()=>{
   const rail=$('#sections');rail.scrollTop=active.a.offsetTop-rail.clientHeight/2;
  }
 });
-const fromHash=()=>contents.findIndex(c=>'#'+c.id===location.hash);
+const fromHash=()=>contents.findIndex(c=>c.id===(course?.ids[location.hash.slice(1)]||location.hash.slice(1)));
 window.addEventListener('hashchange',()=>{const n=fromHash();if(n>=0)show(n)});
 $('#sections').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();show(pos)}};
 window.addEventListener('storage',e=>{if(!e.key||e.key===favKey)fav();if(!e.key||e.key.startsWith(g.storage.key)||g.extra.includes(e.key))progress()});
 const prev=read(key,null)||arr(recentKey).find(t=>t.file===g.file);
 const start=location.hash?fromHash():contents.findIndex(c=>c.id===prev?.sectionId);
-const fallback=contents.findIndex(c=>plan?.exercises?c.id==='cronograma':!!c.it);
+const fallback=contents.findIndex(c=>course?c.id==='roteiro':!!c.it);
 $('#loading').hidden=true;$('.layout').hidden=false;
 show(start>=0?start:Math.max(0,fallback),true);
 if(!location.hash&&start>=0&&prev?.scrollY>0&&mode==='texto'){window.scrollTo(0,prev.scrollY);remember()}

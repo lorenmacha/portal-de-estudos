@@ -5,19 +5,21 @@
 <title>Guia de leitura · Portal de Estudos</title>
 <link rel="icon" href="assets/icons/livro-32.png">
 <script>try{if(localStorage.getItem('portal:appearance')==='dark')document.documentElement.dataset.scheme='dark'}catch{}</script>
-<link href="assets/leitor.css?v=7" rel="stylesheet">
+<link href="assets/leitor.css?v=9" rel="stylesheet">
 <script defer src="assets/search-index.js"></script>
 <script defer src="assets/planos.js?v=7"></script>
 <script defer src="assets/guias.js?v=6"></script>
 <script defer src="assets/trilhas-dados.js?v=3"></script>
+<script defer src="assets/pratica.js?v=9"></script>
+
 <script defer src="assets/web-backend.js?v=5"></script>
-<script defer src="assets/leitor.js?v=7"></script>
+<script defer src="assets/leitor.js?v=9"></script>
 </head>
 <body>
 <a href="#leitura" class="skip">Pular para o conteúdo</a>
 <header>
- <a class="brand" href="index.html?v=7#inicio" aria-label="Portal de Estudos"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M3 10q8 0 15 6v18Q12 28 3 28zm34 0q-8 0-15 6v18q6-6 15-6z"/><path fill="#b67c3b" d="M20 1q-7 7 0 13 7-6 0-13M9 4q0 7 8 8-1-7-8-8m22 0q0 7-8 8 1-7 8-8"/></svg><span>Portal de Estudos</span></a>
- <a class="back" href="index.html?v=7#guias"><span aria-hidden="true">←</span> Disciplinas</a>
+ <a class="brand" href="index.html?v=9#inicio" aria-label="Portal de Estudos"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M3 10q8 0 15 6v18Q12 28 3 28zm34 0q-8 0-15 6v18q6-6 15-6z"/><path fill="#b67c3b" d="M20 1q-7 7 0 13 7-6 0-13M9 4q0 7 8 8-1-7-8-8m22 0q0 7-8 8 1-7 8-8"/></svg><span>Portal de Estudos</span></a>
+ <a class="back" href="index.html?v=9#guias"><span aria-hidden="true">←</span> Disciplinas</a>
  <div class="tools">
   <button id="fav" aria-label="Favoritar guia" aria-pressed="false"></button>
   <button id="size" title="Aumentar texto" aria-label="Aumentar texto">Aa</button>
@@ -32,7 +34,8 @@
   <div class="progress"><span id="stats"></span><b id="percent"></b></div>
   <progress id="meter" aria-label="Progresso nas listas do guia"></progress>
   <a id="original" hidden target="_blank" rel="noopener">Plano integrado ↗</a>
-  <button id="toggle" aria-controls="chapters" aria-expanded="false">Índice do guia <span aria-hidden="true">⌄</span></button>
+  <select id="subject" aria-label="Trocar disciplina"><option value="" selected disabled>Trocar disciplina</option></select>
+  <button id="toggle" aria-controls="chapters" aria-expanded="false">Índice <span aria-hidden="true">⌄</span></button>
   <div id="chapters">
    <div class="search"><input type="search" aria-label="Buscar no guia" placeholder="Buscar no guia" id="query"></div>
    <nav aria-label="Seções do guia" id="sections"></nav>
@@ -40,8 +43,8 @@
   </div>
  </aside>
  <main id="leitura" tabindex="-1">
+  <div id="course-tools"></div>
   <div class="navigation"><div class="rubric" id="number"></div><div><button id="prev" aria-label="Seção anterior" title="Seção anterior">←</button><button id="next" aria-label="Próxima seção" title="Próxima seção">→</button></div></div>
-  <details id="coverage" hidden></details>
   <h2 id="heading" tabindex="-1"></h2>
   <div class="pages" role="group" aria-label="Painéis de leitura">
     <button data-pane="texto" aria-controls="texto" aria-pressed="true">Conteúdo</button>
@@ -61,6 +64,7 @@
    <textarea id="note" rows="8" maxlength="4000" placeholder="Registre uma dúvida, um exemplo ou uma ideia para revisar."></textarea>
    <div class="noteactions"><button id="save" class="primary">Salvar nota</button><span id="saved" role="status"></span></div>
   </article>
+  <details id="coverage" hidden></details>
   <div class="foot"><p id="origin"></p><button id="advance"></button></div>
  </main>
 </div>

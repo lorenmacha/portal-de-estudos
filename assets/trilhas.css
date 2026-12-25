@@ -1,3 +1,4 @@
+@import url('pratica.css?v=9');
 /* Componentes das trilhas, dentro de shadow DOM. */
 :host{display:block;container-type:inline-size;min-width:0;color-scheme:light;font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:left;letter-spacing:normal;text-transform:none}
 *{box-sizing:border-box}
@@ -192,3 +193,8 @@ input::placeholder{color:var(--soft);opacity:1}
  .areas button{font-size:13px;gap:7px;padding:9px}
  .answer{padding-inline:10px}
 }
+
+#detail .guide-tasks{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
+#detail .quiz-body .quiz-question{font-size:clamp(21px,2.5cqi,26px);line-height:1.32;margin:8px 0 16px}
+#detail .study-quiz .quiz-body details p{margin:6px 0 16px}
+@container(max-width:520px){#detail .study-quiz{padding:14px}#detail .study-switch :is(button,a){font-size:13px;flex-direction:column;min-height:54px;gap:4px;padding-inline:2px}#detail .study-tasks label{font-size:15px}}

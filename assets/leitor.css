@@ -1,3 +1,4 @@
+@import url('pratica.css?v=9');
 *{box-sizing:border-box}
 :root{--paper:#f7f8f5;--panel:#fff;--text:#192d27;--soft:#4e625a;--line:#dee5df;--green:#1c604b;--tint:#e7f1eb;--sub:#f4f7f4;--serif:Georgia,"Times New Roman",serif;--font:17px;--bar:74px;--gutter:clamp(20px,4vw,72px);color-scheme:light}
 :root[data-scheme=dark]{--paper:#131d1b;--panel:#1c2926;--text:#eff6ed;--soft:#bdcec6;--line:#3b5149;--green:#a9ddc9;--tint:#2b463e;--sub:#23342f;color-scheme:dark}
@@ -145,13 +146,31 @@ textarea{display:block;resize:vertical;padding:16px;line-height:1.6;font-size:va
 #checked{white-space:nowrap}
 @media(max-width:500px){#coverage{padding:0 10px}#coverage summary{font-size:14px}.review-group{padding-block:15px 6px}}
 
-.practice-draw{border:1px solid var(--line);background:var(--sub);border-radius:16px;padding:clamp(15px,3vw,26px);margin:18px 0 24px}
-.practice-draw h3{margin:16px 0 10px;font-size:1.25em}
-.practice-draw .primary{padding:12px 18px;margin-top:16px;min-height:46px;font-size:16px}
-.practice-draw .source{font-size:15px;line-height:1.4}
-.lesson-links{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
-.lesson-links .source{flex:1 1 auto;justify-content:center;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:15px}
-.lesson-links a[aria-current],.lesson-links a:hover{background:var(--tint);border-color:var(--green);text-decoration:none}
 .video-guide{padding:16px 18px;margin:24px 0 14px;border-left:3px solid var(--green);background:var(--sub);font-size:0.94em}
 .video-guide p{margin:0}
-@media(max-width:410px){.lesson-links .source{padding:8px 4px;font-size:14px}}
+#subject{font:500 14px/1.4 Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;padding:9px 26px 9px 10px;background:var(--sub);color:var(--green);width:100%;min-width:0;text-overflow:ellipsis;min-height:44px;margin:0 0 15px;cursor:pointer}
+#course-tools .study-switch{margin-bottom:12px}
+#leitura .route-intro{color:var(--soft)}
+#leitura .route-steps{display:grid;gap:8px;list-style:none;padding:0;margin:15px 0}
+#leitura .route-steps li{margin:0;padding:0}
+.route-steps a{display:grid;grid-template-columns:36px 1fr 20px;align-items:center;gap:12px;font-size:1em;line-height:1.4;padding:12px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:500}
+.route-steps a:hover{background:var(--sub);color:var(--green)}
+.route-number{font:600 14px/1.3 system-ui;display:grid;place-items:center;min-height:36px;background:var(--tint);color:var(--green);border-radius:10px}
+.route-steps svg{color:var(--green)}
+.route-docs{display:flex;flex-wrap:wrap;gap:6px}
+#texto .route-docs a{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:9px 13px;border:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--green);border-radius:10px;gap:8px}
+#texto .route-docs a:hover{background:var(--tint)}
+#texto .study-filter{padding-bottom:10px;border-bottom:1px solid var(--line)}
+#texto .study-filter~.review-group:first-of-type{padding-top:6px}
+#texto .study-quiz .quiz-body .source{border-bottom:none}
+.large #texto .quiz-question{font-size:1.42em}
+@media(max-width:880px){#category{display:none}aside#indice{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 8px;padding:12px 14px}
+#indice>*{grid-column:1/-1}
+#indice #subject{grid-column:1;max-width:100%;margin:4px 0 0;padding:6px 2px 6px 8px;font-size:13px}
+#indice #toggle{grid-column:2;align-self:end;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--sub);font-size:13px;gap:6px}
+#indice #chapters{padding-top:14px}
+aside h1{font-size:23px;margin:5px 0 7px}aside progress{margin-bottom:5px}#course-tools .study-switch{margin-bottom:8px}.route-steps a{gap:9px;grid-template-columns:32px 1fr 16px;padding:10px}.route-number{min-height:32px}}
+@media print{#course-tools,.study-filter button,.quiz-next{display:none!important}}
+#notas+.memory{margin:20px 0 16px}
+.pages+#texto{margin-top:20px}
+@media(max-width:610px){.pages+#texto{margin-top:12px}.study-quiz.waiting{padding:14px}.study-quiz.waiting progress{margin:9px 0 13px}}

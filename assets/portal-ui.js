@@ -124,6 +124,87 @@ el('.resume-head i').innerHTML=svg('book');
 el('#todayDue').previousElementSibling.insertAdjacentHTML('afterbegin',svg('check'));
 el('#todayReview').previousElementSibling.insertAdjacentHTML('afterbegin',svg('lamp'));
 const icons=['court','shield','user','scroll','trend','scale'];
+// Os atalhos são gerados a partir do mesmo catálogo utilizado no leitor.
+
+function shortcuts(g,parent){
+ const model=study?.models.get(g.file);
+ if(!model)return;
+ const links={};
+ for(const [key,id] of Object.entries(model.ids))links[key]=window.portalGuias.url(g.file,id);
+ study.switcher(parent,'',links,'Estudar '+g.title);
+}
+window.guideCard=g=>{
+ const i=guides.indexOf(g),p=progressFor(g),model=study?.models.get(g.file);
+ const liked=favorites().includes(g.file),href=window.portalGuias.url(g.file);
+ const block=document.createElement('article');
+ block.className='guide-tile course';block.dataset.course=i;
+ const actions=document.createElement('div');shortcuts(g,actions);
+ const info=model?model.lessons.length+' '+(model.p.exercises?'aulas':'unidades')+' · '+model.bank.length+' questões':'';
+ const last=safeParse('portal:posicao:'+g.file,null);
+ const next=last?.sectionTitle?'Retomar':'Abrir guia';
+ block.innerHTML='<div class="guide-kicker"><span class="course-icon">'+svg(icons[i])+'</span><span>'+esc(model?.p.code||g.abbr)+'</span></div>'+
+ '<button type="button" class="course-fav" data-fav="'+esc(g.file)+'" aria-pressed="'+liked+'" aria-label="'+(liked?'Remover dos favoritos':'Favoritar')+' · '+esc(g.title)+'">'+svg('star')+'</button>'+
+ '<h3><a href="'+href+'">'+esc(g.title)+'</a></h3><p class="guide-info">'+esc(info)+'</p>'+
+ '<div class="guide-progress"><div><span>'+p.done+' de '+g.items+' itens</span><b>'+p.pct+'%</b></div><progress aria-label="Progresso de '+esc(g.title)+'" max="'+g.items+'" value="'+p.done+'"></progress></div>'+
+ '<a class="guide-go" aria-label="'+next+' · '+esc(g.title)+'" href="'+href+'">'+next+svg('arrow')+'</a>'+actions.innerHTML;
+ return block.outerHTML;
+};
+// Atualiza somente o catálogo de disciplinas. As demais áreas conservam o HTML original.
+const container=el('#guias'),audit=el('.uf details',container);
+const source=new URL('pratica.js?v=9',document.currentScript.src);
+let study=window.portalPratica;
+function setupDirectory(){
+ const section=document.createElement('section');
+ section.innerHTML="\n <div class=\"section-head\"><div><h2>Disciplinas</h2><p>Direito · UFRGS 2026/2</p></div><div class=\"count\" id=\"visibleCount\" role=\"status\">6 guias</div></div>\n <div class=\"picks\">\n  <div class=\"filters\" role=\"group\" aria-label=\"Filtrar disciplinas\">\n   <button class=\"chip active\" data-filter=\"all\">Todos</button>\n   <button class=\"chip\" data-filter=\"favorites\">Favoritos</button>\n   <button class=\"chip\" data-filter=\"active\">Em andamento</button>\n  </div>\n  <select id=\"areaPick\" aria-label=\"Filtrar por área\">\n   <option value=\"\">Todas as áreas</option>\n   <option>Teoria do Direito</option><option>Criminologia</option><option>Ciências Sociais</option><option>História Jurídica</option><option>Economia e Direito</option>\n  </select>\n </div>\n <div class=\"grid\" id=\"cards\"></div>\n <div class=\"empty\" id=\"empty\">Nenhum guia corresponde a esta seleção. <button type=\"button\" id=\"resetGuides\">Limpar filtros</button></div>\n <div id=\"trilhasGuias\"></div>\n <div class=\"uf\">\n</div>";
+ if(audit){
+  for(const a of audit.querySelectorAll('#checkedGuides a'))a.hash='roteiro';
+  el('.uf',section).append(audit);
+ }
+ container.replaceChildren(...section.childNodes);
+ for(const chip of container.querySelectorAll('.chip')){
+  chip.onclick=()=>{
+   currentFilter=chip.dataset.filter;
+   for(const b of container.querySelectorAll('.chip'))b.classList.toggle('active',b===chip);
+   renderCards();
+  };
+ }
+ window.renderCards=function(){
+ const norm=window.portalPratica?.normalize||((s)=>s.toLowerCase().trim());
+ const terms=norm($('#search').value).split(' ').filter(Boolean),favs=favorites(),area=$('#areaPick').value;
+ const query=terms.join(' ');
+ const byName=query&&guides.filter(g=>norm(g.title).includes(query)||norm(g.abbr)===query||norm(window.planosUFRGS?.porGuia[g.file]?.code)===query);
+ const filtered=guides.filter(g=>{
+  if(area&&area!==g.category)return false;
+  if(currentFilter==='favorites'&&!favs.includes(g.file))return false;
+  if(currentFilter==='active'){
+   const n=progressFor(g).done;
+   if(n>=g.items||(!n&&!safeParse('portal:posicao:'+g.file,null)?.sectionId))return false;
+  }
+  if(!terms.length)return true;
+  if(byName.length)return byName.includes(g);
+  const title=norm([g.title,g.category,g.abbr,...g.tags,g.desc,window.planosUFRGS?.porGuia[g.file]?.code].join(' '));
+  const needs=terms.filter(t=>!title.includes(t));
+  return !needs.length||(window.PORTAL_SEARCH_INDEX||[]).some(item=>item.file===g.file&&needs.every(t=>norm(item.section+' '+item.text).includes(t)));
+ });
+ document.querySelectorAll('#guias .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===currentFilter)));
+ $('#cards').innerHTML=filtered.map(study?window.guideCard:cardHTML).join('');
+ $('#visibleCount').textContent=filtered.length+(filtered.length===1?' guia':' guias');
+ $('#empty').style.display=filtered.length?'none':'block';
+};
+$('#areaPick').onchange=renderCards;
+$('#resetGuides').onclick=()=>{
+ $('#areaPick').value='';$('#search').value='';
+ const all=$('#guias .chip[data-filter=all]');all.click();all.focus();
+};
+
+}
+setupDirectory();
+if(!study)import(source.href).then(()=>{
+ study=window.portalPratica;
+ if(study)updateAll();
+}).catch(()=>{ /* Os cartões básicos continuam acessíveis sem o módulo de prática. */ });
+
+renderCards();
 const trackGroups=window.trilhasDeEstudo?.groups;
 const updateHome=()=>{
  const pct=parseInt(el('#overallPct').textContent)||0;
@@ -141,7 +222,7 @@ const updateHome=()=>{
    '<progress max="100" value="'+p.pct+'" aria-label="Progresso em '+esc(g.title)+'"></progress>';
   const fav=document.createElement('button');fav.type='button';fav.dataset.fav=g.file;fav.className='course-fav';
   fav.title=(liked?'Remover dos favoritos':'Favoritar')+' · '+g.title;
-  fav.setAttribute('aria-label',fav.title);fav.setAttribute('aria-pressed',String(liked));fav.innerHTML=svg('star');outer.append(fav);
+  fav.setAttribute('aria-label',fav.title);fav.setAttribute('aria-pressed',String(liked));fav.innerHTML=svg('star');outer.append(fav);shortcuts(g,outer);
  });
  const last=safeParse('trilhas-estudo:v1:visit',null),guide=safeParse(LAST_KEY,null);
  if(last&&trackGroups&&['vest','idiomas','guias'].includes(last.mode)&&last.time>(guide?.ts||0)){
@@ -161,7 +242,7 @@ const updateHome=()=>{
 document.addEventListener('portal:updated',updateHome);
 document.addEventListener('click',e=>{
  const f=e.target.closest('.course-fav');
- if(f){const file=f.dataset.fav;queueMicrotask(()=>[...document.querySelectorAll('.course-fav')].find(a=>a.dataset.fav===file)?.focus({preventScroll:true}))}
+ if(f){const file=f.dataset.fav,container=f.closest('#shelfGrid,#cards');queueMicrotask(()=>[...container.querySelectorAll('.course-fav')].find(a=>a.dataset.fav===file)?.focus({preventScroll:true}))}
 },true);
 window.addEventListener('pageshow',()=>{updateAll();refreshMemory()});
 window.addEventListener('storage',e=>{if(e.key?.startsWith('portal:')||e.key?.startsWith('guia-')||e.key?.startsWith('economia-politica-')||e.key?.startsWith('introducao-ciencia-direito-'))updateAll()});

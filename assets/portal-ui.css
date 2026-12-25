@@ -1,3 +1,4 @@
+@import url('pratica.css?v=9');
 /* Portal de Estudos — navegação, hierarquia e estados */
 :root{
  color-scheme:light;
@@ -310,3 +311,61 @@ main.content #vestibular .section-head h2,main.content #linguas .section-head h2
 
 /* Deixar a barra de busca visível ao abrir diretamente o endereço de uma aba. */
 main.content>section[id]{scroll-margin-top:196px}
+
+/* Diretório de disciplinas */
+#guias .section-head:first-child{align-items:center}
+#guias .section-head .count{flex-shrink:0;font-weight:500;font-size:14px}
+#guias .picks{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+main.content #guias .picks .filters{margin:0;display:flex;gap:6px;overflow:visible;padding:0;flex-wrap:wrap}
+main.content #guias .picks .chip{min-height:44px;font-size:14px;font-weight:500;padding:8px 15px;border:1px solid var(--line);border-radius:24px}
+main.content #guias .picks .chip.active{background:var(--primary);color:white;border-color:var(--primary)}
+main.content #guias .picks select{padding:10px 30px 10px 14px;min-height:44px;border:1px solid var(--line2);font-size:15px;border-radius:10px;max-width:100%;width:auto}
+#guias #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+#guias .guide-tile{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:21px 21px 0;container-type:inline-size}
+.course[data-course="0"]{--t:#316c58;--i:#e2f2e8}
+.course[data-course="1"]{--t:#975238;--i:#f9ebe1}
+.course[data-course="2"]{--t:#476d91;--i:#e4eef8}
+.course[data-course="3"]{--t:#986920;--i:#f8efd7}
+.course[data-course="4"]{--t:#735a92;--i:#eee9f6}
+.course[data-course="5"]{--t:#26757c;--i:#e0f1f1}
+.guide-kicker,.guide-progress>div,.guide-go{display:flex;align-items:center;gap:12px}
+.guide-kicker{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.085em}
+#guias .course-icon{display:grid;place-items:center;border-radius:12px;background:var(--i);color:var(--t);width:42px;height:42px}
+#guias .guide-tile .course-fav{right:11px;top:14px}
+#guias .guide-tile .course-fav svg{width:20px}
+#guias .guide-tile h3{margin:16px 0 8px;font:500 clamp(23px,1.95vw,29px)/1.14 var(--serif);letter-spacing:-.025em;text-wrap:balance;min-height:2.28em}
+#guias .guide-tile h3 a{color:var(--text)}
+#guias .guide-tile h3 a:hover{color:var(--accent)}
+#guias .guide-info{font-size:14px;color:var(--text2);margin:0 0 22px}
+.guide-progress{margin-top:auto}
+.guide-progress>div{justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums;color:var(--text2)}
+.guide-progress progress{display:block;width:100%;height:5px;appearance:none;background:var(--tint);border:none;margin-top:8px;border-radius:9px}
+#guias .guide-go{margin:19px 0 14px;border:1px solid var(--line2);color:var(--accent);background:var(--tint);min-height:44px;border-radius:10px;font-size:15px;font-weight:600;justify-content:center}
+#guias .guide-go:hover{background:var(--primary);color:white}
+#guias .guide-go svg{width:17px;height:17px}
+#guias .study-switch,.subject-shelf .study-switch{margin:0;gap:0;border-top:1px solid var(--line);padding:5px 0;background:transparent}
+#guias .study-switch a,.subject-shelf .study-switch a{display:flex;flex-direction:column;gap:5px;line-height:1.25;min-height:62px;font-weight:500;color:var(--text2);font-size:13px}
+#guias .study-switch a:hover,.subject-shelf .study-switch a:hover{background:var(--tint);color:var(--accent)}
+#guias .study-switch a svg,.subject-shelf .study-switch a svg{color:var(--accent);width:18px;height:18px}
+#guias .uf{margin:20px 0 0}
+#guias .uf summary{min-height:48px;cursor:pointer;display:flex;align-items:center;font-weight:600;gap:10px;color:var(--accent)}
+#guias .uf summary:before{content:"+";font-size:19px}
+#guias .uf details[open] summary:before{content:"−"}
+#guias .uf p{font-size:15px;line-height:1.6;margin:8px 0}
+#guias .by-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:15px;margin-block:18px}
+#guias .by-guide>div{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#guias .by-guide small{display:block;margin-top:7px}
+#guias .by-guide a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent);font-weight:600}
+#guias .trilhas-estudo{margin-top:24px!important}
+.subject-shelf .course{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.subject-shelf .course .subject-card{flex:1;box-shadow:none;border:0;margin:0;height:auto}
+.subject-shelf .course .subject-card:hover{background:var(--inner)}
+.subject-shelf .course .subject-card:focus-visible{outline-offset:-3px}
+.subject-shelf .study-switch{border-radius:0;padding-inline:8px}
+.subject-shelf .study-switch a{flex-direction:row;min-height:44px;font-size:13px}
+.subject-shelf .study-switch a svg{display:none}
+@media(max-width:1199px){#guias #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#guias #cards{grid-template-columns:minmax(0,1fr)}#guias .guide-tile h3{min-height:0}#guias .picks{gap:10px}main.content #guias .picks .chip{padding-inline:10px;font-size:13px}main.content #guias .picks select{width:100%}#guias .guide-tile{padding:16px 16px 0}#guias .section-head .count{display:none}}
+@media(max-width:355px){main.content #guias .picks .chip{font-size:12px;padding-inline:7px}}
+
+#resetGuides{color:var(--accent);min-height:44px;padding:8px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-weight:600;cursor:pointer}

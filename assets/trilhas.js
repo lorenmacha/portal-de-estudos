@@ -1,14 +1,18 @@
 /* Mapa de estudo do portal. O estado das etapas não interfere em livros ou avaliações. */
-(() => {
+(async() => {
 'use strict';
 const data=window.trilhasDeEstudo;
 if (!data) return;
-window.planosUFRGS?.aplicar(data);
+const asset=new URL('.',document.currentScript.src);
+if(!window.portalPratica){
+ try{await import(new URL('pratica.js?v=9',asset).href)}
+ catch{window.planosUFRGS?.aplicar(data)}
+}
+const practiceUI=window.portalPratica;
 const {groups,sources}=data;
 if(!document.getElementById('inicio')){
  try{if(localStorage.getItem('portal:appearance')==='dark')document.documentElement.dataset.scheme='dark'}catch{}
 }
-const asset=new URL('.',document.currentScript.src);
 const root=new URL('../',asset);
 const here=location.pathname.split('/').pop()||'index.html';
 const get=id=>document.getElementById(id);
@@ -68,7 +72,7 @@ function mount(parent,mode,tracks,open=false){
   if(['vest','idiomas','guias'].includes(mode))write('visit',JSON.stringify({mode,id:cur.id,subject:cur.tr.name,time:Date.now()}));
  }
  let all=[],cur,filter='';
- const title={vest:'Trilhas de vestibular',idiomas:'Prática de idiomas',guias:'Roteiro por unidade',direito:'Percurso do semestre',ideias:'Percurso de autores',filosofia:'Trilhas de filosofia','ciencia-politica':'Trilhas de ciência política'}[mode];
+ const title={vest:'Trilhas de vestibular',idiomas:'Prática de idiomas',guias:'Prática por unidade',direito:'Percurso do semestre',ideias:'Percurso de autores',filosofia:'Trilhas de filosofia','ciencia-politica':'Trilhas de ciência política'}[mode];
  const label={vest:'Disciplina',idiomas:'Idioma',guias:'Guia',direito:'Semestre',ideias:'Período'}[mode]||'Grupo de escolas';
  const pathKey='last:'+mode;
  function prepare(){
@@ -83,7 +87,7 @@ function mount(parent,mode,tracks,open=false){
  const anchor=()=>all.find(x=>x.id===location.hash.slice(1)&&x.tr.file?.endsWith(here));
  cur=anchor()||all.find(x=>x.key===read(pathKey))||all[0];
  const done=o=>read('done:'+o.key)==='1';
- shadow.innerHTML='<link rel="stylesheet" href="'+new URL('trilhas.css?v=4',asset)+'"><section class="panel '+(light?'light ':'')+(direct?'direct ':'')+mode+'" aria-label="'+title+'"><div class="bar"><button id="toggle" aria-expanded="'+open+'" aria-controls="inside">'+icon+'<span><strong>'+title+'</strong><small id="summary"></small></span><span class="expand"></span></button></div><div id="inside" '+(open?'':'hidden')+'>'+areaUI+'<div id="coverage"></div><div class="grid"><div class="index"><div class="tools"><label class="select"><span>'+label+'</span><select id="track"></select></label><label class="query">'+searchIcon+'<input type="search" id="find" aria-label="Buscar tópico ou fonte" placeholder="Buscar tópico ou fonte"></label></div><button class="reveal" aria-expanded="false" aria-controls="contents" id="show">'+sym('list')+'<span>Ver tópicos</span>'+sym('next')+'</button><div id="contents"><div class="indexHead"><b id="tot"></b><span id="count"></span></div><div class="line"><i></i></div><button type="button" id="pending" aria-pressed="false">'+sym('filter')+'Só pendentes</button><div id="rows" role="group" aria-label="Tópicos em sequência"></div></div></div><article tabindex="-1" id="detail"></article></div><div class="foot"><span id="save"></span><span id="msg" aria-live="polite"></span></div></div></section>';
+ shadow.innerHTML='<link rel="stylesheet" href="'+new URL('trilhas.css?v=9',asset)+'"><section class="panel '+(light?'light ':'')+(direct?'direct ':'')+mode+'" aria-label="'+title+'"><div class="bar"><button id="toggle" aria-expanded="'+open+'" aria-controls="inside">'+icon+'<span><strong>'+title+'</strong><small id="summary"></small></span><span class="expand"></span></button></div><div id="inside" '+(open?'':'hidden')+'>'+areaUI+'<div id="coverage"></div><div class="grid"><div class="index"><div class="tools"><label class="select"><span>'+label+'</span><select id="track"></select></label><label class="query">'+searchIcon+'<input type="search" id="find" aria-label="Buscar tópico ou fonte" placeholder="Buscar tópico ou fonte"></label></div><button class="reveal" aria-expanded="false" aria-controls="contents" id="show">'+sym('list')+'<span>Ver tópicos</span>'+sym('next')+'</button><div id="contents"><div class="indexHead"><b id="tot"></b><span id="count"></span></div><div class="line"><i></i></div><button type="button" id="pending" aria-pressed="false">'+sym('filter')+'Só pendentes</button><div id="rows" role="group" aria-label="Tópicos em sequência"></div></div></div><article tabindex="-1" id="detail"></article></div><div class="foot"><span id="save"></span><span id="msg" aria-live="polite"></span></div></div></section>';
  const $=id=>shadow.getElementById(id);
  const fit=()=>{$('find').placeholder=mode==='vest'&&host.clientWidth>350?'Buscar em todas as disciplinas':'Buscar tópico ou fonte'};
  const showTopics=on=>{
@@ -109,7 +113,7 @@ function mount(parent,mode,tracks,open=false){
   const group=areas[Number(b.dataset.area)];
   const selection=all.filter(o=>o.tr.group===group);
   const trackKey=read('area:'+group);
-  go(selection.find(o=>o.key===trackKey)||selection[0]);
+  go(selection.find(o=>o.key===trackKey)||selection[0],false,true);
  };
  if(embedded)window.addEventListener('hashchange',()=>{if(!panel.hidden)requestAnimationFrame(list)});
  new ResizeObserver(fit).observe(host);
@@ -210,8 +214,84 @@ function mount(parent,mode,tracks,open=false){
   if(!o.notes)return '';
   return '<div class="syllabus"><b>Leituras em sequência</b>'+o.notes.map((x,i)=>'<details><summary>'+esc((i+1)+'. '+x.name+' · '+x.works[0])+'</summary><p>'+esc(x.guide)+'</p><small>'+esc(x.question)+'</small></details>').join('')+'</div>';
  }
+ let studyMode='roteiro',pendingTasks=false;
+ function controls(){
+  if(!practiceUI)return;
+  const nav=practiceUI.switcher(detail,studyMode,k=>{
+   if(k===studyMode)return;
+   studyMode=k;pane='study';showTopics(false);$('msg').textContent='';
+   render();
+   detail.querySelector('[data-study="'+k+'"]').focus({preventScroll:true});
+   if(detail.getBoundingClientRect().top<60)detail.scrollIntoView({block:'start'});
+  },'Estudar '+cur.tr.name);
+  detail.prepend(nav);
+ }
+ function taskLink(row,title){
+  const b=document.createElement('button');b.type='button';b.textContent=title;
+  b.onclick=()=>go(row,true);return b;
+ }
+ function practicePane(){
+  detail.replaceChildren();controls();
+  const chosen=all.filter(o=>o.tr===cur.tr);
+  const course=mode==='guias'&&practiceUI.models.get(cur.tr.file.slice(6));
+  if(studyMode==='simulado'){
+   if(course){
+    practiceUI.practice(detail,course.bank,'guia:'+cur.tr.file.slice(6),b=>{
+     const link=document.createElement('a');link.href=address(cur.tr.file,b.id);
+     link.textContent='Retomar · '+course.p.sections[b.id][0]+' →';return link;
+    },cur.tr.name);
+   }else{
+    const bank=[],seen=new Set();
+    for(const row of chosen){
+     const add=(q,a)=>{
+      const id=row.id,normalized=norm(q);
+      if(!normalized||seen.has(normalized))return;
+      seen.add(normalized);
+      const hint=row.notes?.[0]?.guide||row.d||row.plan?.topics?.join(' · ')||'Retome o tópico e confira as fontes indicadas.';
+      bank.push({number:bank.length+1,id,q,a:a||hint,hint:!a,row});
+     };
+     add(row.q,row.a);
+     if(row.more)add(...row.more);
+    }
+    const scope=[mode,cur.tr.code||cur.tr.file||'',cur.tr.name].join(':');
+    practiceUI.practice(detail,bank,scope,b=>taskLink(b.row,'Retomar · '+b.row.t+' →'),cur.tr.name);
+   }
+   return;
+  }
+  const heading=document.createElement('h3');
+  heading.textContent=cur.tr.name;
+  const bar=document.createElement('div'),filter=document.createElement('button'),counter=document.createElement('span');
+  const ul=document.createElement('ul');
+  counter.setAttribute('role','status');filter.type='button';filter.textContent='Só pendentes';
+  ul.className='study-tasks';bar.className='study-filter';bar.append(counter,filter);
+  detail.append(heading);
+  if(course){
+   const more=document.createElement('a');more.href=address(cur.tr.file,course.ids.checklist);
+   more.textContent='Abrir o checklist de habilidades do guia →';more.className='guide-tasks';detail.append(more);
+  }
+  detail.append(bar,ul);
+  function refreshTasks(){
+   const n=chosen.filter(done).length;
+   counter.textContent=n===chosen.length?'Trilha concluída':n+' de '+chosen.length+' etapas concluídas';
+   filter.setAttribute('aria-pressed',String(pendingTasks));
+   for(const [i,item] of Array.from(ul.children).entries())item.hidden=pendingTasks&&done(chosen[i]);
+  }
+  filter.onclick=()=>{pendingTasks=!pendingTasks;refreshTasks()};
+  for(const row of chosen){
+   const item=document.createElement('li'),label=document.createElement('label'),box=document.createElement('input'),text=document.createElement('span');
+   text.textContent=row.t;box.type='checkbox';box.checked=done(row);
+   box.onchange=()=>{
+    write('done:'+row.key,box.checked?'1':'0');list();refreshTasks();
+    if(item.hidden)(ul.querySelector('li:not([hidden]) input')||filter).focus();
+   };
+   const link=taskLink(row,'Abrir');link.setAttribute('aria-label','Abrir · '+row.t);
+   label.append(box,text);item.append(label,link);ul.append(item);
+  }
+  refreshTasks();
+ }
  function render(){
   list();
+  if(studyMode!=='roteiro'&&practiceUI){practicePane();return}
   const n=all.indexOf(cur),next=all[n+1],prev=all[n-1],finished=done(cur);
   const compact=shadow.querySelector('.grid').classList.contains('reading');
   detail.innerHTML='<div class="lessonbar"><div class="meta">Etapa '+(cur.i+1)+' de '+cur.tr.items.length+' · '+esc(cur.u)+(mode==='vest'?(cur.h?' · Enem H'+cur.h:cur.h===0?' · Redação':' · Aprofundamento'):'')+'</div><button id="reading" aria-pressed="'+compact+'" title="'+(compact?'Mostrar lista de tópicos':'Modo leitura')+'" aria-label="'+(compact?'Mostrar lista de tópicos':'Modo leitura')+'">'+sym(compact?'shrink':'expand')+'</button></div><h3>'+esc(cur.t)+'</h3>'+
@@ -229,9 +309,11 @@ function mount(parent,mode,tracks,open=false){
   '<button data-action="prev" '+(prev?'':'disabled')+'>Anterior</button><button data-action="next" '+(next?'':'disabled')+'>Próxima</button></div>'+
   (next?'<div class="after">A seguir · '+esc(next.tr!==cur.tr?next.tr.name+' / '+next.t:next.t)+'</div>':'<div class="after">Última etapa deste percurso</div>')+
   '<button data-action="list" class="back">Voltar aos tópicos</button>';
+  controls();
  }
- function go(row,focus=false){
+ function go(row,focus=false,keep=false){
   if(!row)return;
+  if(!keep)studyMode='roteiro';
   cur=row;pane='study';filter='';showTopics(false);remember();
   if(areas.length)write('area:'+cur.tr.group,cur.key);
   $('find').value='';write(pathKey,cur.key);$('msg').textContent='';render();
@@ -247,7 +329,7 @@ function mount(parent,mode,tracks,open=false){
  $('track').onchange=()=>{
   onlyOpen=false;
   const subset=all.filter(o=>o.j===Number($('track').value));
-  go(subset.find(o=>!done(o))||subset[0]);
+  go(subset.find(o=>!done(o))||subset[0],false,true);
  };
  rows.onclick=ev=>{
   const b=ev.target.closest('button');if(!b)return;
@@ -378,7 +460,7 @@ function extendPortal(){
 if(get('vestibular')&&get('guias')){
  extendPortal();
  for(const [where,mode,open] of [['vestibular','vest',true],['guias','guias',false],['linguas','idiomas',true]]){
-  mount(get(where).querySelector('.section-head'),mode,groups[mode],open);
+  mount((mode==='guias'&&get('trilhasGuias'))||get(where).querySelector('.section-head'),mode,groups[mode],open);
  }
 }else if(groups.vest.some(x=>x.file.endsWith('/'+here))){
  const ctx=mount(document.querySelector('main header'),'vest',groups.vest.filter(g=>g.file.endsWith('/'+here)),!location.hash);
