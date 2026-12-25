@@ -1,7 +1,8 @@
-const CACHE='portal-estudos-web-v37';
+const CACHE='portal-estudos-web-v39';
 const FILES=[
+  './curriculo-direito.html','./assets/grade-ui.css?v=11','./assets/grade-direito.js?v=11','./assets/portico.svg?v=11',
   './assets/pratica.js?v=9','./assets/pratica.css?v=9',
-  './leitor.html','./assets/planos.js?v=7','./assets/leitor.js?v=9','./assets/leitor.css?v=9','./assets/guias.js?v=6','./assets/portal-ui.js?v=9','./assets/portal-ui.css?v=9','./assets/colinas.webp','./assets/trilhas-dados.js?v=3','./assets/trilhas.js?v=9','./assets/trilhas.css?v=9','./assets/web-backend.js?v=5',
+  './leitor.html','./assets/planos.js?v=7','./assets/leitor.js?v=9','./assets/leitor.css?v=9','./assets/guias.js?v=6','./assets/portal-ui.js?v=9','./assets/portal-ui.css?v=9','./assets/colinas.webp','./assets/trilhas-dados.js?v=3','./assets/trilhas.js?v=11','./assets/trilhas.css?v=9','./assets/web-backend.js?v=5',
   './','./index.html','./atlas-das-ideias.html','./atlas-economia-politica.html','./atlas-literatura.html','./atlas-tipografia.html','./atlas-economia-tipografia.html','./atlas-ptge.html','./atlas-filosofia.html','./atlas-ciencia-politica.html','./site.webmanifest','./site-manifest.json','./MANUAL-DE-USO.html',
   './assets/atlas-leituras.css?v=escolas1','./assets/atlas-leituras.js?v=escolas1','./assets/leituras-filosofia.js?v=escolas1','./assets/leituras-ciencia-politica.js?v=escolas1',
   './assets/search-index.js','./assets/jszip.min.js','./assets/web-backend.js','./assets/guide-enhancements.js','./assets/guide-enhancements.css',
@@ -23,11 +24,12 @@ self.addEventListener('activate',event=>{
 });
 // Compatibilidade com os endereços usados nas páginas estáticas do portal.
 const ALIASES=new Map([
+  ['./assets/trilhas.js?v=9','./assets/trilhas.js?v=11'],
   ['./assets/portal-ui.js?v=5','./assets/portal-ui.js?v=9'],
   ['./assets/portal-ui.css?v=4','./assets/portal-ui.css?v=9'],
-  ['./assets/trilhas.js?v=1','./assets/trilhas.js?v=9'],
-  ['./assets/trilhas.js?v=4','./assets/trilhas.js?v=9'],
-  ['./assets/trilhas.js?v=6','./assets/trilhas.js?v=9'],
+  ['./assets/trilhas.js?v=1','./assets/trilhas.js?v=11'],
+  ['./assets/trilhas.js?v=4','./assets/trilhas.js?v=11'],
+  ['./assets/trilhas.js?v=6','./assets/trilhas.js?v=11'],
   ['./assets/trilhas-dados.js?v=1','./assets/trilhas-dados.js?v=3']
 ].map(row=>row.map(path=>new URL(path,self.registration.scope).href)));
 self.addEventListener('fetch',event=>{

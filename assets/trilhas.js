@@ -4,6 +4,14 @@
 const data=window.trilhasDeEstudo;
 if (!data) return;
 const asset=new URL('.',document.currentScript.src);
+const lawPage=location.pathname.endsWith('/curriculo-direito.html');
+if(lawPage){
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('grade-ui.css?v=11',asset);document.head.append(css);
+ try{
+  await import(new URL('planos.js?v=7',asset).href);
+  await import(new URL('guias.js?v=6',asset).href);
+ }catch{ /* A grade original continua disponível. */ }
+}
 if(!window.portalPratica){
  try{await import(new URL('pratica.js?v=9',asset).href)}
  catch{window.planosUFRGS?.aplicar(data)}
@@ -473,7 +481,6 @@ if(get('vestibular')&&get('guias')){
  const ctx=mount(document.querySelector('header'),'guias',track,!location.hash);
  for(const r of track[0].items){const h=get(r.id)?.querySelector('h2');if(h)hook(h,()=>ctx.focusId(r.id))}
 }else if(here==='curriculo-direito.html'){
- const lawStyle=document.createElement('link');lawStyle.rel='stylesheet';lawStyle.href=new URL('grade-ui.css?v=4',asset);document.head.append(lawStyle);
  const groupsByVersion=[...document.querySelectorAll('[data-version]')].map(v=>[...v.querySelectorAll('details[data-semestre]')].map(stage=>{
   const term=stage.dataset.semestre;
   return {name:term+'º semestre',group:'Direito',code:v.dataset.version+'-'+term,items:[...stage.querySelectorAll('article')].map(card=>{
@@ -492,12 +499,10 @@ if(get('vestibular')&&get('guias')){
  const api=mount(document.querySelector('nav'),'direito',selected());
  function sync(){api.refresh(selected(),selected().find(g=>g.name.startsWith(get('semestre').value+'º'))?.items[0].id)}
  get('versao').addEventListener('change',sync);get('semestre').addEventListener('change',sync);
- if(get('semestre').value)sync();
- for(const v of document.querySelectorAll('[data-version]'))for(const card of v.querySelectorAll('article')){
-  const code=card.querySelector('small').textContent.split(' · ')[0];
-  const id=v.dataset.version+'-'+(code==='Atividade curricular'?card.querySelector('h3').textContent:code);
-  hook(card.lastElementChild,()=>api.focusId(id));
- }
+ if(practiceUI?.models.size===6&&window.portalGuias){
+  const ui=await import(new URL('grade-direito.js?v=11',asset).href);
+  ui.mountLaw({groups:groupsByVersion,api,study:practiceUI,sources,read,write,blocked:()=>blocked,address});
+ }else if(get('semestre').value)sync();
 }else if(window.atlasDeLeituras){
  const atlas=window.atlasDeLeituras;
  atlas.sources.forEach((x,i)=>sources['s'+i]=[x.title,x.url]);

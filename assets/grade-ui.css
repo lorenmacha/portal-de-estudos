@@ -1,3 +1,4 @@
+@import url('pratica.css?v=9');
 :root{color-scheme:light;--paper:#f7f8f5;--card:#fff;--ink:#192d27;--soft:#53665e;--line:#dfe5e0;--link:#1d604c;--pale:#e5f1ea}
 :root[data-scheme=dark]{color-scheme:dark;--paper:#131d1b;--card:#1c2926;--ink:#f3f5ed;--soft:#c0d2c9;--line:#3b5149;--link:#a5dbc6;--pale:#2c433a}
 body{color:var(--ink);background:var(--paper);font:400 15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
@@ -19,3 +20,160 @@ summary{color:var(--ink);padding:16px 0}
 details{border-color:var(--line)}
 :focus-visible{outline:3px solid var(--link);outline-offset:-2px}
 @media(max-width:600px){nav{gap:9px;margin:12px 0}nav label{min-width:0;flex:100%}nav input,nav select{font-size:16px}}
+
+/* Direito · UFRGS */
+:root{--accent:var(--link);--green:var(--link);--tint:var(--pale);--panel:var(--card);--surface:var(--card);--fg:var(--ink);--sub:var(--paper);--shadow:0 2px 5px #143c2a06;--serif:Georgia,"Times New Roman",serif;--dim:#61736b}
+:root[data-scheme=dark]{--dim:#b3c7bf}
+body{max-width:1270px;overflow-wrap:anywhere;min-width:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body>header{margin:0 0 18px;position:relative;isolation:isolate;background:linear-gradient(105deg,#133c32,#205749 81%);color:#fffdf4;overflow:hidden;border-radius:20px}
+body>header:before{content:"";position:absolute;inset:0;background:url('portico.svg?v=10') no-repeat right -34px bottom -10px;background-size:auto 103%;opacity:.77;mask-image:linear-gradient(90deg,transparent 36%,#000 70%);z-index:-1}
+body>header:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#123d33 0%,transparent 82%)}
+body>header .mast{padding:clamp(20px,3.2vw,40px) clamp(22px,3.75vw,46px)}
+.school{display:flex;align-items:center;gap:10px;font-size:11px;text-transform:uppercase;font-weight:600;line-height:1.4;letter-spacing:.16em;color:#ebcf9d}
+.school:before{content:"";width:25px;height:1px;background:#daba85}
+body>header h1{margin:10px 0 6px;letter-spacing:-.042em;font-size:clamp(34px,5.15vw,62px);line-height:1.08}
+body>header .mast p{color:#deede3;margin:0;font-size:15px}
+body>a:first-of-type{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:550}
+body button,body select,body input{font:inherit;cursor:pointer;color:var(--ink);touch-action:manipulation}
+body button{display:inline-flex;gap:7px;align-items:center;justify-content:center;padding:0 12px;min-height:44px;border:1px solid transparent;background:none;border-radius:10px}
+body svg{flex:none;display:block}
+body button:hover:not(:disabled){background:var(--pale);color:var(--link)}
+body button:disabled{opacity:.48;cursor:default}
+body [hidden]{display:none!important}
+body :is(a,button,input,select,summary):focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.grade-filters,.semester-pick,.grade-controls,.law-views,.grade-tools,.grade-picks,.law-search,.grade-links,.grade-meta,.grade-meter>div,.law-bar,.law-actions{display:flex;align-items:center}
+.grade-filters{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:7px 9px;gap:16px;flex-wrap:nowrap;border-radius:15px;margin:0 0 20px}
+.semester-label{color:var(--soft);font-size:14px;font-weight:600;padding:0 8px 0 11px}
+.semester-pick{flex:1;gap:5px}
+.semester-pick .term{flex:1;min-width:0;padding:0 4px;color:var(--soft);font-size:16px;font-weight:550;font-variant-numeric:tabular-nums}
+.semester-pick .term:last-child{font-size:14px;flex:1.32}
+.semester-pick .term[aria-pressed=true],.semester-pick .term[aria-pressed=true]:hover{background:#1d604c;color:#fff;box-shadow:0 2px 4px #0c362111}
+:root[data-scheme=dark] .semester-pick .term[aria-pressed=true]{background:#b3dfce;color:#18342b}
+.grade-controls{gap:12px}.grade-controls #versao{order:1}
+.grade-controls #versao,.law-bar select,.law-search{height:48px;min-width:0;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px;box-shadow:var(--shadow)}
+.grade-controls #versao,.law-bar select{width:auto;padding:0 32px 0 14px;max-width:100%}
+.law-search{flex:1;padding-left:15px;gap:12px;color:var(--dim)}
+.law-search:focus-within{outline:2px solid var(--link)}
+.law-search #query{border:0;outline:0;font-size:16px;background:none;flex:1;width:40px;min-width:0;height:100%;padding:0 2px 0 0;cursor:text}
+.law-search #query::placeholder{font-size:15px;color:var(--dim)}
+.law-search #query::-webkit-search-cancel-button{display:none}
+.search-clear{width:44px;color:var(--soft)}
+.grade-tools{margin:14px 0 11px;gap:18px}
+.grade-picks{gap:6px}
+.grade-picks button{border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500;padding:0 16px;border-radius:30px;white-space:nowrap;color:var(--soft)}
+.grade-picks button[aria-pressed=true]{background:var(--pale);color:var(--link);border-color:var(--link)}
+#total{font-size:14px;color:var(--soft);margin-left:auto;font-variant-numeric:tabular-nums}
+.law-views{gap:1px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.law-views button{width:44px;color:var(--soft);padding:0}
+.law-views button[aria-pressed=true]{background:var(--pale);color:var(--link)}
+.law-views svg{width:18px}
+[data-version]>details{border:0;margin-top:4px}
+[data-version]>details>summary,.grade-info summary{display:flex;align-items:center;gap:14px;min-height:48px;list-style:none}
+[data-version]>details>summary{padding:12px 0;font:500 30px/1.2 var(--serif);letter-spacing:-.035em}
+.grade-count{font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--dim);letter-spacing:0}
+[data-version]>details>summary:after,.grade-info summary:after{content:"";margin:0 8px 4px auto;display:block;width:8px;height:8px;transform:rotate(45deg);border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft)}
+[data-version]>details[open]>summary:after,.grade-info[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
+[data-version]>details>summary::-webkit-details-marker,.grade-info summary::-webkit-details-marker{display:none}
+body details[open]>.semester-cards{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px}
+.semester-cards article{position:relative;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:20px 20px 0;gap:0;align-items:stretch;min-width:0;transition:border-color .16s,box-shadow .16s}
+.semester-cards article:hover{border-color:color-mix(in srgb,var(--line),var(--link) 25%);box-shadow:0 5px 18px #2648350b}
+[data-tint="0"]{--dec:#346e5b;--pad:#e2f2e8}
+[data-tint="1"]{--dec:#9d563e;--pad:#faebe2}
+[data-tint="2"]{--dec:#476d91;--pad:#e4eef8}
+[data-tint="3"]{--dec:#916622;--pad:#f8efd7}
+[data-tint="4"]{--dec:#735a92;--pad:#eee9f6}
+[data-tint="5"]{--dec:#26757c;--pad:#e0f1f1}
+.grade-meta{gap:10px}
+.grade-meta small{font-size:12px;font-weight:600;color:var(--dim);letter-spacing:.04em}
+.grade-icon,.material-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--pad);color:var(--dec);flex:none}
+.grade-icon svg{width:23px;height:23px}
+.grade-meta button.grade-star{margin-left:auto;padding:0;min-width:44px;color:var(--dim)!important;margin-right:-7px}
+.grade-star[aria-pressed=true] svg{fill:#d49436;stroke:#925f1e}
+.semester-cards h3{font:500 clamp(23px,2.55vw,29px)/1.14 var(--serif);letter-spacing:-.03em;margin:15px 0 8px;min-height:2.28em;text-wrap:balance}
+.semester-cards .grade-desc{font-size:14px;color:var(--soft);margin:0 0 17px}
+.grade-meter{margin-top:auto;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.grade-meter>div{justify-content:space-between;gap:10px}
+.grade-meter progress{display:block;appearance:none;width:100%;height:5px;background:var(--pale);color:var(--link);border:none;border-radius:8px;margin-top:7px;overflow:hidden}
+.grade-meter progress::-webkit-progress-bar{background:var(--pale)}
+.grade-meter progress::-webkit-progress-value{background:var(--link)}
+.grade-meter progress::-moz-progress-bar{background:var(--link)}
+.grade-links{gap:8px;margin:16px 0 13px}
+.grade-links a,.law-actions a{margin:0;text-decoration:none;justify-content:center;min-height:44px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;color:var(--link);background:var(--pale);font-size:15px;font-weight:600}
+.grade-links .guide-entry,.law-actions .guide-entry{flex:1;margin:0;min-height:44px;padding:7px 12px}
+.grade-links .material-btn{background:var(--card)}
+.grade-links a:hover,.law-actions a:hover{background:#1d604c;color:white}
+.grade-links svg{width:18px}
+article nav.study-switch{border-radius:0;background:none;border:0;border-top:1px solid var(--line);gap:0;margin:0;padding:4px 0}
+article nav.study-switch :is(a,button){margin:0;flex-direction:column;min-height:62px;gap:5px;line-height:1.25;color:var(--soft)!important;font-size:13px;font-weight:500}
+article nav.study-switch svg{width:18px;height:18px;color:var(--link)}
+body .grade-info{border-top:1px solid var(--line);padding:4px 0 22px}
+.grade-info summary{color:var(--link);font-size:15px;font-weight:600}
+.grade-info p,.grade-footer-note{font-size:14px;color:var(--soft);line-height:1.6}
+.grade-empty{padding:30px 16px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:15px}
+body.in-study>:not(.grade-study){display:none!important}
+.grade-study{background:var(--card);padding:clamp(14px,4vw,40px);border:1px solid var(--line);border-radius:18px;max-width:880px;margin:0 auto;outline:none;scroll-margin-top:96px}
+.law-bar,.law-actions{justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.law-bar select{max-width:48%;text-overflow:ellipsis}
+.soft-btn,.law-check{min-height:44px;background:var(--sub);border:1px solid var(--line);border-radius:10px;color:var(--link);font-size:15px;font-weight:600}
+.grade-study h1{font:500 clamp(30px,4vw,44px)/1.12 var(--serif);letter-spacing:-.035em;margin:10px 0 17px}
+.law-caption{font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--link)}
+.grade-study .study-switch{margin-top:25px}
+.law-lead{font:500 24px/1.25 var(--serif);color:var(--ink);margin:19px 0}
+.law-steps{display:grid;gap:8px}
+.law-topic{display:grid;grid-template-columns:36px 1fr 20px;gap:12px;text-align:left;border:1px solid var(--line);padding:10px 14px;font-size:16px}
+.law-topic[aria-pressed=true]{border-color:var(--link);color:var(--link);background:var(--pale);font-weight:550}
+.step-no{display:grid;place-items:center;border-radius:10px;background:var(--sub);font-size:14px;font-weight:600;width:36px;height:36px;color:var(--link)}
+.law-practice{border-radius:13px;padding:20px;margin:20px 0;background:var(--sub)}
+.grade-study h2{font:500 24px/1.18 var(--serif);margin:0 0 10px}
+.law-practice p{color:var(--ink);font-size:17px;line-height:1.6}
+.law-practice details{border:0}
+.law-practice summary{color:var(--link);font-size:15px;font-weight:600}
+.law-check{display:flex;gap:12px;align-items:center;cursor:pointer;font-weight:500;border:0}
+.law-check input{width:21px;height:21px;margin:0;accent-color:var(--link)}
+.grade-study .quiz-next:hover{background:#123a30;color:white}
+.law-refs{border-top:1px solid var(--line);padding-top:20px;margin:20px 0}
+.law-refs a{display:flex;align-items:center;min-height:44px;font-weight:550;text-decoration:none}
+.law-refs a:hover{text-decoration:underline}
+.law-help{font-size:14px}
+.law-actions .guide-entry{flex:0 1 auto}
+body.list-mode details[open]>.semester-cards{grid-template-columns:minmax(0,1fr);gap:8px}
+.list-mode .semester-cards article{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.62fr) minmax(200px,.7fr);grid-template-areas:"meta progress actions" "name progress actions" "desc progress actions";gap:4px 22px;padding:14px 18px;align-items:center}
+.list-mode .grade-meta{grid-area:meta;padding-left:52px}
+.list-mode .grade-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:38px;height:38px}
+.list-mode .grade-star{position:absolute;top:9px;right:8px}
+.list-mode .semester-cards h3{grid-area:name;min-height:0;margin:0 0 0 52px;font-size:22px;line-height:1.15}
+.list-mode .grade-desc{grid-area:desc;margin:0 0 0 52px;font-size:13px}
+.list-mode .grade-links{grid-area:progress;align-self:end;margin:0}
+.list-mode .grade-meter{grid-area:progress;align-self:start;margin:0 0 53px}
+.list-mode article nav.study-switch{grid-area:actions;border:0;padding:0;margin-right:27px}
+@media(max-width:885px){body details[open]>.semester-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.semester-label{display:none}.list-mode .semester-cards article{grid-template-columns:minmax(0,1fr) minmax(175px,.65fr);grid-template-areas:"meta progress" "name progress" "desc progress" "actions actions";gap:4px 18px;padding:14px 18px 5px}.list-mode article nav.study-switch{border-top:1px solid var(--line);margin:6px 0 0}.list-mode .grade-star{right:auto;left:14px;top:2px}.list-mode .grade-icon{display:none}.list-mode .grade-meta{padding-left:44px;min-height:32px}.list-mode .grade-desc,.list-mode .semester-cards h3{margin-left:0}.list-mode article nav.study-switch :is(button,a){flex-direction:row;min-height:44px;gap:7px}body>header:before{background-position:right -80px bottom;opacity:.7}}
+@media(max-width:660px){.semester-pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.grade-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px 8px;margin-bottom:12px}.semester-label{display:block;grid-column:1/5;font-size:15px;padding-left:9px}.semester-pick{display:contents}.semester-pick .term:last-child{grid-column:5;grid-row:1;font-size:13px}.grade-tools{gap:6px;flex-wrap:wrap;margin:10px 0 3px}.grade-picks{gap:4px}.grade-picks button{font-size:13px;padding:0 10px}.grade-controls{display:grid;grid-template-columns:1fr;gap:8px}.grade-controls #versao,.law-search{width:100%;font-size:16px;min-height:44px;height:44px}.grade-controls #versao{grid-row:1}.law-views{margin-left:auto}#total{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.grade-icon{width:38px;height:38px}.semester-cards h3{min-height:0;margin:9px 0 6px}.semester-cards article{padding:14px 15px 0}article nav.study-switch{padding:3px 0}.grade-info{margin-top:8px}body>header{border-radius:16px;margin-bottom:12px}body>header .mast{padding:20px}body>header .mast p{font-size:13px;margin-top:10px;max-width:196px}.school{font-size:10px}.school:before{width:14px}body>header:before{opacity:.5;mask-image:linear-gradient(90deg,transparent 30%,#000);background-position:right -88px bottom;background-size:auto 85%}body>header h1{margin-top:10px;font-size:clamp(30px,7.5vw,37px)}.grade-count{font-size:13px}[data-version]>details>summary{font-size:25px;gap:10px;padding:12px 0}.law-bar{gap:8px}.law-bar select{max-width:100%;flex:1}.law-bar button{font-size:14px;padding:0 10px}.law-actions button{padding:8px 10px;font-size:14px}.law-practice{padding:14px}.law-topic{padding:9px;gap:8px}.grade-study .study-switch{margin-top:14px}}
+@media(max-width:558px){body details[open]>.semester-cards{grid-template-columns:minmax(0,1fr)}.list-mode .semester-cards article{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"meta meta" "name name" "desc desc" "progress progress" "actions actions";padding:10px 12px 5px;gap:4px}.list-mode .grade-meter{display:none}.list-mode .grade-links{margin-top:3px}.list-mode .grade-meta{padding-left:0;min-height:25px}.list-mode .grade-star{right:10px;left:auto;top:1px}.list-mode .semester-cards h3{font-size:21px}.list-mode .semester-cards h3{margin-right:24px}.list-mode .grade-desc{font-size:13px}.list-mode .grade-links .guide-entry{font-size:14px}.list-mode article nav.study-switch :is(button,a){gap:4px;font-size:13px}}
+@media(max-width:390px){.grade-picks button{padding:0 6px;font-size:12px}.grade-tools{gap:5px}.law-views button{width:44px}.law-search{gap:7px;padding-left:10px}.law-search #query::placeholder{font-size:14px}.law-bar{display:grid;grid-template-columns:1fr}.law-bar select{width:100%}.list-mode article nav.study-switch :is(button,a){flex-direction:column}.grade-count{font-size:12px}}
+@media(max-width:330px){.grade-views{margin-right:0}.grade-picks{width:100%;justify-content:space-between}.grade-picks button{flex:auto}.grade-tools{gap:8px}#total{position:static;clip-path:none;width:auto;height:auto;white-space:normal;font-size:13px;flex:1}.grade-filters{padding-inline:5px}.semester-pick .term{min-width:44px}.semester-pick .term:last-child{font-size:12px;padding:0}.grade-controls #versao{padding:0 10px}.grade-count{max-width:98px}}
+/* Manter a navegação compacta sem reduzir os alvos de toque. */
+.grade-tools .law-views{margin-left:auto}
+.grade-tools #total{margin-left:auto}
+.grade-tools #total:not(.term-total)+.law-views{margin-left:0}
+#total.term-total{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:660px){
+ body>header .mast{padding:17px 18px}
+ body>header .mast p{max-width:none;margin-top:6px;font-size:12px}
+ body>header:before{opacity:.44}
+ body>header:after{background:linear-gradient(90deg,#123d33 0%,#123d3354 68%,transparent)}
+ .grade-controls{padding-right:100px;position:relative;display:block}
+ .grade-controls #versao{padding:0 6px 0 10px;font-size:14px}
+ .grade-controls .law-search{margin-top:8px;width:calc(100% + 100px)}
+ .grade-tools{display:flex;position:relative;margin:8px 0 0}
+ .grade-tools .law-views{position:absolute;right:0;bottom:calc(100% + 59px);margin:0}
+ .law-views button{height:44px}
+ .grade-picks{width:100%;justify-content:space-between}
+ .grade-picks button{flex:1 0 auto;font-size:13px}
+ .grade-filters{margin-bottom:10px;gap:1px;padding-block:5px}
+ #total:not(.term-total){width:1px;height:1px;max-height:1px;position:absolute;clip-path:inset(50%)}
+ .grade-tools{min-height:44px}
+ .grade-views{width:90px}
+ .grade-count{margin-left:auto}
+ [data-version]>details>summary:after{margin-left:5px}
+}
+@media(max-width:330px){.grade-controls #versao{font-size:13px}.grade-picks button{font-size:12px}.semester-pick .term:last-child{min-width:42px}body>header .mast{padding:14px 15px}}

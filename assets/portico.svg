@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" fill="none" stroke="#edd9ad" stroke-width="1.1" stroke-linejoin="round">
+ <defs>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0V4" stroke-width="1.3"/></pattern>
+  <pattern id="dentil" width="7" height="8" patternUnits="userSpaceOnUse"><path d="M2 0v6h2V0"/></pattern>
+  <pattern id="wall" width="42" height="22" patternUnits="userSpaceOnUse"><path d="M0 0H42M0 11H42M10 0v11m21 0v11" opacity=".46"/></pattern>
+  <g id="col">
+   <path d="M0 92H47V98H0zM3 98h41v5H3zM5 103h37l-4 17H9z" fill="#205549"/>
+   <path d="M9 115l-3 111h35l-3-111z" fill="#1a493d"/>
+   <path d="M8 105q12 3 15 12 5-11 17-12M16 104q5 3 7 10l6-10M8 110h31M9 116h29M9 119h29"/>
+   <path d="M8 108c-9 0-6-12 2-7s3 13-2 10m31-3c9 0 6-12-2-7s-3 13 2 10M13 121l-3 103m7-103-2 103m7-103v103m5-103 1 103m3-103 2 103m2-103 3 103"/>
+   <path d="M28 121h10l3 104H28z" fill="url(#hatch)" opacity=".7"/>
+   <path d="M5 226h37v4H5zM3 230h41v5H3zM0 235h47v5H0z" fill="#214d42"/>
+  </g>
+  <g id="bay">
+   <path d="M0 231V110a24 24 0 0 1 48 0v121m-44 0V110a20 20 0 0 1 40 0v121" fill="#153e35"/>
+   <path d="M9 225V110a15 15 0 0 1 30 0v115M9 113h30m-30 5h30M24 95v130m-15-91h30m-30 21h30m-30 18h30M9 193h30M9 212h30M0 109h48M-4 232h56M-4 235h56"/>
+   <path d="m10 99 14 10 14-10M5 74h38v4H5zM12 82h24M21 83l1 11h5l1-11z"/>
+  </g>
+  <g id="half">
+   <path d="M0 239V68h315v171z" fill="url(#wall)"/>
+   <path d="M0 69h296V58H0M0 55h296M0 52h296M0 48h275M5 43h294M0 46h300M0 62h275M3 158h290M4 162h290M0 225h296"/>
+   <path d="M4 63h260v6H4z" fill="url(#dentil)"/>
+   <path d="M7 43L110 10H264L159 43M27 43 127 10M47 43 146 10M67 43 166 10M87 43 186 10M107 43 206 10M127 43 226 10M147 43 246 10" stroke-width=".8"/>
+   <use href="#bay" x="20"/><use href="#bay" x="96"/><use href="#bay" x="172"/><use href="#bay" x="248"/>
+  </g>
+  <g id="rosette">
+   <circle r="18"/><circle r="14"/><circle r="11"/>
+   <path d="M0-9V7m-6 0h12m-13-11H7m-14 0-4 6h8l-4-6m14 0-4 6h8z"/>
+  </g>
+ </defs>
+ <g opacity=".5" transform="translate(0 50)">
+  <use href="#half"/><use href="#half" transform="translate(780) scale(-1 1)"/>
+ </g>
+ <path d="M153 240V69L390 0 627 69V240" fill="#1d5045"/>
+ <path d="M155 240V93h470v147" fill="url(#hatch)" opacity=".45"/>
+ <g opacity=".85" transform="translate(0 40)">
+  <use href="#bay" x="195"/><use href="#bay" x="281"/><use href="#bay" x="366"/><use href="#bay" x="451"/><use href="#bay" x="537"/>
+ </g>
+ <path d="M134 70 390-7l256 77v5H134z" fill="#1c4d42"/>
+ <path d="m139 70 251-74 251 74H139zm18-3L390 0l233 67H157zm22-4 211-59 211 59H179zm20-3L390 8l191 52H199z"/>
+ <path d="m255 54 97-27 10 10-26 11-81 6zm270 0-97-27-10 10 26 11 81 6z" fill="url(#hatch)" opacity=".76"/>
+ <use href="#rosette" x="390" y="37"/>
+ <path d="M141 75h498v7H141zM145 82h490v5H145zM150 87h480v5H150z" fill="#1e5448"/>
+ <path d="M142 75h496v6H142z" fill="url(#dentil)"/>
+ <use href="#col" x="151"/><use href="#col" x="237"/><use href="#col" x="323"/><use href="#col" x="410"/><use href="#col" x="496"/><use href="#col" x="582"/>
+</svg>
