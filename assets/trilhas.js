@@ -13,7 +13,7 @@ const here=location.pathname.split('/').pop()||'index.html';
 const get=id=>document.getElementById(id);
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const address=(path,id)=>new URL(path+(id?'#'+encodeURIComponent(id):''),root).href;
+const address=(path,id)=>new URL((path.startsWith('guias/')?'leitor.html?guia='+encodeURIComponent(path.slice(6)):path)+(id?'#'+encodeURIComponent(id):''),root).href;
 const ext=(url,txt,cls='')=>'<a class="'+cls+'" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(txt)+'</a>';
 const ref=(k,pg=0,title='')=>ext(sources[k][1]+(pg?'#page='+pg:''),title||sources[k][0]);
 const topics=[
@@ -270,7 +270,7 @@ function mount(parent,mode,tracks,open=false){
   if(act==='list'){showTopics(true);host.scrollIntoView({block:'start'});rows.querySelector('[aria-current=step]')?.focus({preventScroll:true});return}
   if(act==='mark'){
    const val=!done(cur);remember();
-   write('done:'+cur.key,val?'1':null);write(pathKey,cur.key);
+   write('done:'+cur.key,val?'1':'0');write(pathKey,cur.key);
    el.setAttribute('aria-pressed',String(val));el.textContent=val?'✓ Concluída · desfazer':'Concluir etapa';
    list();$('msg').textContent=val?'Etapa concluída.':'Conclusão desfeita.';
   }
@@ -381,6 +381,8 @@ if(get('vestibular')&&get('guias')){
 }else if(groups.vest.some(x=>x.file.endsWith('/'+here))){
  const ctx=mount(document.querySelector('main header'),'vest',groups.vest.filter(g=>g.file.endsWith('/'+here)),!location.hash);
  for(const t of document.querySelectorAll('h4[id]'))hook(t,()=>ctx.focusId(t.id));
+}else if(groups.guias.some(x=>x.file.endsWith('/'+here)) && !new URLSearchParams(location.search).has('original')){
+ location.replace(address('guias/'+here,location.hash.slice(1)));
 }else if(groups.guias.some(x=>x.file.endsWith('/'+here))){
  extraUnits();
  const track=groups.guias.filter(g=>g.file.endsWith('/'+here));

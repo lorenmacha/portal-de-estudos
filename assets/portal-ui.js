@@ -128,7 +128,7 @@ const trackGroups=window.trilhasDeEstudo?.groups;
 const updateHome=()=>{
  const pct=parseInt(el('#overallPct').textContent)||0;
  el('circle:last-child',ring).setAttribute('stroke-dashoffset',String(100-pct));
- el('#overallCount').textContent=el('#overallCount').textContent.replace('1679','1.679').replace(/ itens$/,' itens concluídos');
+ el('#overallCount').title='Cada marcação corresponde a um item disponível nos seis guias.';
  el('#remainingCount').textContent=el('#remainingCount').textContent.replace(/^(\d)(\d{3})$/,'$1.$2');
  const favs=favorites();
  [...el('#shelfGrid').children].forEach((a,i)=>{
@@ -163,7 +163,8 @@ document.addEventListener('click',e=>{
  const f=e.target.closest('.course-fav');
  if(f){const file=f.dataset.fav;queueMicrotask(()=>[...document.querySelectorAll('.course-fav')].find(a=>a.dataset.fav===file)?.focus({preventScroll:true}))}
 },true);
-window.addEventListener('pageshow',()=>updateAll());
+window.addEventListener('pageshow',()=>{updateAll();refreshMemory()});
+window.addEventListener('storage',e=>{if(e.key?.startsWith('portal:')||e.key?.startsWith('guia-')||e.key?.startsWith('economia-politica-')||e.key?.startsWith('introducao-ciencia-direito-'))updateAll()});
 el('#continueBtn').addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  const route=e.currentTarget.hash;

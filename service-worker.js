@@ -1,18 +1,27 @@
-const CACHE='portal-estudos-web-v31';
+const CACHE='portal-estudos-web-v32';
 const FILES=[
+  './leitor.html','./assets/leitor.js?v=5','./assets/leitor.css?v=5','./assets/guias.js?v=5','./assets/portal-ui.js?v=5','./assets/portal-ui.css?v=4','./assets/colinas.webp','./assets/trilhas-dados.js?v=3','./assets/trilhas.js?v=5','./assets/trilhas.css?v=4','./assets/web-backend.js?v=5',
   './','./index.html','./atlas-das-ideias.html','./atlas-economia-politica.html','./atlas-literatura.html','./atlas-tipografia.html','./atlas-economia-tipografia.html','./atlas-ptge.html','./atlas-filosofia.html','./atlas-ciencia-politica.html','./site.webmanifest','./site-manifest.json','./MANUAL-DE-USO.html',
   './assets/atlas-leituras.css?v=escolas1','./assets/atlas-leituras.js?v=escolas1','./assets/leituras-filosofia.js?v=escolas1','./assets/leituras-ciencia-politica.js?v=escolas1',
   './assets/search-index.js','./assets/jszip.min.js','./assets/web-backend.js','./assets/guide-enhancements.js','./assets/guide-enhancements.css',
   './guias/politica-teoria-estado.html','./guias/criminologia.html','./guias/ciencias-sociais.html','./guias/historia-direito.html','./guias/economia-politica.html','./guias/introducao-ciencia-direito.html'
 ];
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(x=>new URL(x,self.registration.scope).href))).then(()=>self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(async cache=>{
+    const files=FILES.map(x=>new URL(x,self.registration.scope).href);
+    await Promise.all(files.map(async href=>{
+      try{await cache.add(new Request(href,{cache:'reload'}))}catch(err){
+        if(href.endsWith('/index.html')||href.endsWith('/leitor.html'))throw err;
+      }
+    }));
+    return self.skipWaiting();
+  }));
 });
 self.addEventListener('activate',event=>{
-  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('portal-estudos-web-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch',event=>{
-  const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==location.origin)return;
+  const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==location.origin||!url.href.startsWith(self.registration.scope))return;
   if(req.mode==='navigate'){
     event.respondWith(fetch(req).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put(req,c));return r}).catch(()=>caches.match(req,{ignoreSearch:true}).then(x=>x||caches.match(new URL('./index.html',self.registration.scope).href))));
     return;

@@ -7,7 +7,7 @@
   const ROOT_URL = new URL('../', document.currentScript?.src || location.href);
   const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
   const PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  const ALLOWED_PREFIXES = ['guia-', 'economia-politica-', 'introducao-ciencia-direito-', 'portal:'];
+  const ALLOWED_PREFIXES = ['guia-', 'economia-politica-', 'introducao-ciencia-direito-', 'portal:', 'trilhas-estudo:v1:'];
   let dbPromise = null;
   let pdfJsPromise = null;
   const objectUrls = new Map();
@@ -272,7 +272,7 @@
 
   async function healthReport(){
     const mats=await idbAll('materials'),checks=[];const pass=(name,detail)=>checks.push({status:'pass',name,detail}),warn=(name,detail)=>checks.push({status:'warn',name,detail});
-    pass('Aplicação web','Portal executando sem servidor Python.');pass('IndexedDB','Banco do navegador disponível para materiais, tarefas, links e memória.');pass('LocalStorage','Progresso dos 1.679 checkboxes permanece no navegador.');pass('Busca','Busca híbrida JavaScript (BM25 + fusão de rankings) ativa.');pass('Guias','Seis guias estáticos preservados e navegáveis.');pass('Backup','Exportação e restauração incluem dados web e materiais armazenados.');
+    pass('Aplicação web','Portal executando sem servidor Python.');pass('IndexedDB','Banco do navegador disponível para materiais, tarefas, links e memória.');pass('LocalStorage','O progresso dos guias e das trilhas fica neste navegador.');pass('Busca','Busca híbrida JavaScript (BM25 + fusão de rankings) ativa.');pass('Guias','Seis guias estáticos preservados e navegáveis.');pass('Backup','Exportação e restauração incluem dados web e materiais armazenados.');
     if('serviceWorker' in navigator)pass('Offline','Service Worker suportado; o site pode continuar disponível após o primeiro carregamento.');else warn('Offline','Este navegador não oferece Service Worker.');
     if(window.JSZip)pass('DOCX/PPTX/XLSX/EPUB','Leitor ZIP local carregado.');else warn('Documentos Office','JSZip não carregou.');
     if(window.pdfjsLib)pass('PDF','PDF.js carregado para extração de texto.');else warn('PDF','PDF.js é carregado sob demanda pela internet quando um PDF é adicionado.');
