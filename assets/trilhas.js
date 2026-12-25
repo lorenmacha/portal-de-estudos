@@ -4,6 +4,9 @@
 const data=window.trilhasDeEstudo;
 if (!data) return;
 const {groups,sources}=data;
+if(!document.getElementById('inicio')){
+ try{if(localStorage.getItem('portal:appearance')==='dark')document.documentElement.dataset.scheme='dark'}catch{}
+}
 const asset=new URL('.',document.currentScript.src);
 const root=new URL('../',asset);
 const here=location.pathname.split('/').pop()||'index.html';
@@ -40,7 +43,29 @@ function mount(parent,mode,tracks,open=false){
  host.style.cssText='width:100%;min-width:0;grid-column:1/-1;display:block;margin:18px 0 28px;scroll-margin-top:105px';
  parent.after(host);
  const shadow=host.attachShadow({mode:'open'});
- const light=!!window.atlasDeLeituras;
+ const embedded=!!get('vestibular')&&!!get('guias');
+ const direct=embedded&&['vest','idiomas'].includes(mode);
+ const light=!!window.atlasDeLeituras||embedded||mode==='vest'||mode==='direito'||mode==='guias';
+ const art={
+  linguagens:'M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+  matematica:'M4 3h16v18H4zM8 7h8M8 12h.5m3.5 0h.5m3.5 0h.5M8 16h.5m3.5 0h.5m3.5 0h.5',
+  natureza:'M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15q2-2 5 0 3 2 5 0',
+  humanas:'m2 8 10-5 10 5v1H2zM5 12v6m5-6v6m4-6v6m5-6v6M3 21h18',
+  next:'m9 6 6 6-6 6', list:'M3 6h.1M8 6h13M3 12h.1M8 12h13M3 18h.1M8 18h13',
+  expand:'M8 3H3v5m13-5h5v5m0 8v5h-5M3 16v5h5',shrink:'M3 8h5V3m8 0v5h5m-5 13v-5h5m-18 0h5v5',
+  link:'M14 3h7v7M21 3 10 14m1-9H4v15h15v-7',practice:'M4 5h16v16H4ZM8 3v4m8-4v4M8 14l3 3 5-6',
+  done:'m4 12 5 5L20 6',filter:'M4 5h16M7 12h10m-7 7h4'
+ };
+ const sym=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="'+art[k]+'"/></svg>';
+ const areas=mode==='vest'?[...new Set(tracks.map(g=>g.group))]:[];
+ const areaUI=areas.length>1?'<div class="areas" role="group" aria-label="Área de estudo">'+areas.map((title,i)=>{
+  const n=tracks.filter(x=>x.group===title).reduce((sum,t)=>sum+t.items.length,0);
+  return '<button type="button" data-area="'+i+'">'+sym(['linguagens','matematica','natureza','humanas'][i])+'<span>'+['Linguagens','Matemática','Natureza','Humanas'][i]+'<small>'+n+' tópicos</small></span></button>';
+ }).join('')+'</div>':'';
+ let pane='study',onlyOpen=false;
+ function remember(){
+  if(['vest','idiomas','guias'].includes(mode))write('visit',JSON.stringify({mode,id:cur.id,subject:cur.tr.name,time:Date.now()}));
+ }
  let all=[],cur,filter='';
  const title={vest:'Trilhas de vestibular',idiomas:'Prática de idiomas',guias:'Roteiro por unidade',direito:'Percurso do semestre',ideias:'Percurso de autores',filosofia:'Trilhas de filosofia','ciencia-politica':'Trilhas de ciência política'}[mode];
  const label={vest:'Disciplina',idiomas:'Idioma',guias:'Guia',direito:'Semestre',ideias:'Período'}[mode]||'Grupo de escolas';
@@ -57,9 +82,35 @@ function mount(parent,mode,tracks,open=false){
  const anchor=()=>all.find(x=>x.id===location.hash.slice(1)&&x.tr.file?.endsWith(here));
  cur=anchor()||all.find(x=>x.key===read(pathKey))||all[0];
  const done=o=>read('done:'+o.key)==='1';
- shadow.innerHTML='<link rel="stylesheet" href="'+new URL('trilhas.css?v=2',asset)+'"><section class="panel '+(light?'light':'')+'" aria-label="'+title+'"><div class="bar"><button id="toggle" aria-expanded="'+open+'" aria-controls="inside">'+icon+'<span><strong>'+title+'</strong><small id="summary"></small></span><span class="expand"></span></button></div><div id="inside" '+(open?'':'hidden')+'><div class="tools"><label class="select"><span>'+label+'</span><select id="track"></select></label><label class="query">'+searchIcon+'<input type="search" id="find" aria-label="Buscar tópico ou fonte" placeholder="Buscar tópico ou fonte"></label></div><div id="coverage"></div><div class="grid"><div class="index"><div class="indexHead"><b id="tot"></b><span id="count"></span></div><div class="line"><i></i></div><div id="rows" role="group" aria-label="Tópicos em sequência"></div></div><article tabindex="-1" id="detail"></article></div><div class="foot"><span id="save"></span><span id="msg" aria-live="polite"></span></div></div></section>';
+ shadow.innerHTML='<link rel="stylesheet" href="'+new URL('trilhas.css?v=4',asset)+'"><section class="panel '+(light?'light ':'')+(direct?'direct ':'')+mode+'" aria-label="'+title+'"><div class="bar"><button id="toggle" aria-expanded="'+open+'" aria-controls="inside">'+icon+'<span><strong>'+title+'</strong><small id="summary"></small></span><span class="expand"></span></button></div><div id="inside" '+(open?'':'hidden')+'>'+areaUI+'<div id="coverage"></div><div class="grid"><div class="index"><div class="tools"><label class="select"><span>'+label+'</span><select id="track"></select></label><label class="query">'+searchIcon+'<input type="search" id="find" aria-label="Buscar tópico ou fonte" placeholder="Buscar tópico ou fonte"></label></div><button class="reveal" aria-expanded="false" aria-controls="contents" id="show">'+sym('list')+'<span>Ver tópicos</span>'+sym('next')+'</button><div id="contents"><div class="indexHead"><b id="tot"></b><span id="count"></span></div><div class="line"><i></i></div><button type="button" id="pending" aria-pressed="false">'+sym('filter')+'Só pendentes</button><div id="rows" role="group" aria-label="Tópicos em sequência"></div></div></div><article tabindex="-1" id="detail"></article></div><div class="foot"><span id="save"></span><span id="msg" aria-live="polite"></span></div></div></section>';
  const $=id=>shadow.getElementById(id);
- const fit=()=>{$('find').placeholder=host.clientWidth<340?'Buscar tópico':'Buscar tópico ou fonte'};
+ const fit=()=>{$('find').placeholder=mode==='vest'&&host.clientWidth>350?'Buscar em todas as disciplinas':'Buscar tópico ou fonte'};
+ const showTopics=on=>{
+  $('show').setAttribute('aria-expanded',String(on));
+  $('show').querySelector('span').textContent=on?'Ocultar tópicos':'Ver tópicos';
+  if(on)list();
+ };
+ $('show').onclick=()=>showTopics($('show').getAttribute('aria-expanded')!=='true');
+ $('pending').onclick=()=>{onlyOpen=!onlyOpen;list()};
+ if(embedded)document.addEventListener('portal:topic',({detail})=>{
+  if(detail?.mode!==mode)return;
+  const row=all.find(x=>x.tr.name===detail.subject&&x.id===detail.id);
+  if(!row)return;
+  onlyOpen=false;expand(true);go(row);
+  requestAnimationFrame(()=>{if(host.clientWidth)detailFocus()});
+ });
+ function detailFocus(){
+  detail.focus({preventScroll:true});
+  if(host.clientWidth<=740||detail.getBoundingClientRect().top<0)detail.scrollIntoView({block:'start'});
+ }
+ if(areas.length>1)shadow.querySelector('.areas').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const group=areas[Number(b.dataset.area)];
+  const selection=all.filter(o=>o.tr.group===group);
+  const trackKey=read('area:'+group);
+  go(selection.find(o=>o.key===trackKey)||selection[0]);
+ };
+ if(embedded)window.addEventListener('hashchange',()=>{if(!panel.hidden)requestAnimationFrame(list)});
  new ResizeObserver(fit).observe(host);
  const toggle=$('toggle'),panel=$('inside'),rows=$('rows'),detail=$('detail');
  function options(){
@@ -99,7 +150,7 @@ function mount(parent,mode,tracks,open=false){
   $('find').value=filter;
   list();
   $('coverage').querySelector('details').open=false;
-  const first=rows.querySelector('[data-index]');
+  showTopics(true);const first=rows.querySelector('[data-index]');
   if(first){first.focus({preventScroll:true});rows.scrollTop=0}
   if(shadow.querySelector('.grid').clientWidth<700)rows.scrollIntoView({block:'center'});
  };
@@ -109,18 +160,21 @@ function mount(parent,mode,tracks,open=false){
   const count=chosen.filter(done).length;
   const query=norm(filter).split(' ').filter(Boolean);
   const skill=mode==='vest'&&norm(filter).match(/^(?:enem *)?h *(\d{1,2})$/);
-  const shown=skill?all.filter(o=>o.tr.group===cur.tr.group&&o.h>0&&o.h===Number(skill[1])):query.length?all.filter(o=>query.every(a=>o.search.includes(a))).sort((x,y)=>Number(norm(y.t).includes(norm(filter)))-Number(norm(x.t).includes(norm(filter)))):chosen;
+  const matches=skill?all.filter(o=>o.tr.group===cur.tr.group&&o.h>0&&o.h===Number(skill[1])):query.length?all.filter(o=>query.every(a=>o.search.includes(a))).sort((x,y)=>Number(norm(y.t).includes(norm(filter)))-Number(norm(x.t).includes(norm(filter)))):chosen;
+  const shown=onlyOpen?matches.filter(o=>!done(o)):matches;
+  $('pending').setAttribute('aria-pressed',String(onlyOpen));
+  shadow.querySelectorAll('.areas [data-area]').forEach(el=>el.setAttribute('aria-pressed',String(areas[el.dataset.area]===cur.tr.group)));
   $('summary').textContent=cur.tr.name+' · '+(cur.i+1)+' de '+chosen.length+' · '+cur.t;
   $('tot').textContent=skill?'H'+skill[1]+' · '+cur.tr.group:query.length?'Resultados':cur.tr.name;
-  $('count').textContent=query.length?String(shown.length):count+' de '+chosen.length+' feitos';
+  $('count').textContent=query.length?String(shown.length):count+' de '+chosen.length;
   $('track').value=cur.j;
   shadow.querySelector('.line i').style.width=(count/chosen.length*100)+'%';
-  rows.innerHTML=shown.map(o=>'<button data-index="'+all.indexOf(o)+'" aria-current="'+(o===cur?'step':'false')+'"><span class="num">'+(done(o)?'<span aria-label="Concluído">✓</span>':String(o.i+1).padStart(2,'0'))+'</span><span>'+esc(o.t)+'<small>'+esc(query.length?o.tr.name:o.u)+'</small></span></button>').join('')||'<p>Nenhuma etapa encontrada. <button id="reset">Limpar busca</button></p>';
+  rows.innerHTML=shown.map(o=>'<button data-index="'+all.indexOf(o)+'" aria-current="'+(o===cur?'step':'false')+'"><span class="num">'+(done(o)?'<span aria-label="Concluído">'+sym('done')+'</span>':String(o.i+1).padStart(2,'0'))+'</span><span>'+esc(o.t)+'<small>'+esc(query.length?o.tr.name:o.u)+'</small></span></button>').join('')||'<p>'+(onlyOpen&&matches.length?'Nenhuma etapa pendente.':'Nenhum tópico encontrado.')+' <button id="reset">Limpar filtros</button></p>';
   if(!query.length){
    const b=rows.querySelector('[aria-current=step]');
    if(b)rows.scrollTop=b.offsetTop-rows.clientHeight/3;
   }else rows.scrollTop=0;
-  $('save').textContent=blocked?'O navegador bloqueou o armazenamento. As etapas ficam só nesta sessão.':'Etapas salvas neste navegador, separadas das leituras e atividades originais.';
+  $('save').textContent=blocked?'O navegador bloqueou o armazenamento. As etapas ficam só nesta sessão.':'Progresso da trilha salvo neste navegador.';
  }
  function action(o){
   if(o.open)return '<button id="visit">'+esc(o.caption)+'</button>';
@@ -157,16 +211,18 @@ function mount(parent,mode,tracks,open=false){
  function render(){
   list();
   const n=all.indexOf(cur),next=all[n+1],prev=all[n-1],finished=done(cur);
-  detail.innerHTML='<div class="meta">Etapa '+(cur.i+1)+' de '+cur.tr.items.length+' · '+esc(cur.u)+(mode==='vest'?(cur.h?' · Enem H'+cur.h:cur.h===0?' · Redação':' · Aprofundamento'):'')+'</div><h3>'+esc(cur.t)+'</h3>'+
-  (prev&&prev.tr===cur.tr?'<p class="before">Antes deste tópico <button data-action="prev">'+esc(prev.t)+'</button></p>':'')+
+  const compact=shadow.querySelector('.grid').classList.contains('reading');
+  detail.innerHTML='<div class="lessonbar"><div class="meta">Etapa '+(cur.i+1)+' de '+cur.tr.items.length+' · '+esc(cur.u)+(mode==='vest'?(cur.h?' · Enem H'+cur.h:cur.h===0?' · Redação':' · Aprofundamento'):'')+'</div><button id="reading" aria-pressed="'+compact+'" title="'+(compact?'Mostrar lista de tópicos':'Modo leitura')+'" aria-label="'+(compact?'Mostrar lista de tópicos':'Modo leitura')+'">'+sym(compact?'shrink':'expand')+'</button></div><h3>'+esc(cur.t)+'</h3>'+
+  '<div class="pages" role="group" aria-label="Seções do tópico"><button data-page="study" aria-controls="study" aria-pressed="'+(pane==='study')+'">Aula e prática</button><button data-page="sources" aria-controls="sources" aria-pressed="'+(pane==='sources')+'">Fontes e materiais</button></div>'+
+  '<div id="study" '+(pane==='study'?'':'hidden')+'>'+
   (cur.d?'<p>'+esc(cur.d)+'</p>':'')+
   syllabus(cur)+
   (cur.partial?'<small class="notice">O guia original está incompleto. Esta explicação e a resposta sugerida são material de apoio.</small>':'')+
-  '<div class="practice"><b>Pratique</b><p>'+esc(cur.q)+'</p>'+
+  '<div class="practice"><b>'+sym('practice')+'Pratique</b><p>'+esc(cur.q)+'</p>'+
   (cur.a?'<details class="answer"><summary>'+(mode==='vest'?'Ver resposta comentada':'Ver exemplo de resposta')+'</summary><p>'+esc(cur.a)+'</p></details>':'')+
   (cur.more?'<details class="answer" style="margin-top:10px"><summary>Questão de aprofundamento</summary><p>'+esc(cur.more[0])+'</p><details><summary>Ver resolução da segunda questão</summary><p>'+esc(cur.more[1])+'</p></details></details>':'')+
   (cur.plan?.exercise&&cur.plan.exercise!==cur.q?'<details class="answer"><summary>Atividade de aprofundamento</summary><p>'+esc(cur.plan.exercise)+'</p></details>':'')+
-  '</div><div class="open">'+action(cur)+'</div>'+material(cur)+
+  '</div></div><div id="sources" '+(pane==='sources'?'':'hidden')+'>'+material(cur)+'</div><div class="open">'+action(cur)+'</div>'+
   '<div class="actions"><button class="done" aria-pressed="'+finished+'" data-action="mark">'+(finished?'✓ Concluída · desfazer':'Concluir etapa')+'</button>'+
   '<button data-action="prev" '+(prev?'':'disabled')+'>Anterior</button><button data-action="next" '+(next?'':'disabled')+'>Próxima</button></div>'+
   (next?'<div class="after">A seguir · '+esc(next.tr!==cur.tr?next.tr.name+' / '+next.t:next.t)+'</div>':'<div class="after">Última etapa deste percurso</div>')+
@@ -174,36 +230,46 @@ function mount(parent,mode,tracks,open=false){
  }
  function go(row,focus=false){
   if(!row)return;
-  cur=row;filter='';$('find').value='';write(pathKey,cur.key);$('msg').textContent='';render();
-  if(focus){
-    detail.focus({preventScroll:true});
-    if(shadow.querySelector('.grid').clientWidth<700||detail.getBoundingClientRect().top<72)detail.scrollIntoView({block:'start'});
-  }
+  cur=row;pane='study';filter='';showTopics(false);remember();
+  if(areas.length)write('area:'+cur.tr.group,cur.key);
+  $('find').value='';write(pathKey,cur.key);$('msg').textContent='';render();
+  if(focus)detailFocus();
  }
  function expand(on){
   panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));
   if(on)list();
  }
  toggle.onclick=()=>expand(panel.hidden);
- $('find').oninput=()=>{filter=$('find').value;list()};
+ $('find').oninput=()=>{filter=$('find').value;showTopics(true)};
  $('find').onkeydown=ev=>{if(ev.key==='Enter')rows.querySelector('[data-index]')?.click()};
  $('track').onchange=()=>{
+  onlyOpen=false;
   const subset=all.filter(o=>o.j===Number($('track').value));
   go(subset.find(o=>!done(o))||subset[0]);
  };
  rows.onclick=ev=>{
   const b=ev.target.closest('button');if(!b)return;
-  if(b.id==='reset'){filter='';$('find').value='';list();$('find').focus();return}
+  if(b.id==='reset'){onlyOpen=false;filter='';$('find').value='';list();$('find').focus();return}
   go(all[Number(b.dataset.index)],true);
  };
  detail.onclick=ev=>{
   const el=ev.target.closest('button');if(!el)return;
+  if(el.dataset.page){
+   pane=el.dataset.page;
+   detail.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+   $('study').hidden=pane!=='study';$('sources').hidden=pane!=='sources';remember();return;
+  }
+  if(el.id==='reading'){
+   const on=shadow.querySelector('.grid').classList.toggle('reading');
+   el.innerHTML=sym(on?'shrink':'expand');el.setAttribute('aria-pressed',String(on));
+   el.title=on?'Mostrar lista de tópicos':'Modo leitura';el.setAttribute('aria-label',el.title);list();return;
+  }
   if(el.id==='visit'){cur.open();return}
   const act=el.dataset.action;
   if(act==='prev'||act==='next'){go(all[all.indexOf(cur)+(act==='prev'?-1:1)],true);return}
-  if(act==='list'){host.scrollIntoView({block:'start'});rows.querySelector('[aria-current=step]')?.focus({preventScroll:true});return}
+  if(act==='list'){showTopics(true);host.scrollIntoView({block:'start'});rows.querySelector('[aria-current=step]')?.focus({preventScroll:true});return}
   if(act==='mark'){
-   const val=!done(cur);
+   const val=!done(cur);remember();
    write('done:'+cur.key,val?'1':null);write(pathKey,cur.key);
    el.setAttribute('aria-pressed',String(val));el.textContent=val?'✓ Concluída · desfazer':'Concluir etapa';
    list();$('msg').textContent=val?'Etapa concluída.':'Conclusão desfeita.';
@@ -258,13 +324,31 @@ function combineSteps(q,rows){
 function extendPortal(){
  const input=get('search');
  if(input&&typeof window.paintSearch==='function'){
-  input.placeholder='Buscar tópicos, guias, aulas e links…';
+  const fit=()=>input.placeholder=innerWidth<=580?'Buscar no portal':'Buscar tópicos, guias, aulas e links…';
+  fit();window.addEventListener('resize',fit);
   const renderResults=window.paintSearch;
   window.paintSearch=(rows,q,meta)=>{
    const merged=combineSteps(q,rows);
    renderResults(merged,q,meta);
+   // A classificação do índice geral não mede a pertinência dos tópicos agregados.
+   const status=get('searchResults')?.querySelector('.search-meta');
+   if(status){
+    status.setAttribute('role','status');
+    status.textContent=merged.length===1?'1 resultado':merged.length+' resultados'+(merged.length===14?' em destaque':'');
+   }
    get('searchResults')?.querySelectorAll('.search-result .source-badge').forEach((badge,i)=>{
-    if(merged[i]?.source_type==='step')badge.textContent='Tópico';
+    if(merged[i]?.source_type!=='step')return;
+    badge.textContent='Tópico';
+    const result=merged[i],link=badge.closest('a');
+    const [file,anchor]=result.href.split('#');
+    if(!groups.vest.some(t=>t.file===file))return;
+    link.addEventListener('click',ev=>{
+     if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
+     ev.preventDefault();
+     input.value='';input.dispatchEvent(new Event('input'));
+     if(location.hash!=='#vestibular')location.hash='vestibular';
+     document.dispatchEvent(new CustomEvent('portal:topic',{detail:{mode:'vest',id:decodeURIComponent(anchor),subject:result.guide_title}}));
+    });
    });
   };
  }
@@ -303,6 +387,7 @@ if(get('vestibular')&&get('guias')){
  const ctx=mount(document.querySelector('header'),'guias',track,!location.hash);
  for(const r of track[0].items){const h=get(r.id)?.querySelector('h2');if(h)hook(h,()=>ctx.focusId(r.id))}
 }else if(here==='curriculo-direito.html'){
+ const lawStyle=document.createElement('link');lawStyle.rel='stylesheet';lawStyle.href=new URL('grade-ui.css?v=4',asset);document.head.append(lawStyle);
  const groupsByVersion=[...document.querySelectorAll('[data-version]')].map(v=>[...v.querySelectorAll('details[data-semestre]')].map(stage=>{
   const term=stage.dataset.semestre;
   return {name:term+'º semestre',group:'Direito',code:v.dataset.version+'-'+term,items:[...stage.querySelectorAll('article')].map(card=>{

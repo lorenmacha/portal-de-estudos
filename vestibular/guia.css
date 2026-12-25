@@ -1,18 +1,27 @@
 *{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f7f8f5;--card:#fff;--ink:#192d27;--soft:#53665e;--line:#dfe5e0;--link:#1d604c;--pale:#ebf4ee}
+:root[data-scheme=dark]{color-scheme:dark;--paper:#131d1b;--card:#1c2926;--ink:#f3f5ed;--soft:#c0d2c9;--line:#3b5149;--link:#a5dbc6;--pale:#2c433a}
 html{scroll-padding-top:1rem}
-body{max-width:820px;margin:auto;padding:clamp(16px,4vw,44px);background:#191b1a;color:#eeeae0;font:16px/1.65 system-ui,sans-serif}
-a{color:#ead5a7;text-underline-offset:3px}
-header,nav,section{background:#212723;border:1px solid #404a43;border-radius:14px;padding:clamp(16px,3vw,30px);margin:18px 0}
-header{background:#25332c}
-h1,h2{font-family:Georgia,serif;line-height:1.2}
-h1{font-size:clamp(2rem,5vw,3.2rem);margin:12px 0}
-h2{margin:0 0 12px}
-small{color:#dcceaa}
-li{margin:6px 0}
-label{display:block;border-top:1px solid #414a43;padding-top:12px}
-input,progress{accent-color:#d8bd80}
-progress{width:100%;height:9px}
-#progresso{font-size:.88rem;margin-bottom:0}
-:focus-visible{outline:2px solid #e8c98b;outline-offset:3px}
-
-.leitura{margin:0 0 1.5rem;padding:.75rem 1rem;border-left:3px solid #bca779;background:#282e29}.leitura a{font-size:.9em}
+body{max-width:1180px;margin:auto;padding:clamp(14px,3.5vw,46px);background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+a{color:var(--link);text-underline-offset:3px}
+header,nav,section{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:clamp(16px,3vw,32px);margin:20px auto}
+header{background:none;border:0;padding:0}
+h1,h2,h3,h4{font:500 28px/1.16 Georgia,serif;letter-spacing:-.028em}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0}
+h2{margin:0 0 14px;font-size:34px}
+h3{border-top:1px solid var(--line);padding-top:26px;margin:42px 0 16px;color:var(--link)}
+h4{font-size:24px;display:inline-block;margin:24px 16px 8px 0;vertical-align:middle}
+h4+button{color:var(--link)!important}
+small,#progresso{color:var(--soft)}
+li{margin:7px 0}
+nav:not(.outras) ol,section>ul:first-of-type{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0}
+section,nav{max-width:850px}
+section:target,h4:target{outline:2px solid var(--link);outline-offset:5px;border-radius:6px}
+label{display:block;border-top:1px solid var(--line);padding:12px 0;cursor:pointer}
+input,progress{accent-color:var(--link)}
+progress{width:100%;height:7px}
+#progresso{font-size:14px;margin-bottom:0}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.leitura{margin:0 0 1.5rem;padding:16px 18px;border-left:3px solid var(--link);background:var(--pale);font-size:15px}
+section .questao{border-color:var(--line)}
+summary{color:var(--link)}
