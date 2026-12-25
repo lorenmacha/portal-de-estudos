@@ -22,7 +22,7 @@ theme();
 function large(on){root.classList.toggle('large',on);label($('#size'),on?'Restaurar texto':'Aumentar texto');$('#size').setAttribute('aria-pressed',String(on))}
 large(read('portal:letraGrande',false)===true);
 $('#size').onclick=()=>{large(!root.classList.contains('large'));store('portal:letraGrande',root.classList.contains('large'))};
-function fail(text){const a=make('a','Ver disciplinas');a.href='index.html?v=6#guias';$('#loading').replaceChildren(make('p',text),a)}
+function fail(text){const a=make('a','Ver disciplinas');a.href='index.html?v=7#guias';$('#loading').replaceChildren(make('p',text),a)}
 if(!g)return fail('Escolha uma disciplina para começar.');
 const data=window.trilhasDeEstudo,track=data?.groups.guias.find(x=>x.file==='guias/'+g.file);
 if(!track)return fail('A trilha não carregou. Reabra o guia com uma conexão ativa.');
@@ -164,7 +164,7 @@ const external=(href,t)=>{
 };
 function sources(el){
  el.append(external(plan.uri,'Súmula da UFRGS · 2026/2'),
-  external(plan.library,'Biblioteca privada · '+plan.edition),
+  external(plan.library,plan.libraryLabel||'Biblioteca privada · '+plan.edition),
   external(plan.plan,'Plano no portal da UFRGS · 2026/2 · requer login'));
 }
 function jump(id,caption){
@@ -188,9 +188,44 @@ if(plan){
   if(a?.hash&&a.hash===location.hash){e.preventDefault();show(pos)}
  });
 }
+// O sorteio é local à sessão e nunca marca uma resposta como concluída.
+let remaining=[],roundStarted=false,question;
+function drawPractice(el){
+ const card=make('section','','practice-draw'),header=make('div','','rubric');
+ const draw=make('button','Sortear tema','primary'),body=make('div');
+ draw.type='button';body.setAttribute('aria-live','polite');
+ function render(){
+  body.replaceChildren();
+  header.textContent=roundStarted?'Tema '+(plan.exercises.length-remaining.length)+' de '+plan.exercises.length:'Simulado · 26 temas';
+  if(!question)return;
+  const [n,id,q,answer]=question,d=make('details');
+  d.append(make('summary','Ver resposta comentada'),make('p',answer));
+  body.append(make('h3','Questão '+n),make('p',q),d,jump(id,'Retomar · '+plan.sections[id][0]+' →'));
+  draw.textContent=remaining.length?'Sortear outro tema':'Iniciar nova rodada';
+ }
+ draw.onclick=()=>{
+  if(!remaining.length)remaining=plan.exercises.slice();
+  roundStarted=true;
+  question=remaining.splice(Math.floor(Math.random()*remaining.length),1)[0];
+  render();
+ };
+ render();card.append(header,body,draw);el.append(card);
+}
+function courseNav(c,el){
+ const nav=make('nav','','lesson-links');
+ nav.setAttribute('aria-label','Revisão de Política');
+ for(const [id,label] of [['cronograma','Roteiro'],['avaliacao','Simulado'],['prioridades','Checklist']]){
+  const a=jump(id,label);
+  if(c.id===id)a.setAttribute('aria-current','page');
+  nav.append(a);
+ }
+ el.append(nav);
+}
+
 function renderPage(c,el,[title,...blocks]){
- if(plan.old||plan.code==='DIR04019'&&c.id==='avaliacao'){
-  el.append(make('p',plan.old?'A súmula é de 2026/2. O detalhamento usa o plano de 2023. Confirme o plano da turma antes de usar o roteiro para a prova.':'O plano apresenta dois formatos de prova. Confira a orientação da turma.','notice'));
+ if(plan.exercises)courseNav(c,el);
+ if(plan.code==='DIR04019'&&c.id==='avaliacao'){
+  el.append(make('p','O plano apresenta dois formatos de prova. Confira a orientação da turma.','notice'));
  }
  for(const b of blocks){
   if(typeof b==='string'){el.append(make('p',b));continue}
@@ -202,6 +237,12 @@ function renderPage(c,el,[title,...blocks]){
    box.append(make('p',q),d);el.append(box);
   }
   if(to)el.append(jump(to,'Revisar · '+plan.sections[to][0]+' →'));
+ }
+ if(plan.exercises&&c.id==='avaliacao')drawPractice(el);
+ if(plan.videos?.[c.id]){
+  const video=make('div','','video-guide');
+  video.append(make('strong','Para localizar no Moodle'),make('p',plan.videos[c.id]),external('https://moodle.ufrgs.br/','Moodle UFRGS · entre na turma'));
+  el.append(video);
  }
  if(c===list){
   let n=0;
@@ -215,6 +256,9 @@ function renderPage(c,el,[title,...blocks]){
    group.append(jump(to,'Retomar · '+plan.sections[to][0]+' →'));el.append(group);
   }
  }
+ if(plan.exercises&&c.id==='cronograma'){
+  el.append(make('p',plan.summary,'notice'));
+ }
  if(plan.keep.includes(c.id)){
   if(c.node){
    el.append(make('h3',c.partial?'Parte preservada do guia original':'Material do guia original'),c.node);
@@ -227,16 +271,19 @@ function renderPage(c,el,[title,...blocks]){
  }else if(c.node&&c.boxes.length&&c!==list){
   const box=make('details','','excerpt');
   box.append(make('summary','Lista anterior · '+c.boxes.length+' itens de apoio'),
-   make('p','Marcações preservadas. A seleção de textos e o calendário atuais constam no roteiro acima e no plano da turma.','notice'));
+   make('p',plan.exercises?'As marcações antigas foram preservadas para consulta. Para as cinco causas, use a explicação revisada desta aula.':'Marcações preservadas. A seleção de textos e o calendário atuais constam no roteiro acima e no plano da turma.','notice'));
   const ul=make('ul');
   for(const b of c.boxes){
    const li=make('li','','task'),lab=b.closest('label');
+   if(c.id==='objeto'&&plan.exercises&&lab?.textContent.includes('dimensão histórica ou dinâmica')){
+    lab.replaceChildren(b,make('span','Contexto histórico da formação estatal · tópico complementar, fora da lista de causas.'));
+   }
    if(lab)li.append(lab);else{const wrap=make('label');wrap.append(b,make('span',b.getAttribute('aria-label')));li.append(wrap)}
    ul.append(li);
   }
   box.append(ul);el.append(box);
  }
- if(c!==list&&!blocks.some(b=>Array.isArray(b)&&b[4]===list.id))el.append(jump(list.id,'Ir para a revisão final →'));
+ if(!plan.exercises&&c!==list&&!blocks.some(b=>Array.isArray(b)&&b[4]===list.id))el.append(jump(list.id,'Ir para a revisão final →'));
  const refs=make('details','','guide-refs');
  refs.append(make('summary','Fontes · '+plan.code));sources(refs);el.append(refs);
 }
@@ -252,7 +299,7 @@ function support(c){
   b.append(make('h3','Pratique'),make('p',it.q),details);el.append(b);
  }
  el.append(make('h3',it?'Fontes para esta seção':'Referências do guia'));
- const refs=new Set((it?[it]:track.items).flatMap(o=>[o.s,o.s2]).filter(Boolean));
+ const refs=new Set(plan?.refs?.[c.id]??(it?[it]:track.items).flatMap(o=>[o.s,o.s2]).filter(Boolean));
  for(const k of refs){if(k===plan?.code)continue;const r=data.sources[k];if(r)el.append(external(r[1],r[0]))}
  const bib=contents.find(o=>o.id.startsWith('bibliografia'));
  if(bib&&bib!==c){const a=make('a','Bibliografia da disciplina →','source');a.href='#'+bib.id;el.append(a)}
@@ -275,7 +322,7 @@ function content(c){
  const page=plan?.sections[c.id];
  if(page){
   renderPage(c,el,page);
-  $('#origin').textContent='Síntese e exercícios do portal com base nas referências indicadas. As marcações ficam neste navegador.';
+  $('#origin').textContent=plan.exercises?'Roteiro de revisão do portal. Datas, leituras obrigatórias e critérios de avaliação aguardam conferência no plano integral de 2026/2.':'Síntese e exercícios do portal com base nas referências indicadas. As marcações ficam neste navegador.';
   return;
  }
  $('#origin').textContent=c.partial?'O arquivo original termina antes do fim do guia. As atividades complementares estão separadas do material disponível.':'As marcações ficam salvas neste navegador.';
@@ -315,7 +362,7 @@ function go(i){
  if(location.hash==='#'+contents[i].id)show(i);else location.hash=contents[i].id;
 }
 $('#prev').onclick=()=>go(pos-1);$('#next').onclick=()=>go(pos+1);
-$('#advance').onclick=()=>{if(pos+1<contents.length)go(pos+1);else location.href='index.html?v=6#guias'};
+$('#advance').onclick=()=>{if(pos+1<contents.length)go(pos+1);else location.href='index.html?v=7#guias'};
 function show(i,first=false){
  pos=i;active=contents[i];
  $('#number').textContent='Seção '+(i+1)+' de '+contents.length;
@@ -346,7 +393,7 @@ $('#sections').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location
 window.addEventListener('storage',e=>{if(!e.key||e.key===favKey)fav();if(!e.key||e.key.startsWith(g.storage.key)||g.extra.includes(e.key))progress()});
 const prev=read(key,null)||arr(recentKey).find(t=>t.file===g.file);
 const start=location.hash?fromHash():contents.findIndex(c=>c.id===prev?.sectionId);
-const fallback=contents.findIndex(c=>!!c.it);
+const fallback=contents.findIndex(c=>plan?.exercises?c.id==='cronograma':!!c.it);
 $('#loading').hidden=true;$('.layout').hidden=false;
 show(start>=0?start:Math.max(0,fallback),true);
 if(!location.hash&&start>=0&&prev?.scrollY>0&&mode==='texto'){window.scrollTo(0,prev.scrollY);remember()}

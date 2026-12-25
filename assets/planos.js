@@ -5,123 +5,552 @@
 const porGuia={
  "politica-teoria-estado.html": {
   "code": "DIR03005",
-  "edition": "Súmula 2026/2 · plano de 2023",
-  "old": true,
-  "summary": "A súmula vigente cobre fundamentos, formas históricas e teoria social do Estado. O plano detalhado consultado é de 15/05/2023. Comparações históricas adicionais são aprofundamentos. Faltam confirmar o cronograma, as leituras exigidas e a avaliação de 2026/2.",
+  "edition": "UFRGS 2026/2 · roteiro de revisão",
+  "summary": "24 aulas e 26 temas de treino, com base na súmula da UFRGS e nos materiais de revisão. A versão integral do plano de 2026/2 ainda precisa de conferência para validar datas, regras de avaliação e leituras obrigatórias.",
   "list": "prioridades",
   "route": [
+   "cronograma",
    "disciplina",
+   "objeto",
+   "conteudo",
    "antiga",
+   "liberdade",
+   "unidade-politica",
+   "familias",
    "medieval",
    "moderno",
+   "formacao-moderna",
+   "funcoes-reais",
+   "separacao",
+   "modelos-nacionais",
+   "liberalismo",
+   "doutrinas",
    "contemporaneo",
+   "chefias",
+   "triparticao",
+   "estudo",
+   "autoritarismos",
    "teoria-social",
-   "elementos",
    "estado-sociedade",
-   "formacao",
+   "comparacoes",
+   "brasil",
+   "avaliacao",
    "bibliografia",
    "prioridades"
   ],
   "keep": [
    "disciplina",
-   "objeto",
-   "conteudo",
    "estudo",
-   "unidade-politica",
    "antiga",
    "medieval",
    "moderno",
-   "contemporaneo",
-   "autoritarismos",
-   "doutrinas",
-   "futuro",
-   "teoria-social",
-   "elementos",
-   "estado-sociedade",
-   "formacao",
-   "comparacoes",
-   "brasil"
+   "unidade-politica"
   ],
   "sections": {
+   "cronograma": [
+    "Roteiro do semestre",
+    "Organize a revisão em quatro blocos. As aulas abaixo são unidades de estudo do portal. As datas dos encontros e avaliações precisam ser conferidas no plano da turma.",
+    [
+     "01–08 · Dos conceitos ao mundo medieval",
+     "Distinga os sentidos de Estado, as cinco causas e as formas antigas e medievais de poder. Compare Benjamin Constant e a experiência da pólis.",
+     null,
+     null,
+     "disciplina"
+    ],
+    [
+     "09–13 · Formação e divisão do poder",
+     "Reconstrua a centralização monárquica e acompanhe a especialização das funções. Compare as experiências britânica, francesa e portuguesa.",
+     null,
+     null,
+     "moderno"
+    ],
+    [
+     "14–18 · Liberalismo e instituições",
+     "Explique os limites do poder, a representação e a distinção entre as chefias de Estado, governo e administração.",
+     null,
+     null,
+     "liberalismo"
+    ],
+    [
+     "19–24 · Teoria social e formação brasileira",
+     "Retome o método, compare regimes e analise as relações entre instituições e sociedade no Brasil e nos Estados Unidos. Há três leituras de aprofundamento após o bloco.",
+     null,
+     null,
+     "estudo"
+    ],
+    [
+     "Como revisar",
+     "Responda a um tema sem consultar o comentário, compare os argumentos e retome a aula em caso de dúvida. A lista de progresso é preenchida por você.",
+     null,
+     null,
+     "avaliacao"
+    ]
+   ],
    "disciplina": [
-    "Política e Teoria do Estado I",
-    "Comece pela distinção entre investigar como o poder funciona e avaliar como deveria ser exercido. A súmula de 2026/2 reúne fundamentos, história e teoria social. As subdivisões usadas neste roteiro retomam o plano de 2023."
+    "Aula 1 · Ciência Política e Teoria do Estado",
+    "Comece por um veto presidencial. A Ciência Política pode investigar quais alianças sustentaram a decisão e por que ela encontrou resistência. A Teoria do Estado pergunta como a organização do poder, suas finalidades e seus limites permitem que órgãos distintos decidam sobre o mesmo assunto.",
+    [
+     "Objeto material e objeto formal",
+     "O objeto material indica o fenômeno observado, como a relação de poder. O objeto formal indica a perspectiva que orienta a investigação. Uma análise jurídica examina a competência para vetar. Uma análise política investiga os incentivos para negociar."
+    ],
+    [
+     "Três momentos de estudo",
+     "Use como periodização didática a reflexão filosófica sobre a comunidade política, a diferenciação das ciências sociais no século XIX e a consolidação acadêmica internacional no século XX. A associação norte-americana de Ciência Política foi fundada em 1903. A criação da IPSA, em 1949, ilustra a expansão do pós-guerra."
+    ],
+    [
+     "Treino 2",
+     "Responda sem consultar as anotações.",
+     "Como estudar a derrubada de um veto sob duas perspectivas diferentes?",
+     "Mantenha o veto como objeto. Examine as competências e os procedimentos constitucionais, depois identifique os atores, os custos e as alianças. Explique o que a análise da instituição acrescenta ao estudo da disputa."
+    ]
    ],
    "objeto": [
-    "Objeto da disciplina",
-    "Compare a organização do poder e as relações sociais que sustentam decisões coletivas. Explique o que se ganha ao investigar o mesmo Estado sob enfoques jurídico, político e sociológico."
+    "Aula 2 · Quatro sentidos de Estado",
+    "O sentido da palavra muda conforme o problema. No amplíssimo, Estado designa uma unidade política, inclusive antiga. No amplo, designa o Estado territorial moderno, com poder centralizado e administração permanente.",
+    [
+     "Do aparato à pessoa jurídica",
+     "No sentido estrito, o foco recai sobre o conjunto de órgãos que exercem o poder público. No estritíssimo, a atenção se dirige à pessoa jurídica de direito público capaz de assumir obrigações. Distinguir esses usos evita tratar a sociedade inteira como parte de um contrato."
+    ],
+    [
+     "Treino 4",
+     "Responda sem consultar as anotações.",
+     "Uma pólis, o Estado moderno, a máquina pública e um ente que celebra contrato usam a palavra Estado no mesmo sentido?",
+     "Associe cada exemplo, na ordem, aos sentidos amplíssimo, amplo, estrito e estritíssimo. Justifique o que muda entre unidade política, forma histórica, aparato de governo e personalidade jurídica."
+    ]
    ],
    "conteudo": [
-    "Perspectivas de análise",
-    "Para estudar uma instituição, descreva suas normas, suas condições históricas e sua prática efetiva. Identifique o que uma explicação que utiliza apenas uma dimensão deixa de observar."
-   ],
-   "estudo": [
-    "Método e fontes",
-    "Em cada texto, registre conceito, evidência e contexto. Ao comparar países, mantenha a mesma pergunta e a mesma escala de análise. A bibliografia detalhada disponível é a de 2023."
-   ],
-   "unidade-politica": [
-    "Tipos de unidade política",
-    "Organize uma linha do tempo que distinga formas antigas de governo, pluralidade medieval e concentração territorial do poder. Compare quem decide e quem pertence a cada comunidade."
+    "Aula 3 · Dimensões e cinco causas do Estado",
+    "Uma leitura unidimensional isola um aspecto, como o sistema de normas. A bidimensional aproxima dois planos, como poder e Direito. Uma construção tridimensional relaciona fatos, valores e normas. Verifique como uma mudança social suscita um juízo de valor, inspira uma regra e altera práticas.",
+    [
+     "Matéria, forma e origem",
+     "A causa material pergunta de que se constitui a comunidade política, considerando pessoas e sua base territorial. A formal investiga o modo de organização do poder soberano. A eficiente examina quem ou o que dá origem à ordem política. Compare uma explicação histórica de formação e uma justificação contratualista."
+    ],
+    [
+     "Finalidade e instrumento",
+     "A causa final pergunta para que existe a comunidade política. O bem comum é uma resposta da tradição estudada. A instrumental pergunta por quais meios o Estado se constitui e atua, com destaque para o Direito. A história ajuda a investigar a formação de um Estado. A quinta causa deste roteiro é a instrumental."
+    ],
+    [
+     "Treino 3",
+     "Responda sem consultar as anotações.",
+     "O que se perde ao descrever um Estado somente pelas normas que publica?",
+     "A resposta isolada não esclarece como o poder é exercido nem quais valores orientam a decisão. Compare duas dimensões e depois articule fato, valor e norma em um exemplo."
+    ],
+    [
+     "Treino 1",
+     "Responda sem consultar as anotações.",
+     "Como distinguir as cinco causas ao analisar a formação de uma comunidade política?",
+     "Separe o substrato humano e territorial, a organização do poder, a origem da ordem, o fim perseguido e o meio jurídico empregado. Mostre por que a passagem do tempo não substitui a pergunta sobre os instrumentos de atuação."
+    ]
    ],
    "antiga": [
-    "Unidades políticas antigas",
-    "Compare a participação na pólis com a administração de territórios imperiais. Evite projetar a ideia moderna de Estado nacional sobre sociedades antigas."
+    "Aula 4 · Unidades políticas da Antiguidade",
+    "Compare formas de autoridade e participação. As monarquias do Oriente antigo variaram em extensão, centralização e relação com a religião. A pólis grega articulou cidade, comunidade cívica e instituições próprias. Atenas oferece um exemplo de participação direta com cidadania restrita.",
+    [
+     "A experiência romana",
+     "Diferencie República e Império. Magistraturas, Senado e assembleias distribuíam funções na República. Sob o Império, a concentração de poderes e a expansão da cidadania alteraram a relação entre centro político e territórios. Compare sempre momentos identificáveis."
+    ],
+    [
+     "Treino 5",
+     "Responda sem consultar as anotações.",
+     "Como comparar uma monarquia oriental, Atenas e Roma sem pressupor que fossem Estados nacionais?",
+     "Fixe critérios comuns, como fundamento da autoridade, acesso à decisão e extensão territorial. Distinga a experiência romana republicana da imperial e explicite as exclusões da cidadania ateniense."
+    ]
+   ],
+   "liberdade": [
+    "Aula 5 · Benjamin Constant e as duas liberdades",
+    "No discurso de 1819, Constant contrapõe dois ideais. No primeiro, o cidadão participa diretamente de decisões coletivas, mas pode estar sujeito a controle intenso na vida privada. No segundo, a segurança da esfera individual, das opiniões e das escolhas ganha centralidade.",
+    [
+     "O risco de cada modelo",
+     "A participação intensa pode conviver com pouca proteção individual. A independência privada pode incentivar o abandono da fiscalização pública. Pergunte como a representação e a participação dos cidadãos podem proteger-se mutuamente."
+    ],
+    [
+     "Treino 6",
+     "Responda sem consultar as anotações.",
+     "Um cidadão pode votar as leis e ter pouca autonomia sobre sua vida pessoal?",
+     "Sim. A participação na soberania coletiva e as garantias de independência individual medem dimensões diferentes. Use Constant para discutir por que uma ordem moderna precisa proteger ambas."
+    ]
+   ],
+   "unidade-politica": [
+    "Aula 6 · Periodização do Ocidente medieval",
+    "A expressão Idade Média nasceu de uma comparação entre épocas. Evite tratar cerca de um milênio como intervalo homogêneo. Explique o peso de instituições romanas, reinos germânicos e cristianismo e o papel dos intérpretes que classificam esse passado.",
+    [
+     "Quatro fases para comparar",
+     "Na sequência usada na revisão, associe a Prima Idade Média à reorganização pós-romana, a Alta à formação e à fragmentação de poderes regionais, a Média à expansão agrária, urbana e universitária e a Baixa às crises demográficas e às novas formas de concentração política."
+    ],
+    [
+     "Como usar a periodização",
+     "Os nomes e os cortes cronológicos variam entre autores. Para cada fase, escolha uma transformação observável e mostre uma continuidade. Use o recorte do Ocidente latino sem o projetar sobre toda a história mundial."
+    ],
+    [
+     "Treino 7",
+     "Responda sem consultar as anotações.",
+     "Por que a expressão Idade Média exige cuidado ao explicar as instituições políticas?",
+     "Defina a região estudada e a origem retrospectiva da classificação. Mostre uma sobrevivência institucional e uma inovação para evitar uma narrativa de simples declínio."
+    ],
+    [
+     "Treino 8",
+     "Responda sem consultar as anotações.",
+     "Que transformações distinguem os quatro momentos medievais do roteiro?",
+     "Passe da reorganização pós-romana à fragmentação, à expansão econômica e cultural e às crises e recomposições finais. Explique as diferenças entre nomes usados por autores distintos."
+    ]
+   ],
+   "familias": [
+    "Aula 7 · Feudalismo e famílias jurídicas",
+    "Separe as obrigações entre senhores e vassalos das relações de trabalho e dependência no domínio rural. Examine produção agrária, posições sociais, referências religiosas e pluralidade de costumes e jurisdições. Identifique o que varia entre regiões.",
+    [
+     "Precedentes, costumes e legislação",
+     "Na common law inglesa, os tribunais e precedentes tiveram papel estruturante. Na tradição romano-germânica, o direito romano estudado nas universidades e a posterior codificação tiveram maior destaque. Ambas conhecem legislação e decisões judiciais."
+    ],
+    [
+     "Consenso e conflito",
+     "Num litígio de terras, investigue que autoridade os envolvidos reconhecem, quais costumes ou textos invocam e como se resolve uma divergência de interpretação. Evite atribuir o consenso a uma família e o conflito à outra."
+    ],
+    [
+     "Treino 9",
+     "Responda sem consultar as anotações.",
+     "Como relacionar a economia de um senhorio às dimensões social, cultural e jurídica do feudalismo?",
+     "Descreva produção e obrigações, grupos e vínculos de dependência, formas de legitimação e jurisdições. Ilustre como uma controvérsia sobre o uso da terra atravessa os quatro planos."
+    ],
+    [
+     "Treino 10",
+     "Responda sem consultar as anotações.",
+     "Como duas tradições jurídicas podem resolver um conflito recorrendo a fontes diferentes?",
+     "Compare o peso de precedentes e leis, identifique qual autoridade decide e explique onde há acordo sobre as regras e onde persiste a disputa. Evite equiparar cada tradição a uma fonte exclusiva."
+    ]
    ],
    "medieval": [
-    "O Ocidente medieval",
-    "Examine vínculos de fidelidade e sobreposição de jurisdições. Compare as atribuições do rei, dos senhores e das autoridades religiosas sobre uma mesma questão."
+    "Aula 8 · Reino medieval e autoridade do rei",
+    "A autoridade do rei coexistia com a de senhores, cidades e instituições eclesiásticas. Direitos e deveres podiam decorrer do vínculo pessoal, de costumes locais ou de privilégios. A extensão prática da jurisdição régia variava.",
+    [
+     "Funções e legados",
+     "Distingua defesa e manutenção da paz, composição de conflitos, proteção de costumes e exercício de justiça superior. A continuidade da Coroa, as cortes e os conselhos ajudaram a organizar o reino para além da pessoa do monarca."
+    ],
+    [
+     "Treino 11",
+     "Responda sem consultar as anotações.",
+     "Por que a existência de um rei não implica monopólio territorial de poder?",
+     "Mostre como jurisdições coexistiam e como fidelidades, costumes e privilégios limitavam a intervenção régia. Use o conflito de competência entre cidade e senhor como exemplo."
+    ],
+    [
+     "Treino 12",
+     "Responda sem consultar as anotações.",
+     "Que funções do rei e quais instituições do reino sobreviveram à mudança de monarca?",
+     "Diferencie atos pessoais, como arbitrar um conflito, de estruturas como a corte, os conselhos ou a jurisdição superior. Relacione a continuidade institucional ao desenvolvimento da Coroa."
+    ]
    ],
    "moderno": [
-    "Do reino medieval ao Estado moderno",
-    "Relacione concentração territorial, burocratização, tributação e capacidade de impor decisões. Use Inglaterra, França e Portugal como comparações do roteiro histórico."
+    "Aula 9 · Do rei medieval ao Estado nacional moderno",
+    "Auctoritas designa o reconhecimento que torna uma orientação respeitada. Potestas indica poder para decidir e impor uma determinação. Um rei pode ter prestígio como mediador sem meios para executar uma decisão em todo o reino.",
+    [
+     "Como interpretar EBCTNM",
+     "A expressão Estado Burocrático Concentrado Territorial Nacional Moderno destaca funcionários especializados, concentração de competências, domínio delimitado e construção de pertencimento nacional. Essas transformações avançaram em ritmos diferentes. A identidade nacional nem sempre precedeu a organização estatal."
+    ],
+    [
+     "Treino 13",
+     "Responda sem consultar as anotações.",
+     "Como a cobrança de um tributo ajuda a comparar o rei medieval e o moderno?",
+     "Compare a necessidade de negociar com poderes locais com a possibilidade de arrecadar por uma burocracia permanente. Distinga reconhecimento da autoridade e capacidade efetiva de impor decisões."
+    ],
+    [
+     "Treino 14",
+     "Responda sem consultar as anotações.",
+     "Por que cada termo da sigla EBCTNM tem importância para a análise?",
+     "Mostre quem executa as decisões, onde se concentram as competências, em que espaço elas valem, como se produz pertencimento e por que se trata de uma configuração histórica."
+    ]
    ],
-   "contemporaneo": [
-    "Estado liberal clássico, pluralista e social",
-    "Compare garantias contra o arbítrio, incorporação de novos grupos à representação e expansão de prestações sociais. Investigue quais instituições exemplificam cada mudança e quais sobreviveram a mais de uma fase."
+   "formacao-moderna": [
+    "Aula 10 · Condições da centralização",
+    "Organize a passagem ao Estado moderno em quatro processos. No plano socioeconômico, cidades e redes mercantis ampliaram as fontes de receita. No plano jurídico, a circulação de textos e a especialização de juristas ofereceram instrumentos para administrar territórios.",
+    [
+     "Doutrinas e meios materiais",
+     "No plano doutrinário, o debate sobre soberania procurou justificar a unidade do comando. No técnico, impressão, navegação e inovação militar alteraram comunicação, comércio e custos da guerra. Um exército mais caro pode exigir arrecadação regular, crédito e funcionários especializados."
+    ],
+    [
+     "Treino 15",
+     "Responda sem consultar as anotações.",
+     "Como explicar que a guerra, o crédito e o Direito tenham favorecido a formação de poderes centrais?",
+     "Relacione custos militares à capacidade fiscal, a expansão comercial ao crédito, os juristas à padronização de procedimentos e a teoria da soberania à justificação do comando. Dê um exemplo de resistência local."
+    ]
    ],
-   "autoritarismos": [
-    "Autoritarismos e totalitarismos",
-    "Aprofundamento do plano de 2023. Compare pluralismo permitido, mobilização política, ideologia e extensão do controle social."
+   "funcoes-reais": [
+    "Aula 11 · Funções políticas e jurídicas da Coroa",
+    "Imagine uma guerra que ameaça o abastecimento. Representar a unidade política, definir uma estratégia e executar as medidas são tarefas distintas. No campo político, correspondem à chefia de Estado, ao governo e à administração.",
+    [
+     "Norma, julgamento e controle",
+     "No campo jurídico, distinga estabelecer regras gerais, resolver litígios concretos e garantir a ordem superior. O modelo de seis funções é uma reconstrução analítica. Seria anacrônico descrever a justiça superior do rei como um tribunal constitucional moderno."
+    ],
+    [
+     "Treino 16",
+     "Responda sem consultar as anotações.",
+     "Se a Coroa determina um tributo e decide um conflito sobre sua cobrança, que funções aparecem?",
+     "Separe a orientação política, a edição da regra, a arrecadação administrativa e a decisão jurisdicional. Explique como funções distintas podem estar concentradas em uma autoridade."
+    ]
+   ],
+   "separacao": [
+    "Aula 12 · Da concentração à hexapartição",
+    "Na construção teórica de Cezar Saldanha Souza Junior e Carlos Eduardo Dieder Reverbel, é possível acompanhar a especialização de funções antes reunidas na Coroa. Os países seguiram trajetórias distintas. A sequência é um modelo de comparação.",
+    [
+     "Uma, duas e três",
+     "Parta da concentração. A bipartição destaca a diferenciação entre a Coroa e a função legislativa parlamentar. A tripartição dá autonomia à função de julgar diante das funções de legislar e executar. Pergunte qual risco de arbítrio diminui em cada etapa."
+    ],
+    [
+     "Quatro, cinco e seis",
+     "A tetrapartição diferencia a chefia de Estado e a direção do governo. A pentapartição individualiza a administração profissional. A hexapartição distingue o controle constitucional da jurisdição ordinária. Aqui se contam funções especializadas. O número de poderes que uma Constituição enumera pode ser outro."
+    ],
+    [
+     "Dois campos em três níveis",
+     "Na base, administração e jurisdição cuidam da execução e dos casos concretos. No nível intermediário, governo e legislação escolhem direções e regras gerais. No superior, chefia de Estado e controle constitucional protegem a continuidade política e os limites da ordem jurídica."
+    ],
+    [
+     "Treino 17",
+     "Responda sem consultar as anotações.",
+     "Reconstrua a passagem de uma autoridade central a seis funções, explicando o motivo de cada distinção.",
+     "Parta da Coroa. Destaque a produção legislativa, a independência de quem julga, a separação entre chefia de Estado e governo, a profissionalização administrativa e o controle de constitucionalidade. Explique por que isso não impõe seis órgãos idênticos em todos os países."
+    ]
+   ],
+   "modelos-nacionais": [
+    "Aula 13 · Reino Unido, França e Portugal",
+    "Compare quem controla a arrecadação, como o monarca negocia com forças sociais e em que momento as instituições mudam. Na experiência inglesa, os conflitos do século XVII e o Bill of Rights de 1689 reforçaram os limites parlamentares à Coroa.",
+    [
+     "Rupturas e permanências",
+     "Na França, contraste a centralização monárquica com a ruptura revolucionária e a reorganização napoleônica. Em Portugal, investigue o papel da Coroa na organização administrativa e ultramarina e a presença de instituições locais. A comparação admite continuidades dentro de cada ruptura."
+    ],
+    [
+     "Como usar Weber",
+     "Tradição, carisma e legalidade racional são tipos de legitimação. Pergunte se a obediência se apoia no costume, nas qualidades atribuídas ao líder ou em competências definidas por regras. Uma sociedade pode reunir os três fundamentos."
+    ],
+    [
+     "Treino 18",
+     "Responda sem consultar as anotações.",
+     "Como distinguir três trajetórias de centralização sem dar um único rótulo a cada país?",
+     "Compare negociação parlamentar na Inglaterra, centralização e ruptura na França e continuidade da administração régia em Portugal. Aplique dois tipos weberianos ao mesmo caso e apresente o limite da analogia."
+    ]
+   ],
+   "liberalismo": [
+    "Aula 14 · Revoluções liberais e limites do poder",
+    "A ordem liberal desloca o debate da concentração do comando para a justificação de seu exercício. Investigue como tributos, proteção da propriedade, garantias individuais e oposição ao arbítrio aproximaram grupos com interesses diversos.",
+    [
+     "Quatro elementos para lembrar",
+     "SO reúne soberania nacional. RE remete à representação política. LI indica limitação do poder por direitos e controles institucionais. CO lembra a Constituição escrita, instrumento frequente do constitucionalismo liberal. O caso britânico mostra que esses elementos admitem combinações diferentes."
+    ],
+    [
+     "Treino 19",
+     "Responda sem consultar as anotações.",
+     "Como uma disputa fiscal pode se transformar em questão de liberdade política?",
+     "Investigue quem autoriza a cobrança, quem está representado e quais limites protegem os governados. Relacione consentimento, representação e controle da autoridade."
+    ],
+    [
+     "Treino 20",
+     "Responda sem consultar as anotações.",
+     "Como reconstruir o legado liberal a partir de SO–RE–LI–CO?",
+     "Explique soberania, representação, limitação e Constituição com um exemplo de cada. Diferencie representação restrita e sufrágio universal e explique a singularidade da experiência britânica."
+    ]
    ],
    "doutrinas": [
-    "Doutrinas, ideologias e ação política",
-    "Aprofundamento de 2023. Identifique a concepção de liberdade e autoridade de uma doutrina e compare-a com uma decisão política tomada em seu nome."
+    "Aula 15 · Burke, Price e Montesquieu",
+    "Burke enfatiza a prudência, os vínculos herdados e a reforma gradual. Richard Price defendeu a liberdade política e o direito de resistir a governos opressivos. A aproximação de Price com a Revolução Francesa se refere à posição no debate. Ele nasceu no País de Gales.",
+    [
+     "Quem escolhe e quem delibera",
+     "No livro XI, capítulo 6, de O espírito das leis, Montesquieu distingue a aptidão para escolher representantes da tarefa de discutir assuntos públicos complexos. A extensão territorial dificulta a reunião de todos os cidadãos. Considere o alcance e as exclusões desse argumento no século XVIII."
+    ],
+    [
+     "Treino 21",
+     "Responda sem consultar as anotações.",
+     "Como Burke e Price avaliariam a substituição de uma instituição herdada por outra fundada no consentimento?",
+     "Compare os argumentos de prudência e continuidade com os de liberdade e escolha dos governantes. Reconstrua a objeção que cada autor dirigiria ao outro."
+    ],
+    [
+     "Treino 22",
+     "Responda sem consultar as anotações.",
+     "Que relação Montesquieu estabelece entre tamanho do território, eleitores e representantes?",
+     "Separe a dificuldade material de reunir o povo da divisão de tarefas entre escolher e deliberar. Examine por que o conhecimento local pode ajudar a escolher um representante."
+    ]
    ],
-   "futuro": [
-    "O futuro do Estado",
-    "Aprofundamento de 2023. Escolha uma questão transnacional e identifique quais decisões dependem de cooperação e quais continuam sob controle estatal."
+   "contemporaneo": [
+    "Aula 16 · Estado liberal clássico, pluralista e social",
+    "Compare, em cada modelo, quem participa, o que se espera do poder público e quais instituições transformam demandas em decisões. São tipos de análise com sobreposições históricas.",
+    [
+     "Liberal clássico · ELC",
+     "Garantias individuais, propriedade e limitação do governo ocupam o primeiro plano. Constituições, separação funcional e assembleias representativas restringem a concentração do comando. Muitos desses sistemas mantinham participação eleitoral limitada."
+    ],
+    [
+     "Liberal pluralista · ELP",
+     "A ampliação da participação fortalece associações, partidos e grupos de interesse. A disputa exige negociação parlamentar e articulação de maiorias. O pluralismo pode coexistir com grande desigualdade de recursos políticos."
+    ],
+    [
+     "Social contemporâneo · ESC",
+     "Proteção do trabalho e direitos sociais ampliam a agenda pública. As escolhas de governo exigem financiamento e execução administrativa estável. Fiscalização, garantias constitucionais e controle das políticas tornam-se centrais."
+    ],
+    [
+     "Treino 23",
+     "Responda sem consultar as anotações.",
+     "Como cada modelo responderia a uma reivindicação por proteção contra o desemprego?",
+     "Compare proteção das liberdades e contratos, organização coletiva e disputa por representação, e construção de proteção social. Evite supor que um modelo elimina todas as garantias dos anteriores."
+    ],
+    [
+     "Treino 24",
+     "Responda sem consultar as anotações.",
+     "Qual arranjo institucional permite concretizar cada resposta?",
+     "Relacione a proteção de direitos a limites e tribunais, o pluralismo à representação e negociação e os direitos sociais à legislação, ao orçamento, à administração profissional e ao controle."
+    ]
+   ],
+   "chefias": [
+    "Aula 17 · Estado, governo e administração",
+    "A chefia de Estado representa a continuidade da comunidade política. A chefia de governo escolhe e coordena uma orientação política. A direção administrativa organiza pessoas, recursos e procedimentos para executar decisões.",
+    [
+     "Um caso para distinguir as chefias",
+     "Em uma transição de gabinete parlamentar, a chefia de Estado pode permanecer enquanto muda a maioria de governo. Os serviços precisam continuar. A administração executa as diretrizes dentro da legalidade. No presidencialismo, uma pessoa pode concentrar as duas primeiras funções."
+    ],
+    [
+     "Treino 25",
+     "Responda sem consultar as anotações.",
+     "Quais responsabilidades mudam quando um gabinete perde a confiança do Parlamento?",
+     "Identifique a queda ou recomposição da direção política, a possível continuidade da chefia de Estado e a permanência dos serviços administrativos. Diferencie separar funções de exigir três titulares em todo sistema."
+    ]
+   ],
+   "triparticao": [
+    "Aula 18 · Tripartição e constitucionalismo liberal",
+    "A separação tem sentido liberal quando faz da liberdade um critério para distribuir competências. Se quem impõe uma restrição também a executa e julga a própria atuação sem independência ou recurso, a pessoa atingida fica exposta ao arbítrio.",
+    [
+     "Teste o argumento",
+     "Distinguir tarefas também pode tornar uma autocracia mais eficiente. Para sustentar a tese liberal, demonstre como autonomia decisória, fiscalização recíproca e garantias individuais limitam o comando. Observe a diferença entre proclamar três poderes e fazê-los funcionar com independência."
+    ],
+    [
+     "Treino 26",
+     "Responda sem consultar as anotações.",
+     "Em que sentido a tripartição pressupõe um compromisso liberal e qual é o limite dessa tese?",
+     "Diferencie divisão técnica do trabalho e garantia contra o arbítrio. Explique como controles recíprocos protegem a liberdade. Mostre que três órgãos apenas nominais podem coexistir com concentração efetiva."
+    ]
+   ],
+   "estudo": [
+    "Aula 19 · Método e posição da disciplina",
+    "No início do curso de Direito, a disciplina relaciona instituições jurídicas, história e poder. Use a formação dos cursos jurídicos brasileiros e a experiência gaúcha como problema de pesquisa. Compare, em currículos datados, quando aparecem Ciência Política e Teoria Geral do Estado e como elas se articulam com Direito Constitucional.",
+    [
+     "Fichamento em cinco perguntas",
+     "Aplique as cinco causas a um caso e depois compare as respostas com fatos, valores e normas. Registre em cada ficha uma definição, um exemplo, uma evidência, uma objeção e a referência. Diferencie a descrição do funcionamento de uma instituição da avaliação de seus fins."
+    ],
+    [
+     "Aplicação",
+     "Aplique o conceito a um caso.",
+     "Como testar a tese de que um novo órgão tornou o poder mais controlável?",
+     "Identifique o problema que justificou a instituição, os meios jurídicos de atuação, quem podia provocar uma decisão e como variaram as práticas antes e depois da mudança."
+    ]
+   ],
+   "autoritarismos": [
+    "Aula 20 · Democracia, autoritarismo e totalitarismo",
+    "Compare a possibilidade de substituir governantes, o espaço efetivo para a oposição, a proteção de liberdades e a autonomia das associações. Eleições, examinadas isoladamente, dizem pouco sobre a distribuição de poder.",
+    [
+     "Doutrina, ideologia e ação",
+     "Reconstrua primeiro a justificação de um regime. Depois observe instituições, mobilização e coerção. No tipo totalitário, investigue a pretensão de controlar integralmente a vida social em torno de uma ideologia. Em experiências autoritárias, examine o grau de pluralismo tolerado e os limites da competição."
+    ],
+    [
+     "Aplicação",
+     "Aplique o conceito a um caso.",
+     "Um regime que organiza eleições pode ser autoritário?",
+     "Investigue se a oposição pode disputar, fiscalizar, vencer e assumir o governo. Verifique se há liberdade de associação, expressão e organização."
+    ]
    ],
    "teoria-social": [
-    "Teoria social do Estado",
-    "Distinga sociedade, sociedade civil, comunidade política e aparelho estatal. Examine os grupos que formulam demandas e os órgãos que as convertem em decisões."
-   ],
-   "elementos": [
-    "Elementos essenciais e soberania",
-    "Diferencie povo, população e nação. Explique como território e organização do poder se articulam. Explore as dimensões interna e externa da soberania."
+    "Aula 21 · Sociedade civil e elementos do Estado",
+    "Sociedade civil reúne formas de organização que articulam interesses e demandas. Identifique uma associação, os meios pelos quais ela influencia políticas e o órgão que tem competência para decidir. Distinguir essas posições esclarece a diferença entre influência social e poder público.",
+    [
+     "Pertencimento, espaço e autoridade",
+     "Povo indica pertencimento político. População é um conjunto demográfico. Nação remete a vínculos de identidade. Relacione o território ao alcance do poder organizado e a soberania às questões de autoridade interna e independência externa."
+    ],
+    [
+     "Aplicação",
+     "Aplique o conceito a um caso.",
+     "Povo e população designam sempre o mesmo conjunto de pessoas?",
+     "Um residente estrangeiro integra a população local e pode não pertencer ao povo do Estado considerado. Um nacional no exterior mostra a relação inversa."
+    ]
    ],
    "estado-sociedade": [
-    "Modelos de relação entre Estado e sociedade",
-    "Compare uma explicação que parte dos interesses sociais com outra que ressalta a autonomia das instituições. Indique a evidência que favoreceria cada hipótese."
-   ],
-   "formacao": [
-    "Modelos históricos de formação",
-    "Reconstrua a sequência de formação das instituições e de organização da sociedade civil. Uma comparação histórica exige explicar o contexto em que uma instituição começou a funcionar."
+    "Aula 22 · Relações entre Estado e sociedade",
+    "No modelo voluntarista, examine o peso das decisões e dos projetos de organização política. No determinista, investigue como estruturas sociais condicionam a configuração estatal. Para estudar o modelo efetivista, compare os efeitos observados das instituições e as condições de sua realização. Confira no material docente o significado técnico adotado para esse terceiro termo.",
+    [
+     "Duas direções de formação",
+     "Na formação de baixo para cima, grupos e comunidades locais se articulam em instâncias mais abrangentes. Na de cima para baixo, uma autoridade central estrutura instituições e canais de participação. Os dois movimentos podem coexistir em escalas diferentes."
+    ],
+    [
+     "Aplicação",
+     "Aplique o conceito a um caso.",
+     "Uma Constituição escrita basta para estabelecer o funcionamento de uma federação?",
+     "Compare o desenho intencional da norma, as condições econômicas e sociais das unidades e a autonomia que conseguem exercer. Considere recursos, organização local e competências efetivas."
+    ]
    ],
    "comparacoes": [
-    "Estados Unidos e Brasil",
-    "Aprofundamento de 2023. Compare processos de formação e examine o transplante institucional de 1891. Explique por que regras formais semelhantes podem produzir efeitos distintos."
+    "Aula 23 · Brasil e Estados Unidos",
+    "Compare a construção federal norte-americana a partir de estados com experiências próprias e a transformação de províncias de um Império unitário em estados da federação brasileira. A Constituição de 1891 reorganizou a chefia de Estado e o governo em bases republicanas e presidenciais.",
+    [
+     "Instituições transplantadas",
+     "Use a metáfora do trono e da cadeira para contrastar continuidade dinástica e ocupação temporária de um cargo eletivo. Examine quais condições dão efetividade à representação, como participação, autonomia local e competição. Escravidão e exclusões de cidadania limitam leituras idealizadas dos dois casos."
+    ],
+    [
+     "Aplicação",
+     "Aplique o conceito a um caso.",
+     "Por que adotar a mesma forma presidencial e federativa pode gerar resultados diferentes?",
+     "Compare os processos de formação, os recursos locais, a distribuição de competências, o acesso ao voto e a autonomia dos atores diante do centro político."
+    ]
    ],
    "brasil": [
-    "Segundo Reinado e República",
-    "Aprofundamento de 2023. Compare chefia de Estado, chefia de governo e responsabilização política entre o Segundo Reinado e o presidencialismo republicano."
+    "Aula 24 · Império e Primeira República",
+    "A tese da anterioridade da organização política sobre a social no Brasil propõe que a construção de instituições centrais precedeu parte das formas nacionais de representação. Pergunte quais relações e organizações locais já existiam e que limites elas impõem à tese.",
+    [
+     "De 1822 a 1891",
+     "Diferencie a Independência em 1822 da organização constitucional de 1824. Analise a posição do monarca e o Poder Moderador. A criação da presidência do Conselho de Ministros em 1847 ajuda a estudar a relação entre imperador, gabinete e Câmara.",
+     "Como o gabinete obtinha sustentação diante da Coroa e da representação parlamentar?",
+     "Investigue a nomeação dos ministros, a confiança política e a possibilidade de dissolução da Câmara. Compare esse arranjo com mandato presidencial, federalismo e separação funcional na República."
+    ],
+    [
+     "Aplicação",
+     "Aplique o conceito a um caso.",
+     "Como testar a tese de maior estabilidade política no Segundo Reinado?",
+     "Defina um indicador, como a continuidade do regime, e diferencie-o da duração dos gabinetes e da inclusão eleitoral. Compare o período imperial com a Primeira República pelos mesmos critérios."
+    ]
+   ],
+   "futuro": [
+    "Aprofundamento · O futuro do Estado",
+    "Como agir diante de uma crise ambiental que atravessa fronteiras? Distinga a competência jurídica do Estado para decidir, a capacidade prática de obter resultados e os compromissos assumidos em cooperação internacional. Compare os custos da ação unilateral e da coordenação entre países."
+   ],
+   "elementos": [
+    "Aprofundamento · Soberania",
+    "Explique como povo, território e poder político organizado se relacionam. Examine a autoridade para decidir internamente e a independência nas relações internacionais. Avalie se assumir um compromisso internacional por vontade própria é compatível com a soberania."
+   ],
+   "formacao": [
+    "Aprofundamento · Formação política",
+    "Compare uma federação constituída pela associação de unidades políticas com a transformação de uma ordem centralizada em estrutura federativa. Investigue quais competências e receitas foram mantidas pelas unidades locais e quais passaram ao centro."
+   ],
+   "avaliacao": [
+    "Avaliação e simulado",
+    "O treino reúne 26 questões autorais em ordem aleatória, sem repetição na rodada. Você pode refazer o sorteio após esgotar os temas. A participação não modifica seu progresso.",
+    [
+     "O que está confirmado",
+     "Os temas estão organizados para prática dissertativa. O sorteio abaixo é uma ferramenta de estudo. O plano integral da turma ainda precisa ser consultado para confirmar modalidade, quantidade de provas, datas, pesos, conceitos e recuperação."
+    ],
+    [
+     "Como conferir a resposta",
+     "Enuncie o conceito, explique como ele funciona, faça uma comparação e discuta uma limitação. Depois abra o comentário e decida se precisa retomar a aula."
+    ]
    ],
    "bibliografia": [
-    "Bibliografia de apoio · 2023",
-    "O plano anterior indica, entre outras referências, Darcy Azambuja, Teoria geral do Estado, e Norberto Bobbio, Estado, governo, sociedade e O futuro da democracia. Confira a bibliografia exigida no plano de 2026/2 e no Moodle da turma."
+    "Bibliografia e materiais de apoio",
+    "As referências desta página orientam a revisão. A seleção obrigatória, as edições e os capítulos dependem do plano e das instruções da turma no Moodle.",
+    [
+     "Conceitos e poder",
+     "Darcy Azambuja, Teoria geral do Estado, para noções introdutórias. Cezar Saldanha Souza Junior e Carlos Eduardo Dieder Reverbel, O Tribunal Constitucional como Poder, para a especialização das funções estatais."
+    ],
+    [
+     "Liberdade e representação",
+     "Benjamin Constant, Da liberdade dos antigos comparada à dos modernos. Montesquieu, O espírito das leis, livro XI, capítulo 6. Compare Reflexões sobre a Revolução na França, de Edmund Burke, com o discurso de Richard Price sobre o amor ao país."
+    ],
+    [
+     "Fontes históricas",
+     "Compare os textos constitucionais brasileiros de 1824 e 1891. Observe a organização dos poderes, a escolha dos governantes e a autonomia territorial. Use os links em Prática e fontes para aprofundar os temas."
+    ]
    ],
    "prioridades": [
-    "Revisão pela súmula de 2026/2",
-    "Priorize os três eixos presentes na súmula. Os exercícios abaixo são sugestões do portal. A avaliação, o calendário e as leituras obrigatórias do semestre ainda dependem de confirmação com o plano atual."
+    "Checklist e revisão final",
+    "Marque os temas que já consegue desenvolver e use o link de cada grupo para retomar a explicação. As 26 questões são complementares às cinco habilidades gerais. Os registros ficam neste navegador."
    ]
   },
   "tasks": [
@@ -174,11 +603,575 @@ const porGuia={
       "Comparo um modelo teórico de relação entre Estado e sociedade com um processo histórico de formação."
      ]
     ]
+   ],
+   [
+    "Aula 1 · Ciência Política e Teoria do Estado",
+    "disciplina",
+    [
+     [
+      "tema2",
+      "Tema 2 · Como estudar a derrubada de um veto sob duas perspectivas diferentes?"
+     ]
+    ]
+   ],
+   [
+    "Aula 2 · Quatro sentidos de Estado",
+    "objeto",
+    [
+     [
+      "tema4",
+      "Tema 4 · Uma pólis, o Estado moderno, a máquina pública e um ente que celebra contrato usam a palavra Estado no mesmo sentido?"
+     ]
+    ]
+   ],
+   [
+    "Aula 3 · Dimensões e cinco causas do Estado",
+    "conteudo",
+    [
+     [
+      "tema3",
+      "Tema 3 · O que se perde ao descrever um Estado somente pelas normas que publica?"
+     ],
+     [
+      "tema1",
+      "Tema 1 · Como distinguir as cinco causas ao analisar a formação de uma comunidade política?"
+     ]
+    ]
+   ],
+   [
+    "Aula 4 · Unidades políticas da Antiguidade",
+    "antiga",
+    [
+     [
+      "tema5",
+      "Tema 5 · Como comparar uma monarquia oriental, Atenas e Roma sem pressupor que fossem Estados nacionais?"
+     ]
+    ]
+   ],
+   [
+    "Aula 5 · Benjamin Constant e as duas liberdades",
+    "liberdade",
+    [
+     [
+      "tema6",
+      "Tema 6 · Um cidadão pode votar as leis e ter pouca autonomia sobre sua vida pessoal?"
+     ]
+    ]
+   ],
+   [
+    "Aula 6 · Periodização do Ocidente medieval",
+    "unidade-politica",
+    [
+     [
+      "tema7",
+      "Tema 7 · Por que a expressão Idade Média exige cuidado ao explicar as instituições políticas?"
+     ],
+     [
+      "tema8",
+      "Tema 8 · Que transformações distinguem os quatro momentos medievais do roteiro?"
+     ]
+    ]
+   ],
+   [
+    "Aula 7 · Feudalismo e famílias jurídicas",
+    "familias",
+    [
+     [
+      "tema9",
+      "Tema 9 · Como relacionar a economia de um senhorio às dimensões social, cultural e jurídica do feudalismo?"
+     ],
+     [
+      "tema10",
+      "Tema 10 · Como duas tradições jurídicas podem resolver um conflito recorrendo a fontes diferentes?"
+     ]
+    ]
+   ],
+   [
+    "Aula 8 · Reino medieval e autoridade do rei",
+    "medieval",
+    [
+     [
+      "tema11",
+      "Tema 11 · Por que a existência de um rei não implica monopólio territorial de poder?"
+     ],
+     [
+      "tema12",
+      "Tema 12 · Que funções do rei e quais instituições do reino sobreviveram à mudança de monarca?"
+     ]
+    ]
+   ],
+   [
+    "Aula 9 · Do rei medieval ao Estado nacional moderno",
+    "moderno",
+    [
+     [
+      "tema13",
+      "Tema 13 · Como a cobrança de um tributo ajuda a comparar o rei medieval e o moderno?"
+     ],
+     [
+      "tema14",
+      "Tema 14 · Por que cada termo da sigla EBCTNM tem importância para a análise?"
+     ]
+    ]
+   ],
+   [
+    "Aula 10 · Condições da centralização",
+    "formacao-moderna",
+    [
+     [
+      "tema15",
+      "Tema 15 · Como explicar que a guerra, o crédito e o Direito tenham favorecido a formação de poderes centrais?"
+     ]
+    ]
+   ],
+   [
+    "Aula 11 · Funções políticas e jurídicas da Coroa",
+    "funcoes-reais",
+    [
+     [
+      "tema16",
+      "Tema 16 · Se a Coroa determina um tributo e decide um conflito sobre sua cobrança, que funções aparecem?"
+     ]
+    ]
+   ],
+   [
+    "Aula 12 · Da concentração à hexapartição",
+    "separacao",
+    [
+     [
+      "tema17",
+      "Tema 17 · Reconstrua a passagem de uma autoridade central a seis funções, explicando o motivo de cada distinção."
+     ]
+    ]
+   ],
+   [
+    "Aula 13 · Reino Unido, França e Portugal",
+    "modelos-nacionais",
+    [
+     [
+      "tema18",
+      "Tema 18 · Como distinguir três trajetórias de centralização sem dar um único rótulo a cada país?"
+     ]
+    ]
+   ],
+   [
+    "Aula 14 · Revoluções liberais e limites do poder",
+    "liberalismo",
+    [
+     [
+      "tema19",
+      "Tema 19 · Como uma disputa fiscal pode se transformar em questão de liberdade política?"
+     ],
+     [
+      "tema20",
+      "Tema 20 · Como reconstruir o legado liberal a partir de SO–RE–LI–CO?"
+     ]
+    ]
+   ],
+   [
+    "Aula 15 · Burke, Price e Montesquieu",
+    "doutrinas",
+    [
+     [
+      "tema21",
+      "Tema 21 · Como Burke e Price avaliariam a substituição de uma instituição herdada por outra fundada no consentimento?"
+     ],
+     [
+      "tema22",
+      "Tema 22 · Que relação Montesquieu estabelece entre tamanho do território, eleitores e representantes?"
+     ]
+    ]
+   ],
+   [
+    "Aula 16 · Estado liberal clássico, pluralista e social",
+    "contemporaneo",
+    [
+     [
+      "tema23",
+      "Tema 23 · Como cada modelo responderia a uma reivindicação por proteção contra o desemprego?"
+     ],
+     [
+      "tema24",
+      "Tema 24 · Qual arranjo institucional permite concretizar cada resposta?"
+     ]
+    ]
+   ],
+   [
+    "Aula 17 · Estado, governo e administração",
+    "chefias",
+    [
+     [
+      "tema25",
+      "Tema 25 · Quais responsabilidades mudam quando um gabinete perde a confiança do Parlamento?"
+     ]
+    ]
+   ],
+   [
+    "Aula 18 · Tripartição e constitucionalismo liberal",
+    "triparticao",
+    [
+     [
+      "tema26",
+      "Tema 26 · Em que sentido a tripartição pressupõe um compromisso liberal e qual é o limite dessa tese?"
+     ]
+    ]
    ]
   ],
   "uri": "https://www1.ufrgs.br/graduacao/xInformacoesAcademicas/sumula.php?sem=2026022&codatividadeensino=8860",
   "plan": "https://www1.ufrgs.br/Graduacao/xInformacoesDepartamento/ListaPlanos/visao/Visualizar.php?CodAtividade=8860&PeriodoLetivo=2026022",
-  "library": "https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/guias/DIR03005"
+  "library": "https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/guias/DIR03005",
+  "libraryLabel": "Biblioteca privada · plano histórico de 2023",
+  "refs": {
+   "disciplina": [
+    "pte_apsa",
+    "pte_ipsa"
+   ],
+   "objeto": [
+    "sob"
+   ],
+   "conteudo": [
+    "sob"
+   ],
+   "antiga": [
+    "plat"
+   ],
+   "liberdade": [
+    "pte_constant"
+   ],
+   "unidade-politica": [
+    "phil"
+   ],
+   "familias": [
+    "pte_civil",
+    "phil"
+   ],
+   "medieval": [
+    "phil"
+   ],
+   "moderno": [
+    "sob",
+    "pte_uk"
+   ],
+   "formacao-moderna": [
+    "pte_finance",
+    "sob"
+   ],
+   "funcoes-reais": [
+    "pte_pge",
+    "pte_trf"
+   ],
+   "separacao": [
+    "pte_pge",
+    "pte_trf"
+   ],
+   "modelos-nacionais": [
+    "pte_uk",
+    "soc"
+   ],
+   "liberalismo": [
+    "lib",
+    "pte_uk"
+   ],
+   "doutrinas": [
+    "pte_burke",
+    "pte_price",
+    "pte_montes"
+   ],
+   "contemporaneo": [
+    "lib",
+    "pte_pge"
+   ],
+   "chefias": [
+    "pte_senpar",
+    "pte_pge"
+   ],
+   "triparticao": [
+    "pte_montes",
+    "lib"
+   ],
+   "estudo": [
+    "yale",
+    "pte_ipsa"
+   ],
+   "autoritarismos": [
+    "lib",
+    "soc"
+   ],
+   "teoria-social": [
+    "sob",
+    "int"
+   ],
+   "estado-sociedade": [
+    "soc",
+    "rus"
+   ],
+   "comparacoes": [
+    "pte_constit",
+    "usa"
+   ],
+   "brasil": [
+    "pte_imperio",
+    "pte_constit"
+   ],
+   "futuro": [
+    "int",
+    "sob"
+   ],
+   "elementos": [
+    "sob",
+    "int"
+   ],
+   "formacao": [
+    "usa",
+    "pte_constit"
+   ],
+   "bibliografia": [
+    "pte_pge",
+    "pte_trf",
+    "pte_constant",
+    "pte_montes",
+    "pte_constit",
+    "br"
+   ],
+   "avaliacao": [],
+   "cronograma": [],
+   "prioridades": []
+  },
+  "videos": {
+   "disciplina": "A Disciplina Ciência Política · CP 01 a 05 e Teoria Geral do Estado · TGE 01 e 02",
+   "objeto": "O Termo Estado · quatro sentidos",
+   "conteudo": "Visões unidimensional, bidimensional e tridimensional · Definição pelas cinco causas 01 e 02",
+   "antiga": "Unidade Política Antiga · Oriental, Grega e Romana",
+   "unidade-politica": "Idade Média · considerações preliminares e interpretações do período",
+   "familias": "Características gerais do feudalismo · 01 a 05",
+   "medieval": "Reino Medieval Feudal · características políticas, funções do rei e legado",
+   "moderno": "Características e legado do EBCTNM · 01 a 05",
+   "formacao-moderna": "Condições de formação do Estado nacional moderno",
+   "funcoes-reais": "Funções do rei nacional moderno",
+   "separacao": "Funções do rei · da concentração à hexapartição",
+   "modelos-nacionais": "Subtipos do Estado nacional moderno",
+   "liberalismo": "Advento do Estado Liberal e legado SO–RE–LI–CO",
+   "doutrinas": "Duas linhas do liberalismo",
+   "contemporaneo": "Contexto e características de ELC, ELP e ESC",
+   "estudo": "A Combinação · a disciplina Política e Teoria do Estado",
+   "autoritarismos": "Regime Democrático · 01 a 06 e Tipos Patológicos de Estado · 01 e 02"
+  },
+  "exercises": [
+   [
+    1,
+    "conteudo",
+    "Como distinguir as cinco causas ao analisar a formação de uma comunidade política?",
+    "Separe o substrato humano e territorial, a organização do poder, a origem da ordem, o fim perseguido e o meio jurídico empregado. Mostre por que a passagem do tempo não substitui a pergunta sobre os instrumentos de atuação."
+   ],
+   [
+    2,
+    "disciplina",
+    "Como estudar a derrubada de um veto sob duas perspectivas diferentes?",
+    "Mantenha o veto como objeto. Examine as competências e os procedimentos constitucionais, depois identifique os atores, os custos e as alianças. Explique o que a análise da instituição acrescenta ao estudo da disputa."
+   ],
+   [
+    3,
+    "conteudo",
+    "O que se perde ao descrever um Estado somente pelas normas que publica?",
+    "A resposta isolada não esclarece como o poder é exercido nem quais valores orientam a decisão. Compare duas dimensões e depois articule fato, valor e norma em um exemplo."
+   ],
+   [
+    4,
+    "objeto",
+    "Uma pólis, o Estado moderno, a máquina pública e um ente que celebra contrato usam a palavra Estado no mesmo sentido?",
+    "Associe cada exemplo, na ordem, aos sentidos amplíssimo, amplo, estrito e estritíssimo. Justifique o que muda entre unidade política, forma histórica, aparato de governo e personalidade jurídica."
+   ],
+   [
+    5,
+    "antiga",
+    "Como comparar uma monarquia oriental, Atenas e Roma sem pressupor que fossem Estados nacionais?",
+    "Fixe critérios comuns, como fundamento da autoridade, acesso à decisão e extensão territorial. Distinga a experiência romana republicana da imperial e explicite as exclusões da cidadania ateniense."
+   ],
+   [
+    6,
+    "liberdade",
+    "Um cidadão pode votar as leis e ter pouca autonomia sobre sua vida pessoal?",
+    "Sim. A participação na soberania coletiva e as garantias de independência individual medem dimensões diferentes. Use Constant para discutir por que uma ordem moderna precisa proteger ambas."
+   ],
+   [
+    7,
+    "unidade-politica",
+    "Por que a expressão Idade Média exige cuidado ao explicar as instituições políticas?",
+    "Defina a região estudada e a origem retrospectiva da classificação. Mostre uma sobrevivência institucional e uma inovação para evitar uma narrativa de simples declínio."
+   ],
+   [
+    8,
+    "unidade-politica",
+    "Que transformações distinguem os quatro momentos medievais do roteiro?",
+    "Passe da reorganização pós-romana à fragmentação, à expansão econômica e cultural e às crises e recomposições finais. Explique as diferenças entre nomes usados por autores distintos."
+   ],
+   [
+    9,
+    "familias",
+    "Como relacionar a economia de um senhorio às dimensões social, cultural e jurídica do feudalismo?",
+    "Descreva produção e obrigações, grupos e vínculos de dependência, formas de legitimação e jurisdições. Ilustre como uma controvérsia sobre o uso da terra atravessa os quatro planos."
+   ],
+   [
+    10,
+    "familias",
+    "Como duas tradições jurídicas podem resolver um conflito recorrendo a fontes diferentes?",
+    "Compare o peso de precedentes e leis, identifique qual autoridade decide e explique onde há acordo sobre as regras e onde persiste a disputa. Evite equiparar cada tradição a uma fonte exclusiva."
+   ],
+   [
+    11,
+    "medieval",
+    "Por que a existência de um rei não implica monopólio territorial de poder?",
+    "Mostre como jurisdições coexistiam e como fidelidades, costumes e privilégios limitavam a intervenção régia. Use o conflito de competência entre cidade e senhor como exemplo."
+   ],
+   [
+    12,
+    "medieval",
+    "Que funções do rei e quais instituições do reino sobreviveram à mudança de monarca?",
+    "Diferencie atos pessoais, como arbitrar um conflito, de estruturas como a corte, os conselhos ou a jurisdição superior. Relacione a continuidade institucional ao desenvolvimento da Coroa."
+   ],
+   [
+    13,
+    "moderno",
+    "Como a cobrança de um tributo ajuda a comparar o rei medieval e o moderno?",
+    "Compare a necessidade de negociar com poderes locais com a possibilidade de arrecadar por uma burocracia permanente. Distinga reconhecimento da autoridade e capacidade efetiva de impor decisões."
+   ],
+   [
+    14,
+    "moderno",
+    "Por que cada termo da sigla EBCTNM tem importância para a análise?",
+    "Mostre quem executa as decisões, onde se concentram as competências, em que espaço elas valem, como se produz pertencimento e por que se trata de uma configuração histórica."
+   ],
+   [
+    15,
+    "formacao-moderna",
+    "Como explicar que a guerra, o crédito e o Direito tenham favorecido a formação de poderes centrais?",
+    "Relacione custos militares à capacidade fiscal, a expansão comercial ao crédito, os juristas à padronização de procedimentos e a teoria da soberania à justificação do comando. Dê um exemplo de resistência local."
+   ],
+   [
+    16,
+    "funcoes-reais",
+    "Se a Coroa determina um tributo e decide um conflito sobre sua cobrança, que funções aparecem?",
+    "Separe a orientação política, a edição da regra, a arrecadação administrativa e a decisão jurisdicional. Explique como funções distintas podem estar concentradas em uma autoridade."
+   ],
+   [
+    17,
+    "separacao",
+    "Reconstrua a passagem de uma autoridade central a seis funções, explicando o motivo de cada distinção.",
+    "Parta da Coroa. Destaque a produção legislativa, a independência de quem julga, a separação entre chefia de Estado e governo, a profissionalização administrativa e o controle de constitucionalidade. Explique por que isso não impõe seis órgãos idênticos em todos os países."
+   ],
+   [
+    18,
+    "modelos-nacionais",
+    "Como distinguir três trajetórias de centralização sem dar um único rótulo a cada país?",
+    "Compare negociação parlamentar na Inglaterra, centralização e ruptura na França e continuidade da administração régia em Portugal. Aplique dois tipos weberianos ao mesmo caso e apresente o limite da analogia."
+   ],
+   [
+    19,
+    "liberalismo",
+    "Como uma disputa fiscal pode se transformar em questão de liberdade política?",
+    "Investigue quem autoriza a cobrança, quem está representado e quais limites protegem os governados. Relacione consentimento, representação e controle da autoridade."
+   ],
+   [
+    20,
+    "liberalismo",
+    "Como reconstruir o legado liberal a partir de SO–RE–LI–CO?",
+    "Explique soberania, representação, limitação e Constituição com um exemplo de cada. Diferencie representação restrita e sufrágio universal e explique a singularidade da experiência britânica."
+   ],
+   [
+    21,
+    "doutrinas",
+    "Como Burke e Price avaliariam a substituição de uma instituição herdada por outra fundada no consentimento?",
+    "Compare os argumentos de prudência e continuidade com os de liberdade e escolha dos governantes. Reconstrua a objeção que cada autor dirigiria ao outro."
+   ],
+   [
+    22,
+    "doutrinas",
+    "Que relação Montesquieu estabelece entre tamanho do território, eleitores e representantes?",
+    "Separe a dificuldade material de reunir o povo da divisão de tarefas entre escolher e deliberar. Examine por que o conhecimento local pode ajudar a escolher um representante."
+   ],
+   [
+    23,
+    "contemporaneo",
+    "Como cada modelo responderia a uma reivindicação por proteção contra o desemprego?",
+    "Compare proteção das liberdades e contratos, organização coletiva e disputa por representação, e construção de proteção social. Evite supor que um modelo elimina todas as garantias dos anteriores."
+   ],
+   [
+    24,
+    "contemporaneo",
+    "Qual arranjo institucional permite concretizar cada resposta?",
+    "Relacione a proteção de direitos a limites e tribunais, o pluralismo à representação e negociação e os direitos sociais à legislação, ao orçamento, à administração profissional e ao controle."
+   ],
+   [
+    25,
+    "chefias",
+    "Quais responsabilidades mudam quando um gabinete perde a confiança do Parlamento?",
+    "Identifique a queda ou recomposição da direção política, a possível continuidade da chefia de Estado e a permanência dos serviços administrativos. Diferencie separar funções de exigir três titulares em todo sistema."
+   ],
+   [
+    26,
+    "triparticao",
+    "Em que sentido a tripartição pressupõe um compromisso liberal e qual é o limite dessa tese?",
+    "Diferencie divisão técnica do trabalho e garantia contra o arbítrio. Explique como controles recíprocos protegem a liberdade. Mostre que três órgãos apenas nominais podem coexistir com concentração efetiva."
+   ]
+  ],
+  "refList": {
+   "pte_apsa": [
+    "APSA · História da associação",
+    "https://apsanet.org/about/"
+   ],
+   "pte_ipsa": [
+    "IPSA · Fundação da associação internacional",
+    "https://www.ipsa.org/about-ipsa/history/1949/founding-ipsa"
+   ],
+   "pte_constant": [
+    "UFABC · Benjamin Constant e a liberdade",
+    "https://periodicos.ufabc.edu.br/index.php/instauratiomagna/article/view/1146"
+   ],
+   "pte_civil": [
+    "Berkeley Law · Common law e civil law",
+    "https://www.law.berkeley.edu/wp-content/uploads/archive/2017/11/CommonLawCivilLawTraditions.pdf#page=1"
+   ],
+   "pte_uk": [
+    "Parlamento britânico · Bill of Rights de 1689",
+    "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/overview/billofrights/"
+   ],
+   "pte_finance": [
+    "Parlamento britânico · A revolução financeira",
+    "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/overview/financialrevolution/"
+   ],
+   "pte_trf": [
+    "Revista do TRF1 · Divisão funcional do poder",
+    "https://revista.trf1.jus.br/trf1/issue/download/121/103#page=69"
+   ],
+   "pte_pge": [
+    "Revista da PGE-RS · Funções do Estado",
+    "https://pge.rs.gov.br/upload/arquivos/201703/22152509-revista-pge-76-integra.pdf#page=186"
+   ],
+   "pte_montes": [
+    "ENS de Lyon · Representação em Montesquieu",
+    "https://dictionnaire-montesquieu.ens-lyon.fr/fr/article/1377722833/fr/"
+   ],
+   "pte_price": [
+    "Stanford · Richard Price",
+    "https://plato.stanford.edu/entries/richard-price/"
+   ],
+   "pte_burke": [
+    "Stanford · Edmund Burke",
+    "https://plato.stanford.edu/entries/burke/"
+   ],
+   "pte_senpar": [
+    "Senado · Atribuições no parlamentarismo",
+    "https://www12.senado.leg.br/noticias/materias/2007/06/01/cartilha-da-frente-parlamentarista"
+   ],
+   "pte_imperio": [
+    "Senado · O parlamentarismo no Império",
+    "https://www12.senado.leg.br/noticias/materias/2007/02/09/parlamentarismo-no-brasil-vigorou-no-imperio-e-apos-renuncia-de-janio-quadros"
+   ],
+   "pte_constit": [
+    "Câmara dos Deputados · Constituições anteriores",
+    "https://www2.camara.leg.br/atividade-legislativa/legislacao/Constituicoes_Brasileiras/constituicao-cidada/anteriores.html"
+   ]
+  }
  },
  "criminologia.html": {
   "code": "DIR01197",
@@ -1325,6 +2318,7 @@ for(const [file,p] of Object.entries(porGuia)){
  for(const [anchor,[section,...blocks]] of Object.entries(p.sections)){
   const row=old.find(x=>x.anchor===anchor);
   const material=[...blocks.flat().filter(Boolean),...(p.list===anchor?p.tasks.flatMap(([h,,items])=>[h,...items.map(([,s])=>s)]):[])];
+  if(p.videos?.[anchor])material.push(p.videos[anchor]);
   if(p.keep.includes(anchor)&&row){row.original=row.text;material.push(row.text)}
   const current={file,guide,section,anchor,text:material.join(' ')};
   if(row)Object.assign(row,current);else index.push(current);
@@ -1353,9 +2347,16 @@ function aplicar(data){
     }
    }
   }
-  if(p.old){
-   const ids=Object.keys(p.sections);
-   track.items.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));
+  if(p.exercises){
+   Object.assign(data.sources,p.refList);
+   const lessons=Object.keys(p.sections).filter(id=>p.sections[id][0].startsWith('Aula '));
+   const items=lessons.map(id=>{
+    const [t,d,...parts]=p.sections[id],practice=parts.filter(b=>b[2]);
+    const [,,q,a]=practice[0],[s,s2]=p.refs[id];
+    return {id,t,d,q,a,s,s2,planGuide:p.code,u:'Revisão de Política · 2026/2',more:practice[1]?.slice(2,4)};
+   });
+   // As três leituras extras mantêm a identificação e o progresso anteriores.
+   track.items=items.concat(track.items.filter(x=>!lessons.includes(x.id)));
   }
  }
 }
