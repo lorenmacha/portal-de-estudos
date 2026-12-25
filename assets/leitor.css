@@ -125,3 +125,22 @@ textarea{display:block;resize:vertical;padding:16px;line-height:1.6;font-size:va
 }
 @media(max-width:365px){:root{--gutter:8px}.brand svg{width:29px}main{padding:12px 14px 18px}.pages{gap:11px}.pages button{font-size:12.5px}h2{font-size:28px}#checked{margin-left:0}.memory button{padding:6px 10px}}
 @media print{header,aside,.pages,.memory,.foot,.navigation button,#message{display:none!important}.layout{display:block;margin:0;padding:0}main{border:0;box-shadow:none;padding:0}body,main{color:#000;background:white}}
+
+#coverage{background:var(--sub);color:var(--soft);border-radius:12px;font-size:15px;padding:0 16px;margin:12px 0 18px}
+#coverage[open]{padding-bottom:12px}
+#coverage ol{padding-left:24px;margin:0 0 18px}
+#coverage h3{color:var(--text);font-size:16px}
+#coverage summary,.guide-refs summary{line-height:1.4;padding:10px 0}
+#coverage summary:before,.guide-refs summary:before{font-size:20px}
+#coverage .source,.review-group .source{font-weight:500}
+.review-group{padding:20px 0 12px}
+.review-group .source{font-size:.87em;border-bottom:none;padding:12px 5px}
+.review-group h3{margin-bottom:10px}
+.review-group li.task:last-child{border-bottom-color:var(--line)}
+.guide-refs{margin:14px 0}
+#texto .exercise>p{font-weight:600;margin:0}
+#texto .exercise details[open] p{margin-bottom:0}
+#texto .source+.source{margin-top:0}
+#texto .task label:has(:checked) span{text-decoration:line-through;text-decoration-thickness:1px}
+#checked{white-space:nowrap}
+@media(max-width:500px){#coverage{padding:0 10px}#coverage summary{font-size:14px}.review-group{padding-block:15px 6px}}

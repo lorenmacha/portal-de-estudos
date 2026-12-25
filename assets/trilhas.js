@@ -3,6 +3,7 @@
 'use strict';
 const data=window.trilhasDeEstudo;
 if (!data) return;
+window.planosUFRGS?.aplicar(data);
 const {groups,sources}=data;
 if(!document.getElementById('inicio')){
  try{if(localStorage.getItem('portal:appearance')==='dark')document.documentElement.dataset.scheme='dark'}catch{}
@@ -190,6 +191,7 @@ function mount(parent,mode,tracks,open=false){
    if(o.tr.name==='Literatura')h+=ext('https://atlas-de-literatura-lm.workspace-de-3109.chatgpt.site/?mapa=realismo','Mapa de Literatura · privado');
    h+='<details><summary>Programas e provas</summary><p>A correspondência entre tópico e habilidade é uma sugestão de estudo. Consulte o enunciado e as regras da edição escolhida.</p>'+(o.h?ref('m',o.pg,'Enem · '+o.tr.group+' · H'+o.h):o.h===0?ref('red'):'')+ref('fuv',o.fu,'Fuvest 2027 · programa da área')+ref('enp')+ref('uc')+'</details>';
   }
+  if(o.planGuide&&o.s!==o.planGuide)h+=ref(o.planGuide);
   if(o.plan?.url)h+=ext(o.plan.url,'UFRGS · Súmula da disciplina');
   if(o.plan?.plan)h+=ext(o.plan.plan,'UFRGS · Plano de ensino do período');
   if(o.plan?.file)h+=ext(address(o.plan.file),'Estudar as unidades do guia');

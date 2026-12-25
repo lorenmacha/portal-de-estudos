@@ -22,10 +22,12 @@ theme();
 function large(on){root.classList.toggle('large',on);label($('#size'),on?'Restaurar texto':'Aumentar texto');$('#size').setAttribute('aria-pressed',String(on))}
 large(read('portal:letraGrande',false)===true);
 $('#size').onclick=()=>{large(!root.classList.contains('large'));store('portal:letraGrande',root.classList.contains('large'))};
-function fail(text){const a=make('a','Ver disciplinas');a.href='index.html?v=5#guias';$('#loading').replaceChildren(make('p',text),a)}
+function fail(text){const a=make('a','Ver disciplinas');a.href='index.html?v=6#guias';$('#loading').replaceChildren(make('p',text),a)}
 if(!g)return fail('Escolha uma disciplina para começar.');
 const data=window.trilhasDeEstudo,track=data?.groups.guias.find(x=>x.file==='guias/'+g.file);
 if(!track)return fail('A trilha não carregou. Reabra o guia com uma conexão ativa.');
+const plan=window.planosUFRGS?.porGuia[g.file];
+window.planosUFRGS?.aplicar(data);
 const index=(window.PORTAL_SEARCH_INDEX||[]).filter(x=>x.file===g.file&&x.anchor);
 const favKey='portal:favorites:v1',recentKey='portal:recent:v1',lastKey='portal:lastAccess:v1',key='portal:posicao:'+g.file;
 const arr=k=>{const a=read(k,[]);return Array.isArray(a)?a:[]};
@@ -44,26 +46,29 @@ const orig=doc?all('main section[id]',doc):[],links=doc?all('nav.indice a[href^=
 const inputs=doc?all('main input[type="checkbox"]',doc):[];
 const atlas=doc?.querySelector('main a[href^="../atlas-"]');
 const remote=doc&&all('script:not([src])',doc).some(e=>e.textContent.includes('location.replace('));
-if(remote){$('#original').hidden=false;$('#original').href=track.file}
-const ids=[...new Set([...links.map(a=>a.hash.slice(1)),...index.map(x=>x.anchor),...orig.map(e=>e.id),...track.items.map(t=>t.id)])];
+if(remote&&!plan){$('#original').hidden=false;$('#original').href=track.file}
+const ids=[...new Set([...Object.keys(plan?.sections||{}),...links.map(a=>a.hash.slice(1)),...index.map(x=>x.anchor),...orig.map(e=>e.id),...track.items.map(t=>t.id)])];
 const contents=ids.map(id=>{
  const node=orig.find(e=>e.id===id),idx=index.find(x=>x.anchor===id),it=track.items.find(x=>x.id===id);
- const title=it?.t||links.find(a=>a.hash==='#'+id)?.textContent.trim()||idx?.section||node?.querySelector('h2')?.textContent.trim()||id;
+ const title=plan?.sections[id]?.[0]||it?.t||links.find(a=>a.hash==='#'+id)?.textContent.trim()||idx?.section||node?.querySelector('h2')?.textContent.trim()||id;
  const boxes=node?all('input[type=checkbox]',node):[];
  const a=make('a');a.href='#'+id;
  const number=make('span','', 'num'),txt=make('span',title);
  a.append(number,txt,make('span','','symbol'));
  $('#sections').append(a);
- return {id,title,idx,node,it,boxes,a,number,partial:!!it?.partial||!node||node===orig.at(-1),search:norm([title,node?.textContent,idx?.text,it?.q,it?.d].join(' '))};
+ return {id,title,idx,node,it,boxes,a,number,partial:!!it?.partial||!node||node===orig.at(-1),search:norm([title,(!plan||plan.keep.includes(id))?node?.textContent:'',idx?.text,it?.q,it?.d].join(' '))};
 });
 if(!contents.length)return fail('Não há seções disponíveis para esta disciplina.');
-const valid=inputs.length===g.items;
+const valid=inputs.length===g.legacy;
+const extra=[];
+const list=contents.find(c=>c.id===plan?.list);
 let marks=[];
 function progress(){
  try{marks=model.marcas(g)}catch{marks=[]}
  const n=marks.filter(Boolean).length,pc=model.percentual(n,g.items);
  $('#stats').textContent=n+' de '+g.items+' itens';$('#percent').textContent=pc+'%';$('#meter').max=g.items;$('#meter').value=n;
  inputs.forEach((b,i)=>{b.checked=!!marks[i];b.disabled=!valid||!marks.length});
+ extra.forEach((b,i)=>{b.checked=!!marks[g.legacy+i];b.disabled=!marks.length});
  contents.forEach((c,i)=>{
   const n=c.boxes.filter(b=>b.checked).length;
   c.number.textContent=c.boxes.length&&n===c.boxes.length?'✓':String(i+1).padStart(2,'0');
@@ -90,6 +95,13 @@ for(const c of contents){
   if(li&&!b.closest('label')){const lab=make('label');lab.append(...li.childNodes);li.append(lab);li.classList.add('task')}
   if(!b.closest('label'))b.setAttribute('aria-label',b.parentNode.textContent.trim()||'Item '+(i+1));
   b.addEventListener('change',()=>{try{model.marcar(g,i,b.checked)}catch{message('A marcação não pôde ser salva.')}progress()});
+ }
+}
+if(list){
+ for(let i=0;i<g.extra.length;i++){
+  const b=make('input');b.type='checkbox';
+  b.onchange=()=>{try{model.marcar(g,g.legacy+i,b.checked)}catch{message('A marcação não pôde ser salva.')}progress()};
+  extra.push(b);list.boxes.push(b);
  }
 }
 let pos=-1,mode='texto',active,ready=false,busy=false;
@@ -150,9 +162,89 @@ all('[data-pane]').forEach(b=>b.onclick=()=>pane(b.dataset.pane));
 const external=(href,t)=>{
  const a=make('a',t+' ↗','source');a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
 };
+function sources(el){
+ el.append(external(plan.uri,'Súmula da UFRGS · 2026/2'),
+  external(plan.library,'Biblioteca privada · '+plan.edition),
+  external(plan.plan,'Plano no portal da UFRGS · 2026/2 · requer login'));
+}
+function jump(id,caption){
+ const a=make('a',caption||plan.sections[id][0],'source');
+ a.href='#'+id;return a;
+}
+if(plan){
+ const panel=$('#coverage');panel.hidden=false;
+ panel.append(make('summary',plan.edition+' · Ver roteiro e fontes'),
+  make('p',plan.code+' · '+plan.summary),
+  make('p','O roteiro é uma síntese de estudo. O arquivo original termina antes do fim do guia. Os trechos preservados estão identificados em cada seção.'),
+  make('h3','Percurso sugerido'));
+ const steps=make('ol');
+ for(const id of plan.route){
+  const li=make('li');li.append(jump(id));steps.append(li);
+ }
+ panel.append(steps);
+ sources(panel);
+ panel.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(a?.hash&&a.hash===location.hash){e.preventDefault();show(pos)}
+ });
+}
+function renderPage(c,el,[title,...blocks]){
+ if(plan.old||plan.code==='DIR04019'&&c.id==='avaliacao'){
+  el.append(make('p',plan.old?'A súmula é de 2026/2. O detalhamento usa o plano de 2023. Confirme o plano da turma antes de usar o roteiro para a prova.':'O plano apresenta dois formatos de prova. Confira a orientação da turma.','notice'));
+ }
+ for(const b of blocks){
+  if(typeof b==='string'){el.append(make('p',b));continue}
+  const [name,body,q,a,to]=b;
+  el.append(make('h3',name),make('p',body));
+  if(q){
+   const box=make('div','','exercise'),d=make('details');
+   d.append(make('summary','Ver resposta comentada'),make('p',a));
+   box.append(make('p',q),d);el.append(box);
+  }
+  if(to)el.append(jump(to,'Revisar · '+plan.sections[to][0]+' →'));
+ }
+ if(c===list){
+  let n=0;
+  for(const [name,to,checks] of plan.tasks){
+   const group=make('section','','review-group'),ul=make('ul');
+   group.append(make('h3',name),ul);
+   for(const [,text] of checks){
+    const li=make('li','','task'),label=make('label');
+    label.append(extra[n++],make('span',text));li.append(label);ul.append(li);
+   }
+   group.append(jump(to,'Retomar · '+plan.sections[to][0]+' →'));el.append(group);
+  }
+ }
+ if(plan.keep.includes(c.id)){
+  if(c.node){
+   el.append(make('h3',c.partial?'Parte preservada do guia original':'Material do guia original'),c.node);
+  }
+  if(c.partial&&c.idx?.original){
+   const box=make('details','','excerpt');
+   box.append(make('summary','Trecho preservado no índice original'));
+   paragraphs(box,c.idx.original);el.append(box);
+  }
+ }else if(c.node&&c.boxes.length&&c!==list){
+  const box=make('details','','excerpt');
+  box.append(make('summary','Lista anterior · '+c.boxes.length+' itens de apoio'),
+   make('p','Marcações preservadas. A seleção de textos e o calendário atuais constam no roteiro acima e no plano da turma.','notice'));
+  const ul=make('ul');
+  for(const b of c.boxes){
+   const li=make('li','','task'),lab=b.closest('label');
+   if(lab)li.append(lab);else{const wrap=make('label');wrap.append(b,make('span',b.getAttribute('aria-label')));li.append(wrap)}
+   ul.append(li);
+  }
+  box.append(ul);el.append(box);
+ }
+ if(c!==list&&!blocks.some(b=>Array.isArray(b)&&b[4]===list.id))el.append(jump(list.id,'Ir para a revisão final →'));
+ const refs=make('details','','guide-refs');
+ refs.append(make('summary','Fontes · '+plan.code));sources(refs);el.append(refs);
+}
+
 function support(c){
  const el=$('#apoio');el.replaceChildren();
  const it=c.it;
+ if(plan){el.append(make('h3','Documentos da disciplina'));sources(el)}
  if(it){
   el.append(make('h3','Ideia central'),make('p',it.d));
   const b=make('div','','exercise'),details=make('details');
@@ -161,11 +253,11 @@ function support(c){
  }
  el.append(make('h3',it?'Fontes para esta seção':'Referências do guia'));
  const refs=new Set((it?[it]:track.items).flatMap(o=>[o.s,o.s2]).filter(Boolean));
- for(const k of refs){const r=data.sources[k];if(r)el.append(external(r[1],r[0]))}
+ for(const k of refs){if(k===plan?.code)continue;const r=data.sources[k];if(r)el.append(external(r[1],r[0]))}
  const bib=contents.find(o=>o.id.startsWith('bibliografia'));
  if(bib&&bib!==c){const a=make('a','Bibliografia da disciplina →','source');a.href='#'+bib.id;el.append(a)}
  if(atlas){const url=cleanUrl(atlas.getAttribute('href'),new URL(track.file,location.href));if(url)el.append(external(url,atlas.textContent.trim()))}
- if(remote)el.append(external(track.file,'Plano integrado da disciplina'));
+ if(remote&&!plan)el.append(external(track.file,'Plano integrado da disciplina'));
 }
 function paragraphs(node,str){
  const parts=str.trim().split(/\s+(?=\d{1,2}\.\s+[A-ZÀ-Ú])/);
@@ -180,6 +272,12 @@ function paragraphs(node,str){
 }
 function content(c){
  const el=$('#texto');el.replaceChildren();
+ const page=plan?.sections[c.id];
+ if(page){
+  renderPage(c,el,page);
+  $('#origin').textContent='Síntese e exercícios do portal com base nas referências indicadas. As marcações ficam neste navegador.';
+  return;
+ }
  $('#origin').textContent=c.partial?'O arquivo original termina antes do fim do guia. As atividades complementares estão separadas do material disponível.':'As marcações ficam salvas neste navegador.';
  if(c.node){
   if(c.partial)el.append(make('p','Trecho disponível do guia original.','notice'));
@@ -217,11 +315,11 @@ function go(i){
  if(location.hash==='#'+contents[i].id)show(i);else location.hash=contents[i].id;
 }
 $('#prev').onclick=()=>go(pos-1);$('#next').onclick=()=>go(pos+1);
-$('#advance').onclick=()=>{if(pos+1<contents.length)go(pos+1);else location.href='index.html?v=5#guias'};
+$('#advance').onclick=()=>{if(pos+1<contents.length)go(pos+1);else location.href='index.html?v=6#guias'};
 function show(i,first=false){
  pos=i;active=contents[i];
  $('#number').textContent='Seção '+(i+1)+' de '+contents.length;
- $('#heading').textContent=active.title;
+ $('#heading').textContent=active.title;$('#coverage').open=first&&params.get('plano')==='1';
  document.title=active.title+' · '+g.title;
  $('#prev').disabled=i===0;$('#next').disabled=i===contents.length-1;
  $('#advance').textContent=contents[i+1]?'A seguir · '+contents[i+1].title+' →':'Voltar às disciplinas →';
@@ -245,7 +343,7 @@ $('#toggle').addEventListener('click',()=>{
 const fromHash=()=>contents.findIndex(c=>'#'+c.id===location.hash);
 window.addEventListener('hashchange',()=>{const n=fromHash();if(n>=0)show(n)});
 $('#sections').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();show(pos)}};
-window.addEventListener('storage',e=>{if(!e.key||e.key===favKey)fav();if(!e.key||e.key.startsWith(g.storage.key))progress()});
+window.addEventListener('storage',e=>{if(!e.key||e.key===favKey)fav();if(!e.key||e.key.startsWith(g.storage.key)||g.extra.includes(e.key))progress()});
 const prev=read(key,null)||arr(recentKey).find(t=>t.file===g.file);
 const start=location.hash?fromHash():contents.findIndex(c=>c.id===prev?.sectionId);
 const fallback=contents.findIndex(c=>!!c.it);

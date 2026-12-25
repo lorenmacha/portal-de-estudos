@@ -1,6 +1,6 @@
-const CACHE='portal-estudos-web-v32';
+const CACHE='portal-estudos-web-v33';
 const FILES=[
-  './leitor.html','./assets/leitor.js?v=5','./assets/leitor.css?v=5','./assets/guias.js?v=5','./assets/portal-ui.js?v=5','./assets/portal-ui.css?v=4','./assets/colinas.webp','./assets/trilhas-dados.js?v=3','./assets/trilhas.js?v=5','./assets/trilhas.css?v=4','./assets/web-backend.js?v=5',
+  './leitor.html','./assets/planos.js?v=6','./assets/leitor.js?v=6','./assets/leitor.css?v=6','./assets/guias.js?v=6','./assets/portal-ui.js?v=5','./assets/portal-ui.css?v=4','./assets/colinas.webp','./assets/trilhas-dados.js?v=3','./assets/trilhas.js?v=6','./assets/trilhas.css?v=4','./assets/web-backend.js?v=5',
   './','./index.html','./atlas-das-ideias.html','./atlas-economia-politica.html','./atlas-literatura.html','./atlas-tipografia.html','./atlas-economia-tipografia.html','./atlas-ptge.html','./atlas-filosofia.html','./atlas-ciencia-politica.html','./site.webmanifest','./site-manifest.json','./MANUAL-DE-USO.html',
   './assets/atlas-leituras.css?v=escolas1','./assets/atlas-leituras.js?v=escolas1','./assets/leituras-filosofia.js?v=escolas1','./assets/leituras-ciencia-politica.js?v=escolas1',
   './assets/search-index.js','./assets/jszip.min.js','./assets/web-backend.js','./assets/guide-enhancements.js','./assets/guide-enhancements.css',
