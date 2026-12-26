@@ -176,4 +176,17 @@ body.list-mode details[open]>.semester-cards{grid-template-columns:minmax(0,1fr)
  .grade-count{margin-left:auto}
  [data-version]>details>summary:after{margin-left:5px}
 }
-@media(max-width:330px){.grade-controls #versao{font-size:13px}.grade-picks button{font-size:12px}.semester-pick .term:last-child{min-width:42px}body>header .mast{padding:14px 15px}}
+@media(max-width:330px){.grade-controls #versao{font-size:13px}.grade-picks button{font-size:12px}.semester-pick .term:last-child{min-width:42px}body>header .mast{padding:14px 15px}} 
+.mast .open-archive{display:inline-flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-size:15px;font-weight:550;border:1px solid #ffffff62;border-radius:11px;background:#133f35b8;min-height:44px;padding:0 15px;margin-top:14px}
+.mast .open-archive:hover{background:#26604f}
+.mast .open-archive svg{height:20px;width:20px}
+@media(max-width:660px){
+ .mast .open-archive{margin-top:10px;font-size:14px;min-height:44px;padding:0 12px}
+ .grade-controls .law-search #query,.law-bar select,.grade-controls #versao{font-size:16px}
+ .law-bar select{min-width:0}
+ .law-refs a{display:flex;min-height:44px;align-items:center;overflow-wrap:anywhere}
+ .grade-filters{position:static}
+ .grade-links a,.grade-picks button,.semester-pick .term{min-height:44px}
+ body>header{margin-bottom:12px}
+ .grade-links .guide-entry{min-width:0}
+}

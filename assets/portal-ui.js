@@ -49,7 +49,7 @@ header.id='studyNav';
 header.innerHTML='<div class="rail-top"><a class="mark" href="#inicio">'+logo+'<span>Portal de Estudos</span></a><button id="closeNav" aria-label="Fechar menu">'+svg('close')+'</button></div>'+
  '<nav class="rail" aria-label="Navegação principal"><div class="navgroup">'+nav('inicio','Visão geral','house')+nav('atalhos','Favoritos e recentes','star')+'</div>'+
  '<div class="navgroup"><h2>Estudos</h2>'+nav('guias','Disciplinas','books')+nav('curso-direito','Direito · UFRGS','court')+nav('vestibular','Vestibular','cap')+nav('linguas','Línguas','translate')+sub('globe','Atlas',atlas)+'</div>'+
- '<div class="navgroup"><h2>Organização</h2>'+nav('produtividade','Foco e metas','clock')+nav('memoria','Revisões','circle')+sub('folder','Biblioteca',original('biblioteca-direito'))+sub('grid','Ferramentas',original('assistente'))+'</div></nav>'+
+ '<div class="navgroup"><h2>Organização</h2>'+nav('produtividade','Foco e metas','clock')+nav('memoria','Revisões','circle')+'<a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/materiais" rel="noreferrer">'+svg('folder')+'<span>Acervo privado</span></a>'+sub('folder','Biblioteca',original('biblioteca-direito'))+sub('grid','Ferramentas',original('assistente'))+'</div></nav>'+
  '<button id="railFold" class="rail-fold">'+svg('panel')+'<span>Recolher menu</span></button>';
 header.insertAdjacentHTML('afterend','<div class="rail-shade" hidden></div>');
 bar.insertAdjacentHTML('afterbegin','<button class="nav-open" aria-label="Abrir menu" aria-controls="studyNav" aria-expanded="false">'+svg('menu')+'</button>');

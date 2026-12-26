@@ -6,7 +6,7 @@ if (!data) return;
 const asset=new URL('.',document.currentScript.src);
 const lawPage=location.pathname.endsWith('/curriculo-direito.html');
 if(lawPage){
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('grade-ui.css?v=11',asset);document.head.append(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('grade-ui.css?v=12',asset);document.head.append(css);
  try{
   await import(new URL('planos.js?v=7',asset).href);
   await import(new URL('guias.js?v=6',asset).href);
@@ -202,6 +202,13 @@ function mount(parent,mode,tracks,open=false){
    if(o.tr.name==='Língua estrangeira'&&o.s!=='esp')h+=ref('esp');
    if(o.tr.name==='Literatura')h+=ext('https://atlas-de-literatura-lm.workspace-de-3109.chatgpt.site/?mapa=realismo','Mapa de Literatura · privado');
    h+='<details><summary>Programas e provas</summary><p>A correspondência entre tópico e habilidade é uma sugestão de estudo. Consulte o enunciado e as regras da edição escolhida.</p>'+(o.h?ref('m',o.pg,'Enem · '+o.tr.group+' · H'+o.h):o.h===0?ref('red'):'')+ref('fuv',o.fu,'Fuvest 2027 · programa da área')+ref('enp')+ref('uc')+'</details>';
+  }
+  const courseId=['filosofia','ciencia-politica'].includes(mode)?'atlas-'+mode:mode==='ideias'?'atlas-ideias':mode==='vest'?'vest'+groups.vest.indexOf(o.tr):mode==='idiomas'?'idioma'+groups.idiomas.indexOf(o.tr):mode==='guias'?window.planosUFRGS?.porGuia?.[o.tr.file.split('/').pop()]?.code:mode==='direito'&&o.u.startsWith('DIR')?o.u:'';
+  if(courseId){
+   const dest=new URL('https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/materiais');
+   dest.searchParams.set('curso',courseId);
+   if(mode!=='direito')dest.searchParams.set('topico',o.id);
+   h+=ext(dest.href,'Vídeos e documentos · Acervo privado');
   }
   if(o.planGuide&&o.s!==o.planGuide)h+=ref(o.planGuide);
   if(o.plan?.url)h+=ext(o.plan.url,'UFRGS · Súmula da disciplina');
@@ -500,7 +507,7 @@ if(get('vestibular')&&get('guias')){
  function sync(){api.refresh(selected(),selected().find(g=>g.name.startsWith(get('semestre').value+'º'))?.items[0].id)}
  get('versao').addEventListener('change',sync);get('semestre').addEventListener('change',sync);
  if(practiceUI?.models.size===6&&window.portalGuias){
-  const ui=await import(new URL('grade-direito.js?v=11',asset).href);
+  const ui=await import(new URL('grade-direito.js?v=12',asset).href);
   ui.mountLaw({groups:groupsByVersion,api,study:practiceUI,sources,read,write,blocked:()=>blocked,address});
  }else if(get('semestre').value)sync();
 }else if(window.atlasDeLeituras){

@@ -33,6 +33,10 @@ export function mountLaw({groups,api,study,sources,read,write,blocked,address}){
  const header=document.querySelector('header');
  const mast=el('div','mast');
  mast.append(el('span','school','Faculdade de Direito'),el('h1','','Direito · UFRGS'),el('p','','Ciências Jurídicas e Sociais · 2026/2'));
+ const archive=el('a','open-archive','Vídeos e documentos');
+ archive.href='https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/materiais';archive.target='_top';archive.rel='noreferrer';
+ archive.insertAdjacentHTML('afterbegin',svg('M3 5h7l2 3h9v12H3zM3 11h18'));
+ mast.append(archive);
  header.replaceChildren(mast);header.after(view);
  filters.className='grade-filters';filters.setAttribute('aria-label','Navegação por semestre');
  version.options[0].textContent='Matriz 183 / 185';
@@ -125,6 +129,9 @@ export function mountLaw({groups,api,study,sources,read,write,blocked,address}){
   const desc=el('p','grade-desc',n+(x.model?.p.exercises?' aulas':x.model?' unidades':' tópicos')+' · '+(x.model?x.model.bank.length+' questões':x.bank.length+' atividades'));
   x.meter=el('div','grade-meter');
   const links=el('div','grade-links');
+  const guideLocation=new URL(original.href);
+  guideLocation.searchParams.set('matriz',x.v?'v1':'atual');
+  original.href=guideLocation.href;original.target='_top';
   original.setAttribute('aria-label','Abrir guia · '+x.t);
   original.insertAdjacentHTML('beforeend',study.icon('ir'));
   links.append(original);
@@ -279,7 +286,13 @@ export function mountLaw({groups,api,study,sources,read,write,blocked,address}){
    actions.append(prev,next);panel.append(actions);
   }
   const refs=el('section','law-refs');refs.append(el('h2','','Fontes e materiais'));
-  for(const [text,url] of [sources[x.s],['UFRGS · Súmula',x.plan.url],['Plano de ensino · login UFRGS',x.plan.plan]]){
+  const guideLink=new URL(x.card.querySelector('.guide-entry').href);
+  const resource=new URL('https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/materiais');
+  resource.searchParams.set('curso',guideLink.pathname.split('/').pop());
+  resource.searchParams.set('matriz',x.v?'v1':'atual');
+  const topic=Number(read('atual:direito:'+x.id)||0);
+  if(mode==='roteiro'&&topics[topic])resource.searchParams.set('topico','topico-'+(topic+1));
+  for(const [text,url] of [['Vídeos e documentos · Acervo privado',resource.href],sources[x.s],['UFRGS · Súmula',x.plan.url],['Plano de ensino · login UFRGS',x.plan.plan]]){
    const a=el('a','',text+' ↗');a.target='_blank';a.rel='noopener noreferrer';a.href=url;refs.append(a);
   }
   const links=el('div','law-actions');
