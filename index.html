@@ -32,6 +32,53 @@
 .portal-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:14px;background:#171a1e}.portal-head h1{margin:0;font-weight:750;letter-spacing:-.04em}.portal-tabs a[aria-current]{border-color:#e3ad63}.content{max-width:1350px}.semester-hero .hero-main{background:linear-gradient(110deg,#222c34,#253840 76%,#34464b);padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;align-items:stretch;justify-content:center}.semester-hero .hero-main h2{font-size:clamp(2rem,4vw,3.7rem);max-width:21ch;line-height:1.04;letter-spacing:-.045em;margin:18px 0 8px}.semester-hero .hero-main .eyebrow,.semester-hero #resumePct{color:#f2c586}.semester-hero .btn.primary{background:#f1c589;color:#201b14;border-color:transparent}.semester-hero .mini-bar{max-width:520px}.semester-hero .mini-bar i{background:#edbe7e}.subject-shelf{margin:28px 0}.subject-shelf .section-head a{color:#efc995}.shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.subject-card{--tone:#86b3bb;display:grid;grid-template-rows:auto 1fr auto auto;gap:12px;min-height:158px;padding:20px;border-radius:14px;border:1px solid #3c4044;border-top:3px solid var(--tone);background:#222529;color:#f4f2ee}.subject-card:nth-child(3n+2){--tone:#d3a672}.subject-card:nth-child(3n){--tone:#ad9fbd}.subject-card:hover,.subject-card:focus-visible{background:#2d3237;outline:2px solid var(--tone);outline-offset:1px}.subject-card strong{font-size:1.24rem;line-height:1.2}.subject-card small,.subject-card span{font-size:.875rem;color:#ccc}.subject-card progress{width:100%;height:5px;accent-color:var(--tone)}@media(max-width:740px){.portal-head{display:block}.portal-head h1{margin-bottom:8px}.shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.subject-card{padding:13px}.subject-card strong{font-size:1.04rem}}
 </style><style>.study-today{margin:22px 0}.study-today h2,.study-today h3{margin:0}.today-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.today-columns>div{border-top:1px solid var(--line);padding-top:14px}.today-columns ul{margin:8px 0;padding-left:20px}.today-columns li,#todayReview{padding:4px 0;color:var(--text2)}.today-columns a{display:inline-block;margin-top:6px;color:#efc995}.study-today #todayStreak{color:#efc995}.today-columns .quick-item{flex-wrap:wrap}@media(max-width:650px){.today-columns{grid-template-columns:1fr;gap:16px}}</style><style>
 .lib-platforms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.lib-platforms a{position:relative;padding:16px 15px 16px 21px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:#242d28;color:#f1efe8;border:1px solid #46534b;border-radius:12px;min-height:90px;text-decoration:none;overflow-wrap:anywhere}.lib-platforms a:before{content:"";position:absolute;left:0;top:16px;bottom:16px;border-left:4px solid #91b9a4}.lib-platforms a:nth-child(2):before{border-color:#9dbbde}.lib-platforms a:nth-child(3):before{border-color:#dda584}.lib-platforms a:last-child:before{border-color:#c1a2c8}.lib-platforms strong{font:600 1.2rem/1.15 Georgia,serif}.lib-platforms span{color:#ccd8d1;font-size:.9rem}.lib-platforms a:hover{background:#323f37}.lib-platforms a:focus-visible,#caar-results :focus-visible{outline:3px solid #edbd83;outline-offset:3px}.lib-instructions{font-size:.975rem;margin:18px 0 0}.lib-local #caar-results h4{font:600 1.16rem/1.4 Georgia,serif;margin:0}.lib-local #caar-results .lib-steps{padding:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lib-local #caar-results .lib-steps p{width:100%;font-size:1rem}.lib-local #caar-results .lib-steps a,.lib-local #caar-results button{display:inline-flex;align-items:center;min-height:44px;font:600 .95rem/1.35 system-ui,sans-serif;padding:10px 13px;color:#f3f5f1;background:#283b31;border:1px solid #6e8276;border-radius:9px;cursor:pointer;max-width:100%;white-space:normal}.lib-steps [hidden],.lib-local #caar-results [hidden]{display:none!important}.lib-local #caar-results .lib-steps label{display:flex;gap:10px;align-items:center;min-height:48px;width:100%;cursor:pointer}.lib-steps input{width:20px;height:20px;flex:none}.lib-local #caar-results .lib-steps button:disabled{opacity:.58;cursor:default}@media(max-width:850px){.lib-platforms{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lib-platforms a{padding:12px 7px 12px 12px;min-height:87px}.lib-platforms strong{font-size:1.06rem}.lib-platforms span{font-size:.875rem}}
+.caar-browser{--ca-ink:#192f28;--ca-muted:#52675d;--ca-paper:#fff;--ca-light:#e7f1eb;--ca-line:#dae3dc;--ca-main:#1a5844;display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.caar-mode{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:#e6ece6;border-radius:12px;min-width:0}
+.caar-mode button{min-height:44px;background:none;color:#3b534a;border-radius:9px;padding:7px 10px;white-space:nowrap;font:600 .92rem/1.25 system-ui;border:0}
+.caar-mode button[aria-pressed=true]{background:#fff;color:#174b3a;box-shadow:0 1px 4px #14382f26}
+.caar-mode button:hover{color:#102e22}
+.caar-cluster{background:var(--ca-paper);border:1px solid var(--ca-line);border-radius:14px;min-width:0;color:var(--ca-ink);overflow-wrap:anywhere}
+.caar-category{min-height:64px;list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px clamp(15px,2.2vw,28px);border-radius:13px;text-align:left;touch-action:manipulation}
+.caar-category::-webkit-details-marker{display:none}
+.caar-category:hover,.caar-cluster[open]>.caar-category{background:var(--ca-light)}
+.caar-cluster[open]>.caar-category{border-radius:13px 13px 0 0}
+.caar-family{font:500 clamp(1.2rem,2vw,1.55rem)/1.22 Georgia,serif;color:var(--ca-ink);letter-spacing:-.02em}
+.caar-count{font:500 .9375rem/1.35 system-ui;color:var(--ca-muted);flex:none;margin-left:auto}
+.caar-category:after{content:"";width:9px;height:9px;flex:none;border-right:2px solid var(--ca-main);border-bottom:2px solid var(--ca-main);transform:rotate(45deg);margin:0 3px 5px 8px}
+.caar-cluster[open]>.caar-category:after{transform:rotate(225deg);margin-bottom:-4px}
+.caar-category:focus-visible{outline:3px solid #c38123;outline-offset:1px}
+.caar-works{padding:0 clamp(15px,2.2vw,28px)}
+.caar-works article:first-child{border-top:0}
+.caar-browser .caar-more{display:flex;min-height:44px;margin:4px auto 14px;background:var(--ca-light);color:var(--ca-main);border:1px solid var(--ca-line);border-radius:10px;font:600 .94rem/1.4 system-ui;align-items:center;justify-content:center;padding:8px 17px;cursor:pointer}
+.caar-browser .caar-more[hidden]{display:none!important}
+@media(max-width:550px){
+ .caar-category{gap:5px 12px;display:grid;grid-template-columns:minmax(0,1fr) 16px;min-height:68px}
+ .caar-count{grid-column:1;grid-row:2;margin:0;font-size:.875rem}
+ .caar-category:after{grid-column:2;grid-row:1/3;margin-left:1px}
+ .caar-mode button{padding:7px 5px}
+}
+#biblioteca-direito .caar-browser{--ca-ink:#f2f5ef;--ca-muted:#c5d4cb;--ca-paper:#222a26;--ca-light:#303e35;--ca-line:#46534b;--ca-main:#c7e8cf;margin-top:12px}
+#biblioteca-direito .caar-mode{background:#323e38;grid-column:1/-1;max-width:390px}
+#biblioteca-direito .caar-mode button{background:transparent;color:#d8e6df}
+#biblioteca-direito .caar-mode button[aria-pressed=true]{color:#192d24;background:#e4f0e7}
+#biblioteca-direito .caar-category{display:flex}
+#biblioteca-direito .caar-family{font-size:1.22rem}
+#biblioteca-direito #caar-results .caar-more{display:flex;margin:0 auto 12px}
+#biblioteca-direito #caar-results article{border-top:1px solid #424f47;margin:0;padding:18px 0;overflow-wrap:anywhere}
+#biblioteca-direito #caar-results article:first-child{border-top:0}
+.lib-browse{display:flex;gap:12px;align-items:stretch;margin:18px 0 0}
+.lib-browse details,.lib-browse>a{border:1px solid #526158;border-radius:12px;flex:1;min-width:0;align-self:flex-start;background:#242d28}
+.lib-browse summary,.lib-browse>a{min-height:54px;padding:14px 18px;color:#f4f3ed;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;font-weight:600;list-style:none}
+.lib-browse summary::-webkit-details-marker{display:none}
+.lib-browse summary:after{content:"";width:8px;height:8px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);flex:none}
+.lib-browse details[open] summary:after{transform:rotate(225deg)}
+.lib-browse details[open]{flex:3}
+.lib-browse div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:0 22px;padding:0 16px 12px}
+.lib-browse div a{display:flex;align-items:center;padding:12px 4px;min-height:48px;color:#dcebe1;border-top:1px solid #46534b;font-size:1rem;text-decoration:none;overflow-wrap:anywhere}
+.lib-browse a:hover,.lib-browse summary:hover{text-decoration:underline;text-underline-offset:4px;color:#f2dca8}
+.lib-browse :focus-visible{outline:3px solid #edbd83;outline-offset:2px}
+@media(max-width:730px){.lib-browse{display:grid;gap:9px}.lib-browse>a,.lib-browse details{width:100%}#biblioteca-direito .caar-category{display:grid}.lib-local .lib-controls label{min-width:0}.lib-local .lib-controls select{max-width:100%;font-size:1rem}}
+
 #biblioteca-direito{--lib-paper:#f4ead5;--lib-ink:#26392f;--lib-rule:#424946}.lib-heading h2{font:500 clamp(2rem,4vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.045em;margin:22px 0}.lib-destinations{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}.lib-destinations>a{border-radius:16px;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding:clamp(22px,3vw,38px);min-height:245px;border:1px solid transparent}.lib-collection{background:var(--lib-paper);color:var(--lib-ink)}.lib-folder{background:#23382f;color:#edf4eb}.lib-card-text{position:relative;z-index:1;max-width:65%}.lib-folder .lib-card-text{max-width:83%}.lib-card-text small{font:600 .82rem/1.4 system-ui;letter-spacing:.05em}.lib-card-text h3{font:500 clamp(1.8rem,3.1vw,3.1rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:8px 0}.lib-card-text p{font-size:1rem;margin:0 0 24px}.lib-card-text span{display:inline-block;border-bottom:1px solid currentColor;font-weight:650;font-size:.96rem}.lib-card-text b{margin-left:8px}.lib-spines{position:absolute;right:3%;bottom:-8%;width:26%;height:78%;display:flex;gap:4px;align-items:flex-end;transform:rotate(8deg)}.lib-spines i{width:20%;height:100%;border-radius:4px 4px 0 0;background:linear-gradient(to bottom,transparent 12%,#c8ab73 12% 13%,transparent 13% 16%,#c8ab73 16% 17%,transparent 17%),#384c40;box-shadow:inset 3px 0 #ffffff20}.lib-spines i:nth-child(2n){height:85%;background-color:#775641}.lib-spines i:nth-child(3n){height:94%;background-color:#45484d}.folder-mark{position:absolute;right:25px;top:30px;width:46px;height:31px;border:2px solid #9ac0a0;border-radius:4px}.folder-mark:before{content:'';position:absolute;top:-8px;left:-2px;width:19px;height:6px;border:2px solid #9ac0a0;border-bottom:0;border-radius:4px 4px 0 0}.lib-destinations a:hover .lib-card-text span{border-bottom-width:2px}.lib-destinations a:focus-visible,.lib-local summary:focus-visible{outline:3px solid #edbd83;outline-offset:3px}.lib-local{margin:22px 0;padding:16px 20px;border:1px solid var(--lib-rule);border-radius:12px}.lib-local summary{cursor:pointer;font-weight:650}.lib-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.lib-query,.lib-import{grid-column:1/-1}.lib-controls label{font-size:.9rem;color:#d5d9d6}.lib-controls input,.lib-controls select{display:block;width:100%;margin-top:5px;padding:10px;color:#ecefeb;background:#242b27;border:1px solid #58605c;border-radius:6px;font:inherit}.lib-local #caar-results article{margin:8px 0}.lib-local #caar-results a{font:600 1.16rem/1.4 Georgia,serif}.lib-local #caar-results p{margin:.4rem 0}@media(max-width:740px){.lib-destinations{grid-template-columns:1fr}.lib-destinations>a{min-height:180px}.lib-folder .lib-card-text{max-width:75%}.lib-controls{grid-template-columns:1fr}}
 </style><style>
 #materiais,#links{background:#1c211f;padding:clamp(18px,3vw,36px);border:1px solid #414741;border-radius:18px}.collection-head,.collect-title,.account-files,.collection-options{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.collection-head h2{font:500 clamp(2rem,4vw,3.4rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:0}.collection-head p,.account-files p{margin:6px 0 0}.collection-head p{color:#c8d1c9}.collect-title{margin:25px 0 14px}.collect-title h3{font:500 1.5rem Georgia,serif;margin:0}.account-files{margin-top:20px;border-radius:12px;padding:22px;background:#eae2ce;color:#213a2e}.account-files strong{font:600 1.45rem Georgia,serif}.account-files span{font-weight:700;text-decoration:underline;text-underline-offset:4px}.collect-search,#links .links-toolbar label{display:grid;gap:6px;min-width:0;font-size:.9rem;color:#d5ded5}.collect-search input,#links .links-toolbar input,#links .links-toolbar select{width:100%;min-width:0;border:1px solid #566157;border-radius:8px;background:#232a25;color:#f3f5ef;padding:11px;font:inherit}.materials-actions{margin-top:14px}.collect-tools{padding:9px 0;color:#d4dcd4}.collect-tools summary{cursor:pointer;font-weight:600}.collect-tools p{font-size:.88rem}.collection-options{align-items:baseline;justify-content:flex-start}.collection-options .chip{padding:8px 12px}#links .links-toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:end}#links .btn.primary,#materiais .btn.primary{background:#ead7ae;color:#22291e}.materials-list .material-row,.links-list .link-card{border-color:#434e44}#links :focus-visible,#materiais :focus-visible{outline:2px solid #e8c892;outline-offset:2px}@media(max-width:700px){#links .links-toolbar{grid-template-columns:1fr 1fr}#links .links-toolbar label:first-child{grid-column:1/-1}.account-files{align-items:flex-start}.material-row{flex-wrap:wrap}.material-row strong{overflow-wrap:anywhere}}
@@ -103,7 +150,8 @@
 <a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?plataforma=proview"><strong>ProView/RT</strong><span>1.214 registros</span></a>
 <a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?plataforma=ebsco"><strong>EBSCO</strong><span>74 registros</span></a>
 </div>
-<details class="lib-local" id="caar-local"><summary>Pesquisar em uma cópia local</summary><div class="lib-controls"><label class="lib-query">Título ou autor<input type="search" id="caar-query" placeholder="Nome da obra ou sobrenome"></label><label>Disciplina<select id="caar-disc"></select></label><label>Área de foco<select id="caar-focus"><option value="">Todas as áreas</option></select></label><label>Plataforma<select id="caar-platform"><option value="">Todas as plataformas</option></select></label><label class="lib-import">Carregar ZIP ou CSV<input type="file" accept=".zip,.csv" id="caar-file"></label></div><p id="caar-msg" role="status"></p><div id="caar-results"></div><button type="button" class="chip" id="caar-more" hidden>Mostrar mais livros</button></details></section>
+<div class="lib-browse"><details><summary>Explorar as 26 áreas</summary><div><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=administracao">Administração, Contabilidade e Finanças</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=ciencias-sociais">Ciências Sociais e Política</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=administrativo">Direito Administrativo e Políticas Públicas</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=ambiental">Direito Ambiental, Agrário e Urbanístico</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=civil">Direito Civil e Privado</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=constitucional">Direito Constitucional e Eleitoral</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=familia">Direito de Família, Infância e Sucessões</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=digital">Direito Digital e Propriedade Intelectual</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=consumidor">Direito do Consumidor</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=trabalho">Direito do Trabalho e Previdenciário</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=economico">Direito Econômico e Financeiro</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=empresarial">Direito Empresarial e Concorrencial</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=imobiliario">Direito Imobiliário e Registral</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=internacional">Direito Internacional e Comparado</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=penal">Direito Penal, Criminologia e Ciências Forenses</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=processual">Direito Processual e Resolução de Conflitos</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=publico">Direito Público e Militar</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=tributario">Direito Tributário</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=especiais">Direitos Especiais e Esporte</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=humanos">Direitos Humanos e Diversidade</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=geral">Estudos Gerais e Interdisciplinares</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=etica">Ética, Formação e Prática Jurídica</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=teoria">Filosofia, História e Teoria do Direito</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=legislacao">Legislação, Jurisprudência e Revistas</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=pesquisa">Pesquisa, Linguagem e Metodologia</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=saude">Saúde, Direito Médico e Bioética</a></div></details><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?vista=lista">Autores de A a Z</a></div>
+<details class="lib-local" id="caar-local"><summary>Pesquisar em uma cópia local</summary><div class="lib-controls"><label class="lib-query">Título, autor ou assunto<input type="search" id="caar-query" placeholder="Nome da obra, autor ou área"></label><label>Disciplina<select id="caar-disc"></select></label><label>Área de estudo<select id="caar-focus"><option value="">Todas as áreas</option></select></label><label>Assunto do catálogo<select id="caar-subject"><option value="">Todos os assuntos</option></select></label><label>Inicial do autor<select id="caar-initial"><option value="">Todas as iniciais</option></select></label><label>Ordenar por<select id="caar-order"><option value="autor">Autor A–Z</option><option value="autor-desc">Autor Z–A</option><option value="titulo">Título A–Z</option><option value="titulo-desc">Título Z–A</option></select></label><label>Plataforma<select id="caar-platform"><option value="">Todas as plataformas</option></select></label><div class="caar-mode" role="group" aria-label="Apresentação das obras"><button id="caar-grouped" type="button" aria-pressed="true">Por área</button><button id="caar-flat" type="button" aria-pressed="false">Lista única</button></div><label class="lib-import">Carregar ZIP ou CSV<input type="file" accept=".zip,.csv" id="caar-file"></label></div><p id="caar-msg" role="status"></p><div id="caar-results" class="caar-browser"></div></details></section>
 <section id="materiais" class="panel box materials-panel">
 <header class="collection-head"><h2>Meus materiais</h2></header>
 <a class="account-files" href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/#arquivos"><div><strong>Arquivos da minha conta</strong><p>Consulte e adicione documentos em qualquer navegador.</p></div><span>Abrir arquivos ↗</span></a>
@@ -317,7 +365,135 @@ $('#search').addEventListener('input',ev=>{globalSearch(ev.target.value);renderC
  const scope=el('disc'),focus=el('focus'),platform=el('platform'),query=el('query'),msg=el('msg');
  scope.add(new Option('Todas as disciplinas',''));
  guides.forEach(g=>scope.add(new Option(g.title,g.abbr)));
- let books=[],matches=[],offset=0;
+ let books=[];
+// As áreas servem para navegação. A classificação original do fornecedor continua em "Assunto".
+const areasCAAR=[
+ ['administracao','Administração, Contabilidade e Finanças','Administração de Serviços|Análise de Demonstrações Financeiras|Auditoria|Contabilidade|Desenvolvimento Organizacional|Investimentos'],
+ ['ciencias-sociais','Ciências Sociais e Política','Geografia Humana|Political Science and International Studies|Social Sciences'],
+ ['administrativo','Direito Administrativo e Políticas Públicas','Administração Pública|Administrativo|Direito Administrativo|Políticas Públicas|LAW / Administrative Law & Regulatory Practice'],
+ ['ambiental','Direito Ambiental, Agrário e Urbanístico','Ambiental|Direito Agrário|Direito Agrícola|Direito Ambiental|Direitos Ambiental|Direito de Minas|Direito Urbanístico|LAW / Environmental'],
+ ['civil','Direito Civil e Privado','Civil|Direito Civil|Direito Privado|Direito Contratual|Direito das Obrigações|Direito Patrimonial|Direitos da Personalidade|Direitos Reais|Direito Fundacional|LAW / Property'],
+ ['constitucional','Direito Constitucional e Eleitoral','Constitucional|Direito Constitucional|Direito Eleitoral|Eleitoral|Direito Fundamental|Direitos Fundamentais|Direitos Políticos|Direitos Sociais|LAW / Constitutional'],
+ ['consumidor','Direito do Consumidor','Direito do Consumidor|Direitos do Consumidor|Consumidor'],
+ ['digital','Direito Digital e Propriedade Intelectual','Digital|Direito Autoral|Direito Digital|Direito de Patentes|Inteligência Artificial|Internet - Medidas de Segurança|Tecnologia e Direito|LAW / Intellectual Property / Patent'],
+ ['economico','Direito Econômico e Financeiro','Bancário|Direito Bancário|Direito Cambial|Direito Contábil|Direito Econômico|Direito Financeiro|Financeiro e Econômico|Mercado de Capitais|LAW / Business & Financial|LAW / Securities'],
+ ['empresarial','Direito Empresarial e Concorrencial','Comercial/Empresarial|Concorrencial|Direito Comercial e Empresarial|Direito Concorrencial|Direito Antitruste|Direito Falimentar|Direito Societário|Empresas Familiares|Societário|LAW / Antitrust'],
+ ['familia','Direito de Família, Infância e Sucessões','Direito de Família|Direito das Sucessões|Família e Relacionamentos|Família e Sucessões|Direito da Criança e do Adolescente|Direitos das Crianças|Estatuto da Criança e do Adolescente|Infância e Juventude'],
+ ['imobiliario','Direito Imobiliário e Registral','Direito Imobiliário|Direito Notarial e Registral|Imobiliário e Registral'],
+ ['internacional','Direito Internacional e Comparado','Comércio Exterior|Direito Comparado|Direito Internacional|Direito Marítimo|Internacional|LAW / Commercial / International Trade|LAW / International'],
+ ['penal','Direito Penal, Criminologia e Ciências Forenses','Ciência Forense|Direito Penal|Penal|Medicina Legal|Psicologia Forense|Linguística Forense|LAW / Criminal Law / General|Law and Criminology'],
+ ['processual','Direito Processual e Resolução de Conflitos','Arbitragem|Direito Processual|Direito Processual Civil|Direito Processual Constitucional|Direito Processual Eleitoral|Direito Processual Penal|Direito Processual Tributário|Direito Processual do Trabalho|Gestão de Conflitos|Interesses Difusos e Coletivos|Mediação Judicial|Processo Civil|Processual|LAW / Alternative Dispute Resolution|LAW / Civil Procedure'],
+ ['publico','Direito Público e Militar','Direito Público|LAW / Public|LAW / Military'],
+ ['trabalho','Direito do Trabalho e Previdenciário','Direito do Trabalho e Previdenciário|Direito Previdenciário|Previdenciário|Trabalho'],
+ ['tributario','Direito Tributário','Direito Tributário|Tributário|LAW / Taxation'],
+ ['especiais','Direitos Especiais e Esporte','Direito Desportivo|Direito do Esporte|Direito Educacional|Direitos Especiais|Esporte'],
+ ['humanos','Direitos Humanos e Diversidade','Direitos Humanos|Direitos das Mulheres|Direito do Idoso|LAW / Gender & the Law'],
+ ['etica','Ética, Formação e Prática Jurídica','Educação Jurídica|Estágio em Direito|Ética|Ética Jurídica|Ordem dos Advogados do Brasil|Prática Jurídica e Advocacia|Serviços Jurídicos|LAW / Practical Guides'],
+ ['geral','Estudos Gerais e Interdisciplinares','Direito|Geral|Biografias|Humanities, Social Sciences and Law'],
+ ['teoria','Filosofia, História e Teoria do Direito','Antropologia Jurídica|Direito Romano|Filosofia|Filosofia do Direito|Fundamentos do Direito|Hermenêutica Jurídica|História do Direito|Justiça|Semiologia Jurídica|Sociologia Jurídica|Teoria e Filosofia do Direito|LAW / Customary'],
+ ['legislacao','Legislação, Jurisprudência e Revistas','Jurisprudência|Legislação|Legislação - Brasil|Revistas Jurídicas|Vade Mecum'],
+ ['pesquisa','Pesquisa, Linguagem e Metodologia','Língua Portuguesa|Linguagem Jurídica|Linguística|Metodologia da Pesquisa|Oratória|Pesquisa Jurídica|Português Jurídico'],
+ ['saude','Saúde, Direito Médico e Bioética','Bioética|Direito Médico|Direito à Saúde|Enfermagem|Legislação em Saúde']
+].map(([id,name,subjects])=>({id,name,subjects:subjects.split('|')}));
+const bySubject=new Map(areasCAAR.flatMap(a=>a.subjects.map(s=>[s.toLocaleLowerCase('pt-BR'),a])));
+const other={id:'outros',name:'Outros assuntos'};
+const alpha=new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true,ignorePunctuation:true}).compare;
+function catalogMeta(subject,author,provider,title){
+ const topic=subject?.trim()||'Assunto não informado';
+ const family=bySubject.get(topic.toLocaleLowerCase('pt-BR'))||other;
+ const raw=(author||'').trim().replace(/^[,;]\s*/,'');
+ const credit=/^(null|undefined|n\/a|sem autor|autoria não informada)$/i.test(raw)?'':raw;
+ const first=credit.split(provider==='Springer'?/,\s+|;/:/;/)[0].trim();
+ const name=first.replace(/^(?:Dr|Dra|Prof)\.\s+/i,'');
+ const initial=name?name.normalize('NFKD').replace(/\p{M}/gu,'').toUpperCase().replace(/^[^A-Z]+/,'')[0]||'#':'?';
+ return {topic,family,credit,name,initial,title}
+}
+function orderCAAR(order){
+ const desc=order.endsWith('-desc')?-1:1,byTitle=order.startsWith('titulo');
+ return (left,right)=>{
+  const a=left.meta,b=right.meta;
+  if(byTitle)return desc*alpha(a.title,b.title)||alpha(a.name,b.name);
+  return Number(!a.name)-Number(!b.name)||desc*alpha(a.name,b.name)||alpha(a.title,b.title)||alpha(a.credit,b.credit)
+ }
+}
+function groupCAAR(list,view,order){
+ const groups=new Map();
+ for(const book of list){
+  const area=view==='lista'?{id:'lista',name:'Todas as obras'}:book.meta.family;
+  if(!groups.has(area.id))groups.set(area.id,{...area,items:[]});
+  groups.get(area.id).items.push(book)
+ }
+ const sorted=[...groups.values()].sort((a,b)=>alpha(a.name,b.name)),cmp=orderCAAR(order);
+ for(const group of sorted)group.items.sort(cmp);
+ return sorted
+}
+function optionsCAAR(select,values,empty,value=select.value){
+ if(select.options.length===values.length+1&&values.every(([id,label],i)=>select.options[i+1].value===id&&select.options[i+1].text===label))return value;
+ const options=[new Option(empty,'')];
+ for(const [id,label] of values)options.push(new Option(label,id));
+ select.replaceChildren(...options);
+ if(values.some(([id])=>id===value))select.value=value;
+ return select.value
+}
+function filtersCAAR(list,filters){
+ const {family,subject,initial}=filters;
+ const families=new Map(list.map(b=>[b.meta.family.id,b.meta.family.name]));
+ const entries=[...families.entries()].sort((a,b)=>alpha(a[1],b[1]));
+ // Keep a valid selection on changes of platform, resetting incompatible filters.
+ const area=optionsCAAR(family,entries,'Todas as áreas');
+ const subset=area?list.filter(b=>b.meta.family.id===area):list;
+ const subjects=[...new Set(subset.map(b=>b.meta.topic))].sort(alpha).map(s=>[s,s]);
+ const topic=optionsCAAR(subject,subjects,'Todos os assuntos');
+ const part=topic?subset.filter(b=>b.meta.topic===topic):subset;
+ const letters=[...new Set(part.map(b=>b.meta.initial))].sort().filter(i=>i!=='?');
+ if(part.some(b=>b.meta.initial==='?'))letters.push('?');
+ const letter=optionsCAAR(initial,letters.map(i=>[i,i==='?'?'Sem autoria':i]),'Todas as iniciais');
+ return letter?part.filter(b=>b.meta.initial===letter):part
+}
+// The same lazy area sections and pagination are used for the private catalog and imported CSV.
+function renderCAAR({container,list,view,order,makeRow,openAll=false,restore=null}){
+ const groups=groupCAAR(list,view,order);
+ const node=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n};
+ const fragment=document.createDocumentFragment();
+ for(const g of groups){
+  const single=view==='lista';
+  const block=node(single?'div':'details','caar-cluster');
+  block.dataset.area=g.id;
+  const items=g.items;
+  if(!single){
+   const line=node('summary','caar-category');
+   line.append(node('span','caar-family',g.name),node('span','caar-count',items.length.toLocaleString('pt-BR')+(items.length===1?' obra':' obras')));
+   line.setAttribute('aria-label',g.name+' · '+line.lastChild.textContent);
+   block.append(line)
+  }
+  const body=node('div','caar-works');
+  const more=node('button','caar-more');more.type='button';
+  let offset=0;
+  function append(count){
+   const end=Math.min(items.length,offset+count);
+   const rows=document.createDocumentFragment();
+   for(;offset<end;offset++)rows.append(makeRow(items[offset]));
+   body.append(rows);
+   more.hidden=offset===items.length;
+   more.textContent='Mostrar mais '+Math.min(20,items.length-offset);
+   more.setAttribute('aria-label',more.textContent+' em '+g.name);
+   block.dataset.loaded=String(offset)
+  }
+  more.onclick=()=>{
+   const first=offset;append(20);
+   const added=body.children[first];added.tabIndex=-1;added.focus({preventScroll:true})
+  };
+  block.append(body,more);
+  const expanded=single||(restore?Object.hasOwn(restore,g.id):groups.length===1||openAll||list.length<10);
+  more.hidden=true;
+  if(expanded){if(!single)block.open=true;append(Math.max(single?24:8,Number(restore?.[g.id])||0))}
+  if(!single)block.ontoggle=()=>{if(block.open&&!offset)append(8)};
+  fragment.append(block)
+ }
+ container.replaceChildren(fragment);
+ return groups.length
+}
+
  function parseCSV(text){
   const records=[];let row=[],field='',quoted=false;
   for(let i=0;i<text.length;i++){
@@ -334,10 +510,12 @@ $('#search').addEventListener('input',ev=>{globalSearch(ev.target.value);renderC
  function load(text){
   const [header,...records]=parseCSV(text.replace(/^\uFEFF/,''));
   if(header?.join(';')!=='Registro;Título;Autor;Assunto;Portal;Link;Como acessar'||!records.length||records.some(r=>r.length!==7))throw Error('Selecione o ZIP do CAAR ou catalogo-completo.csv.');
-  books=records.map(([,title,author,area,provider,url,access])=>({title,author,area,provider,url,access,search:norm(title+' '+author),topic:norm(title+' '+area)}));
-  for(const [select,key] of [[focus,'area'],[platform,'provider']]){
-   select.length=1;[...new Set(books.map(b=>b[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt')).forEach(v=>select.add(new Option(v,v)));
-  }
+  books=records.map(([,title,author,area,provider,url,access])=>{
+   const meta=catalogMeta(area,author,provider,title);
+   return {title,author,area,provider,url,access,meta,search:norm([title,meta.credit,area,provider,meta.family.name].join(' ')),topic:norm(title+' '+area)};
+  });
+  platform.length=1;
+  [...new Set(books.map(b=>b.provider).filter(Boolean))].sort(alpha).forEach(v=>platform.add(new Option(v,v)));
   refresh();
  }
 // Keep these institutional routes aligned with the optional local CSV reader.
@@ -431,20 +609,34 @@ function session(clock=Date.now){
   if(site.id!=='ebsco')step.append(external('Consultar no Sabi+',sabi));
   step.append(label,open);item.append(toggle,step)
  }
- function render(){
-  for(const b of matches.slice(offset,offset+40)){
-   const item=document.createElement('article'),title=document.createElement('h4'),meta=document.createElement('p');
-   item.className='panel box';title.textContent=b.title;
-   meta.textContent=[b.author==='null'?'':b.author,b.area,b.provider].filter(Boolean).join(' · ');item.append(title,meta);localAccess(item,b);el('results').append(item);
-  }
-  offset+=40;el('more').hidden=offset>=matches.length;
+ const results=el('results'),initial=el('initial'),subject=el('subject'),order=el('order');
+ let view='areas';
+ function makeRow(b){
+  const item=document.createElement('article'),title=document.createElement('h4'),meta=document.createElement('p');
+  title.textContent=b.title;
+  meta.textContent=[b.meta.credit||'Autoria não informada',b.area,b.provider].filter(Boolean).join(' · ');
+  if(order.value.startsWith('autor'))item.append(meta,title);else item.append(title,meta);
+  localAccess(item,b);return item
  }
- function refresh(){
+ function refresh(restore=null){
   const terms=norm(query.value.trim()).split(/\s+/),rule=keywords[scope.value];
-  matches=books.filter(b=>(!rule||rule.test(b.topic))&&(!focus.value||focus.value===b.area)&&(!platform.value||platform.value===b.provider)&&terms.every(term=>b.search.includes(term)));
-  offset=0;el('results').replaceChildren();msg.textContent=books.length?matches.length.toLocaleString('pt-BR')+' de '+books.length.toLocaleString('pt-BR')+' registros':'Carregue o ZIP do CAAR uma vez neste navegador para consultar os livros.';render();
+  const sources=books.filter(b=>(!rule||rule.test(b.topic))&&(!platform.value||platform.value===b.provider));
+  const filtered=filtersCAAR(sources,{family:focus,subject,initial}).filter(b=>terms.every(term=>b.search.includes(term)));
+  const rows=[...new Map(filtered.map(b=>[b.url||b,b])).values()];
+  el('grouped').setAttribute('aria-pressed',String(view==='areas'));
+  el('flat').setAttribute('aria-pressed',String(view==='lista'));
+  const n=renderCAAR({container:results,list:rows,view,order:order.value,makeRow,restore,openAll:!!(query.value.trim()||initial.value)&&rows.length<=40});
+  msg.textContent=books.length?filtered.length.toLocaleString('pt-BR')+' de '+books.length.toLocaleString('pt-BR')+' registros'+(n&&view==='areas'?' · '+n+(n===1?' área':' áreas'):'')+(rows.length!==filtered.length?' · Repetições agrupadas':''):'Carregue o ZIP do CAAR uma vez neste navegador para consultar os livros.';
  }
- el('more').onclick=render;for(const control of [scope,focus,platform,query])control.addEventListener('input',refresh);
+ el('grouped').onclick=()=>{view='areas';refresh()};
+ el('flat').onclick=()=>{view='lista';refresh()};
+ focus.onchange=()=>{subject.value='';refresh()};
+ for(const c of [scope,platform,initial,subject])c.onchange=()=>refresh();
+ query.oninput=()=>refresh();
+ order.onchange=()=>{
+  const open=Object.fromEntries(Array.from(results.querySelectorAll('details[open]'),d=>[d.dataset.area,8]));
+  refresh(Object.keys(open).length?open:null)
+ };
  const key='portal.caar.csv.v1';
  el('file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
