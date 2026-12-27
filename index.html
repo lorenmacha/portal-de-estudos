@@ -79,6 +79,49 @@
 .lib-browse :focus-visible{outline:3px solid #edbd83;outline-offset:2px}
 @media(max-width:730px){.lib-browse{display:grid;gap:9px}.lib-browse>a,.lib-browse details{width:100%}#biblioteca-direito .caar-category{display:grid}.lib-local .lib-controls label{min-width:0}.lib-local .lib-controls select{max-width:100%;font-size:1rem}}
 
+body:has(.ear-panel[open]){overflow:hidden}
+dialog.ear-panel{width:min(575px,calc(100% - 24px));max-width:none;max-height:92vh;max-height:92dvh;margin:auto;padding:0 24px 20px;overscroll-behavior:contain;border:0;border-radius:20px;background:#fff;color:#192f28;box-sizing:border-box;box-shadow:0 18px 70px #0f282633;overflow:auto;overflow-wrap:anywhere;font:1rem/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;color-scheme:light}
+.ear-panel::backdrop{background:#112620bf}
+.ear-panel [hidden]{display:none!important}
+.ear-panel *{box-sizing:border-box}
+.ear-panel .ear-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ear-panel .ear-head{position:sticky;top:0;z-index:2;background:#fff;padding:12px 0 6px;justify-content:space-between}
+.ear-panel .ear-kicker{font:650 .85rem system-ui;color:#255a49;letter-spacing:.07em;text-transform:uppercase}
+.ear-panel h2,.ear-panel h3{font:500 2rem/1.18 Georgia,serif;letter-spacing:-.025em;margin:0;color:#192f28}
+.ear-panel h3{font-size:1.36rem;margin-bottom:6px}
+.ear-panel .ear-section,.ear-panel .ear-copies{padding:16px 0 0;background:none;margin:0;border-radius:0;border:none;box-shadow:none}
+.ear-panel .ear-section+.ear-section{border-top:1px solid #d9e5dd;margin-top:9px}
+.ear-panel .ear-book,.ear-panel .ear-copies{padding:12px 15px;background:#e8f1eb;border-radius:12px;margin:12px 0 0}
+.ear-panel .ear-copies{background:#f1f5f7}
+.ear-panel .ear-book span{display:block;font:600 .875rem/1.4 system-ui;color:#205344;margin-bottom:4px}
+.ear-panel .ear-book strong,.ear-panel .ear-name{display:block;font:600 1rem/1.42 system-ui;max-height:5.7em;overflow:auto}
+.ear-panel .ear-note{font:400 .96875rem/1.5 system-ui;color:#41584f;margin:8px 0 12px}
+.ear-panel .ear-note:empty,.ear-panel .ear-name:empty,.ear-panel .ear-row:empty{display:none}
+.ear-panel .ear-bottom{margin:14px 0 0;padding-top:12px;border-top:1px solid #d9e5dd;font-size:.875rem}
+.ear-panel .ear-gate .ear-note{color:#254739}
+.ear-panel .ear-btn,.ear-panel .ear-close,.ear-panel .ear-sub{display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;min-height:44px;padding:9px 13px;border:1px solid #bdd2c7;border-radius:10px;font:600 .9375rem/1.35 system-ui;white-space:normal;text-decoration:none;color:#1b5542;background:#fff;max-width:100%;touch-action:manipulation}
+.ear-panel .ear-btn:hover,.ear-panel .ear-close:hover{background:#eaf3ed}
+.ear-panel .ear-sub{border:0;text-decoration:underline;text-underline-offset:4px;background:none;padding:7px 5px;font-size:.89rem}
+.ear-panel .ear-primary{background:#195b48;color:#fff;border-color:#195b48}
+.ear-panel .ear-primary:hover{background:#103d31}
+.ear-panel button:disabled{cursor:default;color:#586e64;border-color:#d8e1db;background:#eef1ee}
+.ear-panel :focus-visible{outline:3px solid #b57624;outline-offset:2px}
+.ear-panel .ear-confirm{display:flex;gap:10px;align-items:center;min-height:50px;cursor:pointer;font-size:1rem;color:#192f28}
+.ear-panel input[type=checkbox]{flex:none;min-height:0;width:21px;height:21px;margin:0;accent-color:#1c5644}
+.ear-panel .ear-name{margin:10px 0}
+.ear-panel .ear-btn{flex:1 0 135px}
+.ear-panel .ear-item+.ear-item{border-top:1px solid #c8d6db;padding-top:5px;margin-top:12px}
+.ear-panel .ear-info [role=status]{color:#234c3d}
+.ear-panel .ear-info .ear-row{margin-top:6px}
+.ear-panel .ear-gate+.ear-row{margin-top:4px;gap:0 12px}
+@media(max-width:500px){
+ dialog.ear-panel{width:calc(100% - 16px);max-height:96dvh;padding:0 16px 17px;border-radius:16px}
+ .ear-panel .ear-head{padding:7px 0 5px}
+ .ear-panel h2{font-size:1.75rem}
+ .ear-panel .ear-btn{padding:8px 10px}
+}
+
+#biblioteca-direito .ear-shortcut{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0;color:#e3eddf}#biblioteca-direito .ear-shortcut button,#biblioteca-direito #caar-results .ear-launch{font:600 .95rem/1.35 system-ui;min-height:44px;padding:10px 14px;background:#e1f0e4;color:#14372b;border-radius:10px;cursor:pointer;border:1px solid #aac9b3}#biblioteca-direito #caar-results .ear-launch{margin:8px}#biblioteca-direito .ear-shortcut button:focus-visible{outline:3px solid #edbd83;outline-offset:2px}
 #biblioteca-direito{--lib-paper:#f4ead5;--lib-ink:#26392f;--lib-rule:#424946}.lib-heading h2{font:500 clamp(2rem,4vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.045em;margin:22px 0}.lib-destinations{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}.lib-destinations>a{border-radius:16px;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding:clamp(22px,3vw,38px);min-height:245px;border:1px solid transparent}.lib-collection{background:var(--lib-paper);color:var(--lib-ink)}.lib-folder{background:#23382f;color:#edf4eb}.lib-card-text{position:relative;z-index:1;max-width:65%}.lib-folder .lib-card-text{max-width:83%}.lib-card-text small{font:600 .82rem/1.4 system-ui;letter-spacing:.05em}.lib-card-text h3{font:500 clamp(1.8rem,3.1vw,3.1rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:8px 0}.lib-card-text p{font-size:1rem;margin:0 0 24px}.lib-card-text span{display:inline-block;border-bottom:1px solid currentColor;font-weight:650;font-size:.96rem}.lib-card-text b{margin-left:8px}.lib-spines{position:absolute;right:3%;bottom:-8%;width:26%;height:78%;display:flex;gap:4px;align-items:flex-end;transform:rotate(8deg)}.lib-spines i{width:20%;height:100%;border-radius:4px 4px 0 0;background:linear-gradient(to bottom,transparent 12%,#c8ab73 12% 13%,transparent 13% 16%,#c8ab73 16% 17%,transparent 17%),#384c40;box-shadow:inset 3px 0 #ffffff20}.lib-spines i:nth-child(2n){height:85%;background-color:#775641}.lib-spines i:nth-child(3n){height:94%;background-color:#45484d}.folder-mark{position:absolute;right:25px;top:30px;width:46px;height:31px;border:2px solid #9ac0a0;border-radius:4px}.folder-mark:before{content:'';position:absolute;top:-8px;left:-2px;width:19px;height:6px;border:2px solid #9ac0a0;border-bottom:0;border-radius:4px 4px 0 0}.lib-destinations a:hover .lib-card-text span{border-bottom-width:2px}.lib-destinations a:focus-visible,.lib-local summary:focus-visible{outline:3px solid #edbd83;outline-offset:3px}.lib-local{margin:22px 0;padding:16px 20px;border:1px solid var(--lib-rule);border-radius:12px}.lib-local summary{cursor:pointer;font-weight:650}.lib-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.lib-query,.lib-import{grid-column:1/-1}.lib-controls label{font-size:.9rem;color:#d5d9d6}.lib-controls input,.lib-controls select{display:block;width:100%;margin-top:5px;padding:10px;color:#ecefeb;background:#242b27;border:1px solid #58605c;border-radius:6px;font:inherit}.lib-local #caar-results article{margin:8px 0}.lib-local #caar-results a{font:600 1.16rem/1.4 Georgia,serif}.lib-local #caar-results p{margin:.4rem 0}@media(max-width:740px){.lib-destinations{grid-template-columns:1fr}.lib-destinations>a{min-height:180px}.lib-folder .lib-card-text{max-width:75%}.lib-controls{grid-template-columns:1fr}}
 </style><style>
 #materiais,#links{background:#1c211f;padding:clamp(18px,3vw,36px);border:1px solid #414741;border-radius:18px}.collection-head,.collect-title,.account-files,.collection-options{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.collection-head h2{font:500 clamp(2rem,4vw,3.4rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:0}.collection-head p,.account-files p{margin:6px 0 0}.collection-head p{color:#c8d1c9}.collect-title{margin:25px 0 14px}.collect-title h3{font:500 1.5rem Georgia,serif;margin:0}.account-files{margin-top:20px;border-radius:12px;padding:22px;background:#eae2ce;color:#213a2e}.account-files strong{font:600 1.45rem Georgia,serif}.account-files span{font-weight:700;text-decoration:underline;text-underline-offset:4px}.collect-search,#links .links-toolbar label{display:grid;gap:6px;min-width:0;font-size:.9rem;color:#d5ded5}.collect-search input,#links .links-toolbar input,#links .links-toolbar select{width:100%;min-width:0;border:1px solid #566157;border-radius:8px;background:#232a25;color:#f3f5ef;padding:11px;font:inherit}.materials-actions{margin-top:14px}.collect-tools{padding:9px 0;color:#d4dcd4}.collect-tools summary{cursor:pointer;font-weight:600}.collect-tools p{font-size:.88rem}.collection-options{align-items:baseline;justify-content:flex-start}.collection-options .chip{padding:8px 12px}#links .links-toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:end}#links .btn.primary,#materiais .btn.primary{background:#ead7ae;color:#22291e}.materials-list .material-row,.links-list .link-card{border-color:#434e44}#links :focus-visible,#materiais :focus-visible{outline:2px solid #e8c892;outline-offset:2px}@media(max-width:700px){#links .links-toolbar{grid-template-columns:1fr 1fr}#links .links-toolbar label:first-child{grid-column:1/-1}.account-files{align-items:flex-start}.material-row{flex-wrap:wrap}.material-row strong{overflow-wrap:anywhere}}
@@ -151,6 +194,7 @@
 <a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?plataforma=ebsco"><strong>EBSCO</strong><span>74 registros</span></a>
 </div>
 <div class="lib-browse"><details><summary>Explorar as 26 áreas</summary><div><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=administracao">Administração, Contabilidade e Finanças</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=ciencias-sociais">Ciências Sociais e Política</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=administrativo">Direito Administrativo e Políticas Públicas</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=ambiental">Direito Ambiental, Agrário e Urbanístico</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=civil">Direito Civil e Privado</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=constitucional">Direito Constitucional e Eleitoral</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=familia">Direito de Família, Infância e Sucessões</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=digital">Direito Digital e Propriedade Intelectual</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=consumidor">Direito do Consumidor</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=trabalho">Direito do Trabalho e Previdenciário</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=economico">Direito Econômico e Financeiro</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=empresarial">Direito Empresarial e Concorrencial</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=imobiliario">Direito Imobiliário e Registral</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=internacional">Direito Internacional e Comparado</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=penal">Direito Penal, Criminologia e Ciências Forenses</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=processual">Direito Processual e Resolução de Conflitos</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=publico">Direito Público e Militar</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=tributario">Direito Tributário</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=especiais">Direitos Especiais e Esporte</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=humanos">Direitos Humanos e Diversidade</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=geral">Estudos Gerais e Interdisciplinares</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=etica">Ética, Formação e Prática Jurídica</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=teoria">Filosofia, História e Teoria do Direito</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=legislacao">Legislação, Jurisprudência e Revistas</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=pesquisa">Pesquisa, Linguagem e Metodologia</a><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?area=saude">Saúde, Direito Médico e Bioética</a></div></details><a href="https://portal-estudos-biblioteca-caar-lfm.workspace-de-3109.chatgpt.site/?vista=lista">Autores de A a Z</a></div>
+<div class="ear-shortcut"><span>Já tem um PDF ou EPUB autorizado?</span><button type="button" id="caar-listen">Ouvir no ElevenReader</button></div>
 <details class="lib-local" id="caar-local"><summary>Pesquisar em uma cópia local</summary><div class="lib-controls"><label class="lib-query">Título, autor ou assunto<input type="search" id="caar-query" placeholder="Nome da obra, autor ou área"></label><label>Disciplina<select id="caar-disc"></select></label><label>Área de estudo<select id="caar-focus"><option value="">Todas as áreas</option></select></label><label>Assunto do catálogo<select id="caar-subject"><option value="">Todos os assuntos</option></select></label><label>Inicial do autor<select id="caar-initial"><option value="">Todas as iniciais</option></select></label><label>Ordenar por<select id="caar-order"><option value="autor">Autor A–Z</option><option value="autor-desc">Autor Z–A</option><option value="titulo">Título A–Z</option><option value="titulo-desc">Título Z–A</option></select></label><label>Plataforma<select id="caar-platform"><option value="">Todas as plataformas</option></select></label><div class="caar-mode" role="group" aria-label="Apresentação das obras"><button id="caar-grouped" type="button" aria-pressed="true">Por área</button><button id="caar-flat" type="button" aria-pressed="false">Lista única</button></div><label class="lib-import">Carregar ZIP ou CSV<input type="file" accept=".zip,.csv" id="caar-file"></label></div><p id="caar-msg" role="status"></p><div id="caar-results" class="caar-browser"></div></details></section>
 <section id="materiais" class="panel box materials-panel">
 <header class="collection-head"><h2>Meus materiais</h2></header>
@@ -582,7 +626,243 @@ function session(clock=Date.now){
   reset(id){attempt.delete(id);valid.delete(id)}
  }
 }
+const readerURL='https://elevenreader.io/pt-BR/text-to-speech-reader';
+const fileTypes={
+ pdf:'application/pdf',epub:'application/epub+zip',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+ txt:'text/plain',md:'text/markdown'
+};
+const exportInfo={
+ 'minha-biblioteca':{
+  body:'Para ouvir na Minha Biblioteca, abra o livro e escolha Leitura em Voz Alta no leitor. O modo offline do aplicativo não fornece um PDF ou EPUB para levar ao ElevenReader.',
+  action:'Abrir na Minha Biblioteca',help:'https://minhabiblioteca.com.br/como-funciona/'},
+ springer:{
+  body:'Solicite o arquivo à Springer depois de entrar. A editora verifica se o título e a sua licença incluem o formato. Se ele não abrir, consulte a página do livro para ver os capítulos disponíveis.',
+  action:'Página do livro',help:'https://support.springernature.com/en/support/solutions/articles/6000081874--download-book-pdf-feature'},
+ proview:{
+  body:'No ProView, procure Compartilhar e Criar PDF. A opção pode estar limitada a trechos autorizados. O acesso offline dentro da plataforma não garante um arquivo para outro app.',
+  action:'Abrir no ProView',help:'https://www.thomsonreuters.com.br/content/dam/ewp-m/documents/brazil/pt/pdf/other/baixe-o-material-11.pdf#page=17'},
+ ebsco:{
+  body:'Na EBSCO, confira as permissões em Download. Se houver PDF ou EPUB sem DRM, salve o arquivo. Para um empréstimo protegido, procure a leitura em voz alta na própria EBSCO.',
+  action:'Abrir na EBSCO',help:'https://about.ebsco.com/pt/produtos/ebooks/drm-free-collections'}
+};
+function bookKey(book){
+ const site=siteOf(book);
+ if(!site)return '';
+ const u=new URL(destination(book));
+ if(site.id==='springer'){
+  const doi=u.pathname.replace(/^\/(?:book\/)?/,'');
+  return /^10\.(1007|1057)\/[A-Za-z0-9-]+$/.test(doi)?'springer:'+doi:''
+ }
+ if(site.id==='ebsco')return 'ebsco:'+u.searchParams.get('AN');
+ if(site.id==='proview')return 'proview:'+u.pathname.split('/').slice(-2).join('/');
+ return 'mb:'+u.pathname.split('/').at(-1)
+}
+function springerFile(book,format){
+ const key=bookKey(book);
+ if(!key.startsWith('springer:')||!['pdf','epub'].includes(format))return '';
+ const prefix=format==='pdf'?'content/pdf/':'download/epub/';
+ return 'https://link.springer.com/'+prefix+key.slice(9)+'.'+format
+}
+function extension(name){
+ const ext=/\.([a-z0-9]+)$/i.exec(name||'')?.[1]?.toLowerCase();
+ return Object.hasOwn(fileTypes,ext)?ext:''
+}
+async function readerFile(file){
+ const ext=extension(file.name);
+ if(/\.(acsm|lcpl)$/i.test(file.name))throw Error('Este arquivo é uma licença de empréstimo. Use o leitor indicado pela biblioteca.');
+ if(!ext)throw Error('Escolha um arquivo PDF, EPUB, DOCX, TXT ou MD.');
+ if(!file.size)throw Error('O arquivo está vazio. Baixe uma nova cópia.');
+ const head=await file.slice(0,1024).text();
+ if((ext==='pdf'&&!head.includes('%PDF-'))||(['docx','epub'].includes(ext)&&!head.startsWith('PK\u0003\u0004'))||/^\s*(?:<!doctype html|<html\b)/i.test(head))
+  throw Error('O conteúdo não corresponde ao formato escolhido. Confira se você salvou a obra ou a página de acesso.');
+ return file.type===fileTypes[ext]?file:new File([file],file.name,{type:fileTypes[ext],lastModified:file.lastModified})
+}
+function canSend(file,nav){
+ try{return !!(nav?.share&&nav?.canShare&&nav.canShare({files:[file]}))}catch{return false}
+}
+function openEdition(title){
+ const terms='"'+title.replace(/["\r\n]/g,' ').trim().slice(0,180)+'" (site:directory.doabooks.org OR site:library.oapen.org OR site:books.scielo.org)';
+ return 'https://www.google.com/search?q='+encodeURIComponent(terms)
+}
+function tag(type,label,cls){
+ const elem=document.createElement(type);
+ if(label)elem.textContent=label;if(cls)elem.className=cls;return elem
+}
+function out(label,url,cls='ear-btn'){
+ const link=tag('a',label,cls);link.href=url;link.rel='noopener noreferrer';link.target='_blank';return link
+}
+function button(label,fn,cls='ear-btn'){
+ const b=tag('button',label,cls);b.type='button';b.onclick=fn;return b
+}
+function box(...items){const r=tag('div','','ear-row');r.append(...items);return r}
+function para(t){return tag('p',t,'ear-note')}
+function formatSize(bytes){return bytes<104858?Math.ceil(bytes/1024)+' KB':(bytes/1048576).toLocaleString('pt-BR',{maximumFractionDigits:1})+' MB'}
+const pending='caar:ouvir:1';
+function createListener({auth,redraw=()=>{},files,save,standalone=false}){
+ const dlg=tag('dialog','','ear-panel');dlg.setAttribute('aria-labelledby','ear-title');
+ document.body.append(dlg);
+ let ticket=0,chosen=null;
+ const forget=()=>{try{sessionStorage.removeItem(pending)}catch{}};
+ dlg.addEventListener('close',()=>{ticket++;chosen=null;forget()});
+ dlg.onclick=e=>{if(e.target===dlg){
+  const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()
+ }};
+ function show({book,stored,again=false}={}){
+  const run=++ticket,site=book&&siteOf(book),key=site&&bookKey(book);
+  const current=()=>ticket===run&&dlg.open;
+  chosen=null;dlg.replaceChildren();
+  const label=tag('span','ElevenReader','ear-kicker');
+  const close=button('Fechar',()=>dlg.close(),'ear-close');close.autofocus=true;
+  const title=tag('h2',book?'Baixar e ouvir':'Ouvir um arquivo');title.id='ear-title';
+  const head=box(label,close);head.classList.add('ear-head');dlg.append(head,title);
+  const saved=tag('div','','ear-copies');saved.hidden=true;
+  const fileSection=tag('section','','ear-section'),info=tag('div','','ear-info');
+  const bookInfo=site?tag('div','','ear-book'):null;
+  if(bookInfo){bookInfo.append(tag('span',site.name),tag('strong',book.titulo));dlg.append(bookInfo,saved)}
+  const state=para('');state.setAttribute('role','status');
+  const controls=box(),name=tag('strong','','ear-name');
+  const device=tag('input');device.type='file';device.accept=Object.keys(fileTypes).map(ext=>'.'+ext).join(',');device.hidden=true;
+  const pick=button('Escolher arquivo',()=>device.click());
+  const toReader=out('Abrir ElevenReader',readerURL,'ear-btn ear-primary');
+  const primaryActions=box(pick,toReader);
+  if(bookInfo){
+   const jump=button('Já tenho o arquivo',()=>{fileSection.scrollIntoView({block:'center'});pick.focus({preventScroll:true})},'ear-sub');
+   bookInfo.append(jump)
+  }
+  function report(t){
+   state.textContent=t;
+   if(current())info.scrollIntoView({block:'nearest'})
+  }
+  let fileRun=0;
+  async function choose(file,isStored=false){
+   const op=++fileRun;
+   chosen=null;controls.replaceChildren();name.textContent='';report('Conferindo o arquivo…');
+   try{
+    const data=await readerFile(file);
+    if(!current()||op!==fileRun)return;
+    chosen=data;name.textContent=data.name+' · '+formatSize(data.size);
+    const supported=canSend(data,navigator);
+    if(supported){
+     const send=button('Compartilhar arquivo',async()=>{
+      if(chosen!==data)return;
+      try{await navigator.share({files:[data]});
+       if(current()&&chosen===data)report('Confira se o arquivo apareceu no aplicativo escolhido.')
+      }catch(e){
+       if(current()&&chosen===data)report(e.name==='AbortError'?'Compartilhamento cancelado.':'Abra o ElevenReader e importe o arquivo manualmente.')
+      }
+     },'ear-btn ear-primary');
+     controls.append(send)
+    }
+    if(!isStored&&save&&key&&data.size<=25*1024*1024){
+     const store=button('Salvar cópia privada',async()=>{
+      if(chosen!==data||store.disabled)return;
+      store.disabled=true;report('Salvando nos seus arquivos privados…');
+      try{
+       const entry=await save(data,key);
+       if(!current())return;
+       addSaved(entry);
+       if(chosen===data){store.textContent='Cópia salva';report('A cópia está em Meus arquivos e nesta obra.')}
+      }catch(e){if(current()&&chosen===data){report(e.message);store.disabled=false}}
+     });
+     controls.append(store)
+    }
+    const note=supported?'Toque em Compartilhar arquivo e escolha o ElevenReader se ele aparecer.':'Neste navegador, abra o ElevenReader e selecione o arquivo na tela de importação.';
+    report(note+(save&&key&&data.size>25*1024*1024?' O armazenamento privado aceita até 25 MB por arquivo.':''))
+    info.scrollIntoView({block:'center'})
+   }catch(e){if(current()&&op===fileRun)report(e.message)}
+  }
+  device.onchange=()=>{const f=device.files?.[0];device.value='';if(f)choose(f)};
+  const seen=new Set();
+  function addSaved(f){
+   if(!current()||seen.has(f.id)||!extension(f.name))return;
+   seen.add(f.id);
+   if(saved.hidden){saved.hidden=false;saved.append(tag('h3',book?'Cópias privadas desta obra':'Meu arquivo'))}
+   const item=tag('div','','ear-item'),download=tag('a','Baixar arquivo','ear-btn ear-primary');
+   download.href='/files/'+encodeURIComponent(f.id);download.download=f.name;
+   const actions=box(download);
+   if(navigator.share&&navigator.canShare){
+    const prepare=button('Preparar para compartilhar',async()=>{
+     prepare.disabled=true;report('Preparando sua cópia privada…');
+     try{
+      const res=await fetch(download.href,{redirect:'error'});
+      if(!res.ok)throw Error();
+      const blob=await res.blob();
+      if(current())await choose(new File([blob],f.name,{type:blob.type}),true)
+     }catch{if(current())report('Não foi possível preparar o arquivo. Tente Baixar arquivo.')}
+     finally{prepare.disabled=false}
+    });
+    actions.append(prepare)
+   }
+   item.append(tag('strong',f.name,'ear-name'),actions);saved.append(item)
+  }
+  if(site){
+   const spec=exportInfo[site.id];
+   const platform=tag('section','','ear-section');
+   platform.append(tag('h3','Acesso pela plataforma'),para(spec.body));
+   const gate=tag('div','','ear-gate');
+   function access(visited=false){
+    gate.replaceChildren();
+    if(auth.ready(site.id)){
+     const choice=box();
+     function option(label,url,strong){
+      if(!url)return;
+      const a=out(label,url,strong?'ear-btn ear-primary':'ear-btn');
+      a.onclick=e=>{if(!auth.ready(site.id)){e.preventDefault();access();redraw()}};
+      choice.append(a)
+     }
+     if(site.id==='springer'){
+      option('Solicitar PDF',springerFile(book,'pdf'),true);
+      option('Solicitar EPUB',springerFile(book,'epub'),true)
+     }
+     option(spec.action,destination(book),site.id!=='springer');
+     choice.append(button('Entrar novamente',()=>{auth.reset(site.id);redraw();access()},'ear-sub'));
+     gate.append(choice);
+    }else{
+     const entrance=out(site.action,site.login,'ear-btn ear-primary');
+     const check=tag('input');check.type='checkbox';
+     const line=tag('label','','ear-confirm');line.append(check,tag('span',site.confirm));
+     const done=button('Confirmar acesso',()=>{
+      if(!check.checked||!auth.confirm(site.id))return access(false);
+      forget();redraw();access()
+     });done.disabled=true;
+     const next=tag('div');next.hidden=!visited;
+     check.onchange=()=>{done.disabled=!check.checked};next.append(line,done);
+     entrance.onclick=()=>{
+      auth.visit(site.id);redraw();next.hidden=false;check.checked=false;done.disabled=true;
+      if(key&&standalone)try{sessionStorage.setItem(pending,JSON.stringify({key,at:Date.now()}))}catch{}
+     };
+     gate.append(para(site.guide+' Depois, volte a esta aba.'),box(entrance,out('Ajuda UFRGS',site.help,'ear-sub')),next)
+    }
+   }
+   if(again)auth.visit(site.id);
+   access(auth.visited(site.id));
+   platform.append(gate,box(out('Buscar edição aberta',openEdition(book.titulo),'ear-sub'),out('Ajuda da plataforma',spec.help,'ear-sub')));
+   dlg.append(platform)
+  }else if(stored)dlg.append(saved);
+  fileSection.append(tag('h3','Ouvir no ElevenReader'),
+   para('No celular, escolha o arquivo para compartilhar. No computador, importe o arquivo no ElevenReader.'),
+   device,primaryActions,info);
+  if(save&&key)fileSection.append(para('Escolha um arquivo de até 25 MB para guardar uma cópia privada nesta obra.'));
+  info.append(name,controls,state);
+  const footer=para('PDF, EPUB, DOCX, TXT ou MD. Use apenas cópias autorizadas sem DRM. O portal não envia o arquivo automaticamente ao ElevenReader.');
+  footer.classList.add('ear-bottom');dlg.append(fileSection,footer);
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+  if(stored)addSaved(stored);
+  if(key&&files)files(key).then(list=>list.forEach(addSaved)).catch(()=>{if(current())saved.after(para('Não foi possível consultar as cópias privadas.'))})
+ }
+ function resume(books){
+  let p;try{p=JSON.parse(sessionStorage.getItem(pending))}catch{}
+  forget();
+  if(!p||!Number.isFinite(p.at)||p.at>Date.now()||Date.now()-p.at>1800000)return false;
+  const book=books.find(b=>bookKey(b)===p.key);if(!book)return false;
+  show({book,again:true});return true
+ }
+ return {show,resume,close:()=>{if(dlg.open)dlg.close()}}
+}
+
  const accessState=session();
+ const localReader=createListener({auth:accessState});
+ el("listen").onclick=()=>localReader.show();
  function localAccess(item,b){
   const book={portal:b.provider,link:b.url},site=siteOf(book);
   const element=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
@@ -607,7 +887,10 @@ function session(clock=Date.now){
   };
   step.append(element('p',site.guide+' Volte a esta aba depois de entrar e confirme o acesso.'),entrance,help);
   if(site.id!=='ebsco')step.append(external('Consultar no Sabi+',sabi));
-  step.append(label,open);item.append(toggle,step)
+  const listen=element('button','Baixar e ouvir');listen.type='button';listen.className='ear-launch';
+  listen.setAttribute('aria-label','Baixar e ouvir · '+b.title);
+  listen.onclick=()=>localReader.show({book:{...book,titulo:b.title}});
+  step.append(label,open);item.append(toggle,listen,step)
  }
  const results=el('results'),initial=el('initial'),subject=el('subject'),order=el('order');
  let view='areas';
